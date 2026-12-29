@@ -121,6 +121,13 @@ def miles(a, b):
     return 3958.8 * 2 * math.asin(math.sqrt(h))
 
 
+def web(url):
+    url = (url or "").split(";")[0].strip()
+    if url and "://" not in url:
+        url = "https://" + url
+    return url if re.match(r"https?://[^\s\"'<>]+$", url) else None
+
+
 def position(obj):
     if obj.is_node():
         return (obj.location.lat, obj.location.lon) if obj.location.valid() else None
@@ -160,6 +167,7 @@ def main(src, out):
             "lat": round(pos[0], 5), "lon": round(pos[1], 5),
             "address": street or None,
             "hours": t.get("opening_hours"),
+            "website": web(t.get("website") or t.get("contact:website")),
         }
         places.append({k: v for k, v in place.items() if v})
 
