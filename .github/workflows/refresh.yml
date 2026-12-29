@@ -24,16 +24,29 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      # Page-only edits publish right away and don't download the map file again
+      - name: Decide if the list needs a refresh
+        id: need
+        run: |
+          if [ "${{ github.event_name }}" != "push" ] || ! git diff --quiet HEAD~1 -- scripts; then
+            echo "refresh=yes" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Refresh the shop list
         id: refresh
+        if: steps.need.outputs.refresh == 'yes'
+        timeout-minutes: 15
         continue-on-error: true
         run: |
           pip install "osmium>=4,<5"
-          curl -fsSL --retry 5 --retry-delay 30 --retry-all-errors \
+          curl -fsSL --retry 3 --retry-delay 30 --retry-all-errors --connect-timeout 30 --speed-limit 20000 --speed-time 60 \
             -A "Rooted weekly refresh (github.com/$GITHUB_REPOSITORY)" \
             -o /tmp/austin.osm.pbf https://download.bbbike.org/osm/bbbike/Austin/Austin.osm.pbf
           python scripts/refresh.py /tmp/austin.osm.pbf places.json
