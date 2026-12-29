@@ -1,0 +1,444 @@
+2nd STREET	1
+85°C	1
+Aaron's	1
+Aeropostale	1
+alfred angelo bridal	1
+Allen Edmonds	1
+alo	1
+Amazing Lash Studio	1
+American Eagle Outfitters	1
+Andy's Frozen Custard	1
+Ann Taylor	1
+Anthropologie	2
+Applebee's	1
+Arby's	3
+Arhaus	1
+Aritzia	1
+Ashley HomeStore	1
+Austin Pets Alive! Thrift	2
+Ava Spa & Nails	1
+Avenue	2
+Away	1
+Balenciaga	1
+Bambu	1
+Barnes & Noble	2
+Baskin-Robbins	3
+Bassett Home Furnishings	1
+Bath & Body Works	4
+bb.q Chicken	1
+Ben Bridge	1
+Big Frog	2
+Bird's Barber Shop	1
+Bird's Barbershop	2
+Birds Barbershop	3
+BJ's	2
+Black Sheep Coffee	1
+Blo Blow Dry Bar	1
+bluemercury	2
+Bonobos	2
+Books Kinokuniya	1
+Boot Barn	1
+Boston Market	1
+Brick House Tavern	1
+Bricks & Minifigs	1
+Brighton	1
+Buca di Beppo	1
+Buckle	1
+Buffalo Exchange	1
+Buffalo Wild Wings	2
+Build-A-Bear Workshop	1
+Burberry	1
+Burger King	7
+Bush's Chicken	1
+C3 Presents	1
+Cabinets To Go	1
+Cabo Bob's	3
+Cabo Bob’s	2
+calico	1
+California Pizza Kitchen	1
+Capital One Café	2
+Caribou Coffee	1
+Carrabba's Italian Grill	1
+Carter's	1
+Cato	1
+CAVA	7
+CB2	1
+Chi'Lantro BBQ	4
+Chick-fil-A	12
+Chili's	5
+Chipotle	14
+Chuck E. Cheese	1
+Church's Chicken	4
+Chuy's	4
+Chēba Hut Toasted Subs	1
+Cicis	1
+Claire's	1
+Clean Juice	1
+Coach	1
+Conn's HomePlus	1
+Corner Bakery	1
+Cost Cutters	1
+CoStar	1
+Coyote Ugly	1
+Craig O's Pizza & Pastaria	1
+Crumbl Cookies	2
+Culinary Drop Out	1
+Culver's	1
+Cycle Gear	1
+Dairy Queen	1
+Dave & Buster's	1
+David Yurman	1
+David's Bridal	2
+Denny's	5
+Design Within Reach	1
+Dior	1
+Domino's	16
+Domino's Pizza (6483)	1
+DQ Grill & Chill	5
+Drybar	1
+DSW	2
+Dunkin'	1
+Dutch Bros. Coffee	5
+DXL Men's Apparel	1
+EarthWise Pet	2
+Eddie V's	2
+Edible Arrangements	2
+Einstein Bros. Bagels	5
+Einstin Bros. Bagels	1
+El Pollo Rico	2
+Electric Shuffle	1
+European Wax Center	4
+Everything But Water	1
+Express	1
+Faherty	1
+Famous Footwear	1
+FastFrame & The Westlake Gallery	1
+Finley's Barbershop	1
+Firehouse Subs	3
+First Watch	1
+Five Guys	1
+Fleet Coffee	2
+Fleet Feet	2
+Fleming's Prime Steakhouse and Wine Bar	1
+Flower Child	3
+Floyd's 99 Barbershop	1
+Fogo de Chão	1
+Foot Locker	1
+Forever 21	1
+FP Movement	1
+Francesca's	1
+Free People	2
+Freebirds	5
+Gap	2
+Gatti's Pizza	2
+Golden Chick	3
+Golden Corral	2
+Gong Cha	2
+Goodwill	11
+Goodwill Central Texas - Outlet South	1
+Grand Lux Café	1
+Great American Cookies	1
+Great Clips	11
+Great Harvest Bread Co.	1
+Gucci	1
+Guitar Center	1
+Gyu-Kaku	1
+H&M	1
+Half Price Books	3
+Hallmark	1
+Happy Chicks	1
+Hattie B's	1
+Hemline	1
+Herman Miller	1
+Hermès	1
+Highlands Pet Clinic	1
+Hobby Lobby	4
+Hoiden	1
+Home Depot	1
+Home Depot Garden Center	1
+Hopdoddy Burger Bar	3
+Hui Lau Shan	1
+Hunt Dining Hall	1
+Ideal Image	1
+IHOP	5
+Ike's Love and Sandwiches	1
+In-N-Out Burger	4
+Insomnia Cookies	2
+Intelligentsia	1
+IT'SUGAR	1
+Jack in the Box	16
+Jamba	2
+James Avery Jewelry	4
+Jason's Deli	4
+Jeni's Splendid Ice Creams	1
+Jerry's Artarama	1
+Jersey Mike's Subs	12
+Jet's Pizza	1
+Jimmy John's	8
+JINYA Ramen Bar	1
+Johnny Carino's	1
+Johnny Was	1
+JoS. A. Bank	1
+Journeys	1
+JuiceLand	13
+Juiceland	2
+Just Food for Dogs	1
+K Pot Korean BBQ and Hot Pot	1
+Kalologie Medspa	1
+Kay Jewelers	1
+Kendra Scott	2
+KFC	6
+Kid To Kid	1
+Kiehl's	1
+KOHLER Signature Store by Facets of Austin	1
+Krispy Kreme	2
+Krispy Krunchy Chicken	1
+Kura Sushi	2
+Kvetka Flower	1
+La Colombe Coffee Roasters	1
+La Madelaine	1
+la Madeleine	1
+La Madeleine	2
+La-Z-Boy	1
+Lakeshore Learning Store	1
+Lane Bryant	1
+Learning Express	1
+Learning Express Toys & Gifts	1
+Levi's	1
+Lick Honest Ice Creams	1
+Lids	1
+Life Uniform	1
+Little Caesars	1
+LiveWell Animal Hospital	1
+Loft	1
+LongHorn Steakhouse	2
+Louis Vuitton	1
+Loveweld	1
+Lowe's Garden Center	1
+Luby's	1
+Lululemon	3
+Lupe Tortilla	1
+Lush	2
+Mad Greens	1
+MAD greens	1
+Madewell	2
+Maggiano's Little Italy	1
+Marco's Pizza	1
+Marie Callender's	1
+Mason's Famous Lobster Rolls	1
+Massage Envy	4
+Maximum FX Salon	1
+McCormick & Schmick's	1
+McDonald's	29
+MCM	1
+Medici Roasting	6
+Men's Wearhouse	1
+Menchie's	3
+Mendocino Farms	1
+Merit Coffee	1
+Merle Norman	1
+Merle Norman Cosmetic Studio	1
+Meson Sandwiches	1
+Michaels	2
+Mimi's Cafe	1
+Mitchell Gold & Bob Williams	1
+MOD Pizza	5
+Modern Market	3
+Moon Valley Nurseries	1
+More Space Place	1
+Music and Arts	1
+MY SALON Suite	1
+Nando's	1
+Nautical Bowls	1
+NAYA	1
+Nespresso	1
+New Balance	1
+Newk's	1
+Next Level Burger	1
+Nordstrom Rack	2
+North Italia	1
+Nothing Bundt Cakes	3
+Nyx	1
+Office Depot	7
+Old Navy	2
+Olive Garden	1
+Once Upon a Child	1
+Orange Leaf Frozen Yogurt	1
+Orvis	1
+Out of the Closet	1
+P. Terry's	15
+P.F. Chang's	2
+Painted Tree Boutique	1
+Palm Beach Tan	5
+Panda Express	8
+Pandora	1
+Panera Bread	4
+Papa John's	5
+Papa Murphy's	1
+Paper Source	2
+Paris Baguette	1
+Patagonia	1
+Paul Martin's Austin Grill	1
+Pavement	1
+Pei Wei	1
+Pet Supplies Plus	1
+Petco	4
+Peter Millar	1
+PetSmart	5
+Phenix Salon Suites	1
+Pink	1
+Pinkberry	1
+Pinthouse Pizza	2
+Pizza Hut	6
+Pizza Hut Delivery	1
+Plan Beach Tan	1
+Plato's Closet	1
+Pluckers Wing Bar	5
+Plume Salon	1
+Pokéworks	1
+Pollo Campero	1
+Popeyes	8
+Postino	1
+Postino Bryker Woods	1
+Potbelly	4
+Pottery Barn	1
+Pottery Barn Kids	1
+Pressed Juicery	2
+Pronovias	1
+Psycho Bunny	1
+Punch Bowl Social	2
+Quiznos	2
+Rack Room Shoes	1
+Rainbow	1
+Raising Cane's	3
+Raising Cane's Chicken Fingers	1
+Rally House	1
+Red Lobster	2
+Red Robin	1
+Red Wings Shoes	1
+RedBrick Pizza	1
+Regal Nails	1
+Relax The Back	1
+Rent-A-Center	1
+Restoration Hardware	1
+Romano's Macaroni Grill	1
+Rooms To Go	1
+Rudy's Country Store and Bar-B-Q	1
+Russell's Bakery	1
+Ruth's Chris Steak House	1
+Saint Laurent	1
+Salon Lofts	2
+Saltgrass Steak House	2
+SAS Factory Shoe Store	1
+Sbarro Pizza	1
+Schlotzsky's	5
+Scrubs & Beyond	1
+Self Edge	1
+Sephora	3
+SEV Laser	1
+Shake Shack	2
+Sharkey's Cuts For Kids	1
+Shipley Do-Nuts	4
+Shipley do-nuts	1
+Shoe Palace	1
+Shoe Storage 1	1
+Shoe Storage 2	1
+SiteOne Landscape Supply	1
+SKIMS	1
+Skinspirit	1
+Smoothie Factory	1
+Smoothie King	3
+Snarf's Sandwiches	1
+Snooze	3
+Sola Salon Studios	1
+Soma	1
+Sonic	17
+Southside Flying Pizza	1
+Southside Market & Barbeque	1
+Sport Clips	1
+Sprinkles	1
+Square Cow Movers	1
+Staples	1
+Starbucks	52
+Subway	27
+Suitsupply	1
+Supercuts	8
+Swarovski	1
+Sweetgreen	5
+Taco Bell	16
+Taco Cabana	8
+Taco Deli	1
+Tacodeli	8
+Talbots	1
+Tarka Indian Kitchen	1
+TCBY	2
+Texas Honey Ham	1
+TGF Haircutters	1
+The Baked Bear	1
+The Be Hive Deli & Market	1
+The Brass Tap	1
+The Cheesecake Factory	2
+The Kebab Shop	3
+The Lash Lounge	2
+The NOW: A Massage Boutique	1
+The Original Pancake House	1
+The Salty	1
+The Salvation Army	2
+The Tile Shop	1
+The Tox	1
+The Webster	1
+The Yard Milkshake Bar	1
+Thundercloud Subs	15
+ThunderCloud Subs	2
+Tiffany & Company	1
+Tommy Bahama	1
+Topgolf	1
+Torchy's Tacos	8
+Torrid	2
+Tory Burch	1
+Tous les Jours	1
+TravisMathew	1
+Trek	2
+Trek Bicycle Bee Cave	1
+Tropical Smoothie Cafe	1
+True Food Kitchen	2
+Tumi	1
+Two Hands	1
+Ulta Beauty	2
+UNTUCKit	1
+Uptown Cheapskate	1
+Urban Outfitters	2
+Vans	1
+Veronica Beard Austin	1
+Versace	1
+Victoria's Secret	1
+Vineyard Vines	1
+Vino Volo	1
+Vino Volo High Plains	1
+VIO Med Spa	1
+Voodoo Dougnut V	1
+Vuori	2
+Waffle House	3
+Walmart Garden Center	1
+Wendy's	14
+west elm	1
+Westlake High School Ninth Grade Cafeteria	1
+Whataburger	16
+Which Wich?	1
+Whole Earth Provision Co.	1
+Wienerschnitzel	1
+Wild Birds Unlimited	1
+Wingstop	4
+Woodcraft	1
+Woof Gang Bakery & Grooming	3
+World Market	3
+Xian Noodles	1
+XpresSpa	1
+XpressSpa	1
+Yard House	1
+Yogurtland	1
+Zales	1
+Zales Outlet	1
+Zara	1
+ZIMMERMANN Austin	1
+Zoës Kitchen	1
