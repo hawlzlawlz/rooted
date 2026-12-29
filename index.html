@@ -188,7 +188,7 @@ $('more').onclick = () => { shown += PAGE; render(); };
 const gh = location.hostname.match(/^(.+)\.github\.io$/);
 if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) + '/issues/new?title=Listing+problem';
 
-fetch('places.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
+fetch('places.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
   places = data.places;
   if (!places.length) { $('msg').textContent = 'The first list of shops is on its way. Check back soon.'; return; }
   $('updated').textContent = 'List refreshed ' + new Date(data.updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'America/Chicago'}) + '.';
