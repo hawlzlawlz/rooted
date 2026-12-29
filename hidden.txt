@@ -26,10 +26,14 @@ Bath & Body Works	4
 bb.q Chicken	1
 Ben Bridge	1
 Big Frog	2
+Bill Miller Bar-B-Q	1
+Bill Miller Bar-BQ	1
+Bill Miller BBQ	1
 BJ's	2
 Black Sheep Coffee	1
 Blo Blow Dry Bar	1
 bluemercury	2
+Bob's Steak & Chop House	1
 Bonobos	2
 Books Kinokuniya	1
 Boot Barn	1
@@ -49,19 +53,21 @@ C3 Presents	1
 Cabinets To Go	1
 calico	1
 California Pizza Kitchen	1
+Cane Rosso	1
 Capital One Café	2
 Caribou Coffee	1
 Carrabba's Italian Grill	1
 Carter's	1
 Cato	1
 CAVA	7
+Cavender's Boot City	2
 CB2	1
 Chick-fil-A	12
 Chili's	5
 Chipotle	14
 Chuck E. Cheese	1
 Church's Chicken	4
-Chuy's	4
+Chuy's	5
 Chēba Hut Toasted Subs	1
 Cicis	1
 Claire's	1
@@ -82,9 +88,12 @@ David Yurman	1
 David's Bridal	2
 Denny's	5
 Design Within Reach	1
+Dimassi's Mediterranean Buffet	2
 Dior	1
 Domino's	16
 Domino's Pizza (6483)	1
+Double Dave's Pizza	1
+Double Dave's Pizza Works	1
 DQ Grill & Chill	5
 Drybar	1
 DSW	2
@@ -103,6 +112,7 @@ Everything But Water	1
 Express	1
 Faherty	1
 Famous Footwear	1
+Famsa	1
 FastFrame & The Westlake Gallery	1
 Firehouse Subs	3
 First Watch	1
@@ -117,9 +127,12 @@ Forever 21	1
 FP Movement	1
 Francesca's	1
 Free People	2
+FREEBIRD	1
 Freebirds	5
 Gap	2
 Gatti's Pizza	2
+GattiTown Buffet & Gameroom	1
+Gloria's Latin Cuisine	1
 Golden Chick	3
 Golden Corral	2
 Gong Cha	2
@@ -144,11 +157,12 @@ Hobby Lobby	4
 Hoiden	1
 Home Depot	1
 Home Depot Garden Center	1
-Hopdoddy Burger Bar	3
+Hopdoddy Burger Bar	4
 Hui Lau Shan	1
 Hunt Dining Hall	1
 Ideal Image	1
 IHOP	5
+III Forks	1
 Ike's Love and Sandwiches	1
 In-N-Out Burger	4
 Insomnia Cookies	2
@@ -156,12 +170,13 @@ Intelligentsia	1
 IT'SUGAR	1
 Jack in the Box	16
 Jamba	2
-James Avery Jewelry	4
+James Avery Jewelry	5
 Jason's Deli	4
 Jeni's Splendid Ice Creams	1
 Jerry's Artarama	1
 Jersey Mike's Subs	12
 Jet's Pizza	1
+Jim's Restaurant	1
 Jimmy John's	8
 JINYA Ramen Bar	1
 Johnny Carino's	1
@@ -172,11 +187,12 @@ Just Food for Dogs	1
 K Pot Korean BBQ and Hot Pot	1
 Kalologie Medspa	1
 Kay Jewelers	1
-Kendra Scott	2
+Kendra Scott	3
 KFC	6
 Kid To Kid	1
 Kiehl's	1
 KOHLER Signature Store by Facets of Austin	1
+Kolache Factory	1
 Krispy Kreme	2
 Krispy Krunchy Chicken	1
 Kura Sushi	2
@@ -193,6 +209,8 @@ Levi's	1
 Lids	1
 Life Uniform	1
 Little Caesars	1
+Little Woodrow's	1
+Little Woodrows	1
 LiveWell Animal Hospital	1
 Loft	1
 LongHorn Steakhouse	2
@@ -200,13 +218,16 @@ Louis Vuitton	1
 Loveweld	1
 Lowe's Garden Center	1
 Luby's	1
+Luby’s	1
+Lucchese	1
 Lululemon	3
-Lupe Tortilla	1
+Lupe Tortilla	2
 Lush	2
 Mad Greens	1
 MAD greens	1
 Madewell	2
 Maggiano's Little Italy	1
+Mama Fu's	1
 Marco's Pizza	1
 Marie Callender's	1
 Mason's Famous Lobster Rolls	1
@@ -217,7 +238,7 @@ MCM	1
 Men's Wearhouse	1
 Menchie's	3
 Mendocino Farms	1
-Merit Coffee	1
+Merit Coffee	3
 Merle Norman	1
 Merle Norman Cosmetic Studio	1
 Michaels	2
@@ -227,9 +248,11 @@ MOD Pizza	5
 Modern Market	3
 Moon Valley Nurseries	1
 More Space Place	1
+Mr Gatti's Pizza	2
 Music and Arts	1
 MY SALON Suite	1
 Nando's	1
+Natural Pawz	1
 Nautical Bowls	1
 NAYA	1
 Nespresso	1
@@ -241,6 +264,7 @@ North Italia	1
 Nothing Bundt Cakes	3
 Nyx	1
 Office Depot	7
+Ojos Locos Sports Cantina	1
 Old Navy	2
 Olive Garden	1
 Once Upon a Child	1
@@ -256,10 +280,15 @@ Panera Bread	4
 Papa John's	5
 Papa Murphy's	1
 Paper Source	2
+Pappadeaux	1
+Pappadeux's Seafood Kitchen	1
+Pappasitos	1
 Paris Baguette	1
 Patagonia	1
 Paul Martin's Austin Grill	1
 Pei Wei	1
+Perry's Steakhouse	1
+Perry's Steakhouse & Grille	1
 Pet Supplies Plus	1
 Petco	4
 Peter Millar	1
@@ -274,6 +303,7 @@ Plato's Closet	1
 Pluckers Wing Bar	5
 Pokéworks	1
 Pollo Campero	1
+Pollo Regio	1
 Popeyes	8
 Postino	1
 Postino Bryker Woods	1
@@ -300,12 +330,15 @@ Rent-A-Center	1
 Restoration Hardware	1
 Romano's Macaroni Grill	1
 Rooms To Go	1
-Rudy's Country Store and Bar-B-Q	1
+Rudy's Country Store & Bar-B-Q	2
+Rudy's Country Store and Bar-B-Q	2
 Ruth's Chris Steak House	1
 Saint Laurent	1
+Salata	1
 Salon Lofts	2
 Saltgrass Steak House	2
 SAS Factory Shoe Store	1
+SAS Shoes	1
 Sbarro Pizza	1
 Schlotzsky's	5
 Scrubs & Beyond	1
@@ -320,6 +353,7 @@ Shoe Palace	1
 Shoe Storage 1	1
 Shoe Storage 2	1
 SiteOne Landscape Supply	1
+Sixty Vines	1
 SKIMS	1
 Skinspirit	1
 Smoothie Factory	1
@@ -338,11 +372,15 @@ Subway	27
 Suitsupply	1
 Supercuts	8
 Swarovski	1
+Sweet Paris	1
 Sweetgreen	5
 Taco Bell	16
 Taco Cabana	8
 Talbots	1
+Tandy Leather	1
 TCBY	2
+Tecovas	1
+Texadelphia	1
 TGF Haircutters	1
 The Baked Bear	1
 The Brass Tap	1
@@ -357,10 +395,11 @@ The Tile Shop	1
 The Tox	1
 The Webster	1
 The Yard Milkshake Bar	1
+Tiff's Treats	3
 Tiffany & Company	1
 Tommy Bahama	1
 Topgolf	1
-Torchy's Tacos	8
+Torchy's Tacos	9
 Torrid	2
 Tory Burch	1
 Tous les Jours	1
@@ -369,6 +408,9 @@ Trek	2
 Trek Bicycle Bee Cave	1
 Tropical Smoothie Cafe	1
 True Food Kitchen	2
+True Texas BBQ	2
+Truluck's	1
+Truluck's Seafood Steak & Crab	1
 Tumi	1
 Two Hands	1
 Ulta Beauty	2
@@ -376,6 +418,7 @@ UNTUCKit	1
 Uptown Cheapskate	1
 Urban Outfitters	2
 Vans	1
+Velvet Taco	2
 Veronica Beard Austin	1
 Versace	1
 Victoria's Secret	1
@@ -394,6 +437,7 @@ Whataburger	16
 Which Wich?	1
 Wienerschnitzel	1
 Wild Birds Unlimited	1
+Wings 'N More Restaurant & Bar	1
 Wingstop	4
 Woodcraft	1
 Woof Gang Bakery & Grooming	3
@@ -402,6 +446,7 @@ XpresSpa	1
 XpressSpa	1
 Yard House	1
 Yogurtland	1
+Zalat Pizza	2
 Zales	1
 Zales Outlet	1
 Zara	1
