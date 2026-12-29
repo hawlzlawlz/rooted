@@ -15,8 +15,6 @@ Arby's	3
 Arhaus	1
 Aritzia	1
 Ashley HomeStore	1
-Austin Pets Alive! Thrift	2
-Ava Spa & Nails	1
 Avenue	2
 Away	1
 Balenciaga	1
@@ -28,9 +26,6 @@ Bath & Body Works	4
 bb.q Chicken	1
 Ben Bridge	1
 Big Frog	2
-Bird's Barber Shop	1
-Bird's Barbershop	2
-Birds Barbershop	3
 BJ's	2
 Black Sheep Coffee	1
 Blo Blow Dry Bar	1
@@ -52,8 +47,6 @@ Burger King	7
 Bush's Chicken	1
 C3 Presents	1
 Cabinets To Go	1
-Cabo Bob's	3
-Cabo Bob’s	2
 calico	1
 California Pizza Kitchen	1
 Capital One Café	2
@@ -63,7 +56,6 @@ Carter's	1
 Cato	1
 CAVA	7
 CB2	1
-Chi'Lantro BBQ	4
 Chick-fil-A	12
 Chili's	5
 Chipotle	14
@@ -80,7 +72,6 @@ Corner Bakery	1
 Cost Cutters	1
 CoStar	1
 Coyote Ugly	1
-Craig O's Pizza & Pastaria	1
 Crumbl Cookies	2
 Culinary Drop Out	1
 Culver's	1
@@ -113,11 +104,9 @@ Express	1
 Faherty	1
 Famous Footwear	1
 FastFrame & The Westlake Gallery	1
-Finley's Barbershop	1
 Firehouse Subs	3
 First Watch	1
 Five Guys	1
-Fleet Coffee	2
 Fleet Feet	2
 Fleming's Prime Steakhouse and Wine Bar	1
 Flower Child	3
@@ -146,7 +135,6 @@ Gyu-Kaku	1
 H&M	1
 Half Price Books	3
 Hallmark	1
-Happy Chicks	1
 Hattie B's	1
 Hemline	1
 Herman Miller	1
@@ -180,8 +168,6 @@ Johnny Carino's	1
 Johnny Was	1
 JoS. A. Bank	1
 Journeys	1
-JuiceLand	13
-Juiceland	2
 Just Food for Dogs	1
 K Pot Korean BBQ and Hot Pot	1
 Kalologie Medspa	1
@@ -194,7 +180,6 @@ KOHLER Signature Store by Facets of Austin	1
 Krispy Kreme	2
 Krispy Krunchy Chicken	1
 Kura Sushi	2
-Kvetka Flower	1
 La Colombe Coffee Roasters	1
 La Madelaine	1
 la Madeleine	1
@@ -205,7 +190,6 @@ Lane Bryant	1
 Learning Express	1
 Learning Express Toys & Gifts	1
 Levi's	1
-Lick Honest Ice Creams	1
 Lids	1
 Life Uniform	1
 Little Caesars	1
@@ -227,18 +211,15 @@ Marco's Pizza	1
 Marie Callender's	1
 Mason's Famous Lobster Rolls	1
 Massage Envy	4
-Maximum FX Salon	1
 McCormick & Schmick's	1
 McDonald's	29
 MCM	1
-Medici Roasting	6
 Men's Wearhouse	1
 Menchie's	3
 Mendocino Farms	1
 Merit Coffee	1
 Merle Norman	1
 Merle Norman Cosmetic Studio	1
-Meson Sandwiches	1
 Michaels	2
 Mimi's Cafe	1
 Mitchell Gold & Bob Williams	1
@@ -266,7 +247,6 @@ Once Upon a Child	1
 Orange Leaf Frozen Yogurt	1
 Orvis	1
 Out of the Closet	1
-P. Terry's	15
 P.F. Chang's	2
 Painted Tree Boutique	1
 Palm Beach Tan	5
@@ -279,7 +259,6 @@ Paper Source	2
 Paris Baguette	1
 Patagonia	1
 Paul Martin's Austin Grill	1
-Pavement	1
 Pei Wei	1
 Pet Supplies Plus	1
 Petco	4
@@ -288,13 +267,11 @@ PetSmart	5
 Phenix Salon Suites	1
 Pink	1
 Pinkberry	1
-Pinthouse Pizza	2
 Pizza Hut	6
 Pizza Hut Delivery	1
 Plan Beach Tan	1
 Plato's Closet	1
 Pluckers Wing Bar	5
-Plume Salon	1
 Pokéworks	1
 Pollo Campero	1
 Popeyes	8
@@ -324,7 +301,6 @@ Restoration Hardware	1
 Romano's Macaroni Grill	1
 Rooms To Go	1
 Rudy's Country Store and Bar-B-Q	1
-Russell's Bakery	1
 Ruth's Chris Steak House	1
 Saint Laurent	1
 Salon Lofts	2
@@ -353,8 +329,6 @@ Snooze	3
 Sola Salon Studios	1
 Soma	1
 Sonic	17
-Southside Flying Pizza	1
-Southside Market & Barbeque	1
 Sport Clips	1
 Sprinkles	1
 Square Cow Movers	1
@@ -367,15 +341,10 @@ Swarovski	1
 Sweetgreen	5
 Taco Bell	16
 Taco Cabana	8
-Taco Deli	1
-Tacodeli	8
 Talbots	1
-Tarka Indian Kitchen	1
 TCBY	2
-Texas Honey Ham	1
 TGF Haircutters	1
 The Baked Bear	1
-The Be Hive Deli & Market	1
 The Brass Tap	1
 The Cheesecake Factory	2
 The Kebab Shop	3
@@ -388,8 +357,6 @@ The Tile Shop	1
 The Tox	1
 The Webster	1
 The Yard Milkshake Bar	1
-Thundercloud Subs	15
-ThunderCloud Subs	2
 Tiffany & Company	1
 Tommy Bahama	1
 Topgolf	1
@@ -425,14 +392,12 @@ west elm	1
 Westlake High School Ninth Grade Cafeteria	1
 Whataburger	16
 Which Wich?	1
-Whole Earth Provision Co.	1
 Wienerschnitzel	1
 Wild Birds Unlimited	1
 Wingstop	4
 Woodcraft	1
 Woof Gang Bakery & Grooming	3
 World Market	3
-Xian Noodles	1
 XpresSpa	1
 XpressSpa	1
 Yard House	1
