@@ -1,0 +1,131 @@
+[
+  {
+    "id": "extra/shed-pilates",
+    "name": "Shed Pilates + Fitness",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.32371,
+    "lon": -97.72544,
+    "address": "5555 North Lamar Boulevard, Unit L-139",
+    "website": "https://www.shedpilates.com"
+  },
+  {
+    "id": "extra/toddpilates-south",
+    "name": "ToddPilates & Barre",
+    "category": "fitness",
+    "type": "Barre & Pilates studio",
+    "emoji": "🩰",
+    "lat": 30.24179,
+    "lon": -97.78139,
+    "address": "2919 Menchaca Road, Suite 200",
+    "website": "https://www.toddpilates.com"
+  },
+  {
+    "id": "extra/toddpilates-north",
+    "name": "ToddPilates & Barre",
+    "category": "fitness",
+    "type": "Barre & Pilates studio",
+    "emoji": "🩰",
+    "lat": 30.37313,
+    "lon": -97.72416,
+    "address": "9029 Research Boulevard, Suite 200",
+    "website": "https://www.toddpilates.com"
+  },
+  {
+    "id": "extra/mod-fitness",
+    "name": "MOD Fitness",
+    "category": "fitness",
+    "type": "Barre & Pilates studio",
+    "emoji": "🩰",
+    "lat": 30.31458,
+    "lon": -97.74239,
+    "address": "4406 Burnet Road",
+    "website": "https://modfitness.com"
+  },
+  {
+    "id": "extra/reform-pilates",
+    "name": "Reform Pilates",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.29667,
+    "lon": -97.76778,
+    "address": "3110 Windsor Road, Suite A",
+    "website": "https://reformpilates.net"
+  },
+  {
+    "id": "extra/sheine-pilates",
+    "name": "Sheine Pilates",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.3534,
+    "lon": -97.72529,
+    "address": "1813 West Anderson Lane",
+    "website": "https://sheinepilates.com"
+  },
+  {
+    "id": "extra/lante",
+    "name": "Lante",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.37377,
+    "lon": -97.75493,
+    "address": "4043 Steck Avenue, Studio 1",
+    "website": "https://www.lantestudio.com"
+  },
+  {
+    "id": "extra/soma-reform",
+    "name": "Soma Reform",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.24887,
+    "lon": -97.7697,
+    "address": "2058 South Lamar Boulevard",
+    "website": "https://somareform.com"
+  },
+  {
+    "id": "extra/method-pilates",
+    "name": "Method Pilates",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.24904,
+    "lon": -97.75574,
+    "address": "1600 South 1st Street, Suite 130"
+  },
+  {
+    "id": "extra/atx-pilates",
+    "name": "ATX Pilates",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.24781,
+    "lon": -97.77468,
+    "address": "2300 South Lamar Boulevard, Suite 105"
+  },
+  {
+    "id": "extra/integral-pilates",
+    "name": "Integral Pilates",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.17072,
+    "lon": -97.82605,
+    "address": "10030 Menchaca Road"
+  },
+  {
+    "id": "extra/ballet-austin-pilates",
+    "name": "Ballet Austin Pilates Center",
+    "category": "fitness",
+    "type": "Pilates studio",
+    "emoji": "🤸",
+    "lat": 30.26646,
+    "lon": -97.74906,
+    "address": "501 West 3rd Street",
+    "website": "https://balletaustin.org"
+  }
+]

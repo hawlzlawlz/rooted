@@ -183,7 +183,7 @@ function schedule(p) {
 
 function status(p, now) {
   const oh = schedule(p);
-  if (!oh) return ['unknown', 'Hours not listed'];
+  if (!oh) return ['unknown', p.category === 'fitness' ? 'Check class times' : 'Hours not listed'];
   try {
     if (oh.getUnknown(now)) return ['unknown', 'Hours vary'];
     const next = oh.getNextChange(now);
@@ -291,7 +291,10 @@ function openDetail(i) {
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
   $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
-  try { $('dHours').replaceChildren(weekTable(p, now)); } catch (e) { $('dHours').textContent = p.hours; }
+  if (!p.oh) {
+    $('dHours').textContent = 'This place runs on class times, so check with them before you go. ';
+    if (p.website) { const a = el('a', '', 'Visit their website'); a.href = p.website; a.target = '_blank'; a.rel = 'noopener'; $('dHours').append(a); }
+  } else try { $('dHours').replaceChildren(weekTable(p, now)); } catch (e) { $('dHours').textContent = p.hours; }
   $('dPrev').disabled = i === 0; $('dNext').disabled = i === list.length - 1;
   if (!$('dialog').open) $('dialog').showModal();
   $('dialog').scrollTop = 0;
@@ -381,7 +384,8 @@ fetch('places.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return
   const sites = {};
   data.places.forEach(p => { if (p.website && !sites[p.name]) sites[p.name] = p.website; });
   data.places.forEach(p => { p.website = p.website || sites[p.name]; });
-  places = data.places.filter(schedule);  // only shops with hours we can read
+  // Only places with hours we can read, except fitness, where studios run on class times
+  places = data.places.filter(p => schedule(p) || p.category === 'fitness');
   if (!places.length) { $('msg').textContent = 'The first list of shops is on its way. Check back soon.'; return; }
   $('updated').textContent = 'List refreshed ' + new Date(data.updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'America/Chicago'}) + '.';
   render();

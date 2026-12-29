@@ -189,6 +189,10 @@ def main(src, out):
           f"{sum('hours' in p for p in final)} with hours")
     if len(final) < MIN_PLACES:
         sys.exit(f"Only {len(final)} places. Keeping the old places.json.")
+    # Local places OpenStreetMap is missing, until someone adds them there
+    for x in json.loads((Path(__file__).parent / "extra.json").read_text(encoding="utf-8")):
+        if not any(norm(p["name"]) == norm(x["name"]) and miles((p["lat"], p["lon"]), (x["lat"], x["lon"])) < 0.2 for p in final):
+            final.append(x)
     final.sort(key=lambda p: p["id"])
     Path(out).write_text(json.dumps(
         {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
