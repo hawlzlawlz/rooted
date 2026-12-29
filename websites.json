@@ -3,6 +3,7 @@
   {
    "name": "Machetes, Quesadillas Gigantes",
    "website": "https://taqueria-su-destino.business.site",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://taqueria-su-destino.business.site",
    "austin": false
@@ -10,6 +11,7 @@
   {
    "name": "The Ocean Lab",
    "website": "https://www.oceanlabatx.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.oceanlabatx.com/",
    "austin": false
@@ -17,6 +19,7 @@
   {
    "name": "Blenders & Bowls",
    "website": "https://www.blendersandbowlscafe.com",
+   "useInstead": null,
    "saw": "taken over: SITUS",
    "title": "99DEWA | Penyalur Agen Poker Online Resmi Terpercaya Gampang Win",
    "landsOn": "https://www.midlandasianfood.com/",
@@ -25,6 +28,7 @@
   {
    "name": "Body Collective",
    "website": "https://austinbodycollective.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://austinbodycollective.com",
    "austin": false
@@ -32,6 +36,7 @@
   {
    "name": "Little China",
    "website": "https://littlechina.co/",
+   "useInstead": null,
    "saw": "taken over: slot gacor",
    "title": "OFFICIAL SLOT88 APK - Login PARIS123: Portal Game Digital dengan Fitur dan Informasi Lengk",
    "landsOn": "https://linkparis.co/",
@@ -40,6 +45,7 @@
   {
    "name": "Tacodeli",
    "website": "https://locations.tacodeli.com/tacodeli-5346fd3548f4",
+   "useInstead": "https://locations.tacodeli.com/",
    "saw": "gone",
    "landsOn": "https://locations.tacodeli.com/tacodeli-5346fd3548f4",
    "austin": false
@@ -47,6 +53,7 @@
   {
    "name": "Big Nonnas",
    "website": "https://www.bignonnas.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.bignonnas.com/",
    "austin": false
@@ -54,6 +61,7 @@
   {
    "name": "ZIKI",
    "website": "https://zki.kitchen",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://zki.kitchen",
    "austin": false
@@ -61,6 +69,7 @@
   {
    "name": "Taqueria Monarca",
    "website": "http://ordertaqueriamonarca.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://ordertaqueriamonarca.com/",
    "austin": false
@@ -68,6 +77,7 @@
   {
    "name": "TSAOCAA",
    "website": "https://www.tsaocaatx.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.tsaocaatx.com/",
    "austin": false
@@ -75,6 +85,7 @@
   {
    "name": "Black Sheep Boxing",
    "website": "https://www.blacksheepboxing1.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.blacksheepboxing1.com/",
    "austin": false
@@ -82,6 +93,7 @@
   {
    "name": "Mythic Guitar Repair",
    "website": "https://www.mythicguitars.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.mythicguitars.com",
    "austin": false
@@ -89,6 +101,7 @@
   {
    "name": "Schors",
    "website": "https://www.schors.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.schors.com/",
    "austin": false
@@ -96,6 +109,7 @@
   {
    "name": "Asti",
    "website": "https://astiaustin.com/asti/",
+   "useInstead": "https://astiaustin.com/",
    "saw": "gone",
    "landsOn": "https://astiaustin.com/asti/",
    "austin": false
@@ -103,6 +117,7 @@
   {
    "name": "Canary Roost Karaoke Bar",
    "website": "https://canary-roost.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://canary-roost.business.site/",
    "austin": false
@@ -110,6 +125,7 @@
   {
    "name": "Parlor Beauty Bar",
    "website": "https://www.parlorbeautybar.com",
+   "useInstead": null,
    "saw": "taken over: situs",
    "title": "ALEXISTOGEL ✈️ Link Login Situs Slot Gacor & Bandar Toto 4D 2026",
    "landsOn": "https://statefairrecipes.com/",
@@ -118,6 +134,7 @@
   {
    "name": "Terrazzo Tea",
    "website": "https://terrazzotea.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://terrazzotea.com",
    "austin": false
@@ -125,6 +142,7 @@
   {
    "name": "TexaZuela",
    "website": "https://www.texazuela.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.texazuela.com/",
    "austin": false
@@ -132,6 +150,7 @@
   {
    "name": "Eight Ball Electric Tattoo",
    "website": "https://8ballelectrictattoo.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://8ballelectrictattoo.com/",
    "austin": false
@@ -139,6 +158,7 @@
   {
    "name": "Soupleaf Hot Pot",
    "website": "https://www.soupleafhotpot.com/ok",
+   "useInstead": "https://www.soupleafhotpot.com/",
    "saw": "gone",
    "landsOn": "https://www.soupleafhotpot.com/ok",
    "austin": false
@@ -146,6 +166,7 @@
   {
    "name": "Keto Kitchen",
    "website": "https://order.ubereats.com/austin/food-delivery/Keto%20Kitchen/HmenGa_fR-agbgqq7wINpw/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://order.ubereats.com/austin/food-delivery/Keto%20Kitchen/HmenGa_fR-agbgqq7wINpw/",
    "austin": false
@@ -153,6 +174,7 @@
   {
    "name": "China Family",
    "website": "https://chinafamilytx.com/",
+   "useInstead": null,
    "saw": "taken over: Situs",
    "title": "Ledak788 Kumpulan Situs Game Dengan Berbagai Pilihan Pencinta Game Seru",
    "landsOn": "https://jbeautybd.com/",
@@ -161,6 +183,7 @@
   {
    "name": "Tandoori Bistro",
    "website": "http://tandooribistroaustin.net/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://tandooribistroaustin.net/",
    "austin": false
@@ -168,6 +191,7 @@
   {
    "name": "Tien Jin Chinese Restaurant",
    "website": "http://www.tienjinrestaurant.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.tienjinrestaurant.com/",
    "austin": false
@@ -175,6 +199,7 @@
   {
    "name": "Iron Cactus",
    "website": "https://ironcactus.com/austin-downtown",
+   "useInstead": "https://ironcactus.com/",
    "saw": "gone",
    "landsOn": "https://ironcactus.com/austin-downtown",
    "austin": false
@@ -182,6 +207,7 @@
   {
    "name": "Bikinis Sports Bar & Grill",
    "website": "https://www.bikinissportsbarandgrill.com/Locations/austin-tx-6th-st/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.bikinissportsbarandgrill.com/Locations/austin-tx-6th-st/",
    "austin": false
@@ -189,6 +215,7 @@
   {
    "name": "Thai House",
    "website": "http://www.thaihouseaustin.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.thaihouseaustin.com",
    "austin": false
@@ -196,6 +223,7 @@
   {
    "name": "Cut Loose Hair Salon",
    "website": "http://www.cutlooseaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.cutlooseaustin.com/",
    "austin": false
@@ -203,6 +231,7 @@
   {
    "name": "Pho Thaison Vietnamese Cuisine",
    "website": "https://www.phothaisonaustin.com",
+   "useInstead": null,
    "saw": "taken over: situs",
    "title": "Deposit QRIS Praktis di FENDY188, Cuma Scan",
    "landsOn": "https://yuuponshow-price.com/",
@@ -211,6 +240,7 @@
   {
    "name": "Pizza Paradise",
    "website": "https://www.pizzaparadiseofaustin.com/",
+   "useInstead": null,
    "saw": "taken over: Situs",
    "title": "SLOT BONUS ▶ SPACEMAN88 : Link Situs Slot Depo 10K Bonus New Member 100, Modal Kecil Keunt",
    "landsOn": "https://applianceunitrepair.com/",
@@ -219,6 +249,7 @@
   {
    "name": "Mangia Pizza",
    "website": "https://www.mangiapizza.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.mangiapizza.com/",
    "austin": false
@@ -226,6 +257,7 @@
   {
    "name": "San Francisco Bakery & Cafe",
    "website": "https://www.sanfranciscobakeryandcafé.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.sanfranciscobakeryandcafé.com/",
    "austin": false
@@ -233,6 +265,7 @@
   {
    "name": "Studio Cuts",
    "website": "https://studio-cuts-hair-salon.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://studio-cuts-hair-salon.business.site/",
    "austin": false
@@ -240,6 +273,7 @@
   {
    "name": "Chi'Lantro",
    "website": "https://www.chilantrobbq.com/index",
+   "useInstead": "https://www.chilantrobbq.com/",
    "saw": "gone",
    "landsOn": "https://www.chilantrobbq.com/index",
    "austin": false
@@ -247,6 +281,7 @@
   {
    "name": "Pearl Dive Oyster Bar",
    "website": "https://www.pearldiveoysterbar.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.pearldiveoysterbar.com/",
    "austin": false
@@ -254,6 +289,7 @@
   {
    "name": "Saturn",
    "website": "https://saturnatx.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://saturnatx.com/",
    "austin": false
@@ -261,6 +297,7 @@
   {
    "name": "Bourbon Girl",
    "website": "http://bourbongirlaustin.com/site/",
+   "useInstead": "http://bourbongirlaustin.com/",
    "saw": "gone",
    "landsOn": "http://bourbongirlaustin.com/site/",
    "austin": false
@@ -268,6 +305,7 @@
   {
    "name": "Geisha Sushi & Grill",
    "website": "http://www.geisha6th.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.geisha6th.com/",
    "austin": false
@@ -275,21 +313,15 @@
   {
    "name": "Tears of Joy Hot Sauce Shop",
    "website": "https://www.tearsofjoysauces.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.tearsofjoysauces.com/",
    "austin": false
   },
   {
-   "name": "Zig Zag Salon",
-   "website": "http://zigzagsalon.com/",
-   "saw": "taken over: Slot Gacor",
-   "title": "Zeusslot88 : Link Alternatif Resmi Slot88 JP & Slot Gacor Online Hari Ini",
-   "landsOn": "https://www.erniebiggs.com/locations",
-   "austin": false
-  },
-  {
    "name": "Saigon On 7th",
    "website": "https://saigonlevendeur.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://saigonlevendeur.business.site/",
    "austin": false
@@ -297,6 +329,7 @@
   {
    "name": "Picnik",
    "website": "https://picnikaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://picnikaustin.com/",
    "austin": false
@@ -304,6 +337,7 @@
   {
    "name": "Red Farm",
    "website": "https://www.redfarmnyc.com/location/Austin/",
+   "useInstead": "https://www.redfarmnyc.com/",
    "saw": "gone",
    "landsOn": "https://www.redfarmnyc.com/location/Austin/",
    "austin": false
@@ -311,21 +345,15 @@
   {
    "name": "Proper Sandos",
    "website": "https://www.properhotel.com/austin/restaurants-bars/sandos/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.properhotel.com/austin/restaurants-bars/sandos/",
    "austin": false
   },
   {
-   "name": "Clown Dog Bikes",
-   "website": "https://www.clowndogbikes.com/",
-   "saw": "taken over: <title>Bike repair and bikes for sale |",
-   "title": "Bike repair and bikes for sale | Clown Dog Bikes",
-   "landsOn": "https://www.clowndogbikes.com/",
-   "austin": true
-  },
-  {
    "name": "Austin Aikikai",
    "website": "https://www.austinaikikai.org/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.austinaikikai.org/",
    "austin": false
@@ -333,6 +361,7 @@
   {
    "name": "Taqueria Guadalajara Arandas",
    "website": "https://taqueriasarandasaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://taqueriasarandasaustin.com/",
    "austin": false
@@ -340,6 +369,7 @@
   {
    "name": "Fat Cats: Organic Coffee & Desserts",
    "website": "https://www.fatcatsaustin.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.fatcatsaustin.com",
    "austin": false
@@ -347,6 +377,7 @@
   {
    "name": "Combo Donuts",
    "website": "https://www.combodonuts.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.combodonuts.com/",
    "austin": false
@@ -354,6 +385,7 @@
   {
    "name": "Central Standard",
    "website": "https://centralstandardaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://centralstandardaustin.com/",
    "austin": false
@@ -361,6 +393,7 @@
   {
    "name": "TouchWorks Massage Therapy",
    "website": "https://touchworksaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://touchworksaustin.com/",
    "austin": false
@@ -368,6 +401,7 @@
   {
    "name": "Fresh TOFU:  Food to Go",
    "website": "https://chinatownaustin.com/portfolio/fresh-tofu/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/fresh-tofu/",
    "austin": false
@@ -375,6 +409,7 @@
   {
    "name": "Kinda Krazy Kids & Kompany",
    "website": "https://kindakrazykids.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://kindakrazykids.com/",
    "austin": false
@@ -382,6 +417,7 @@
   {
    "name": "Las Mangonadas",
    "website": "https://www.lasmangonadasusa.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.lasmangonadasusa.com",
    "austin": false
@@ -389,6 +425,7 @@
   {
    "name": "SLAB BBQ & Beer",
    "website": "https://www.slabbarbecuerestaurantaustin.com/",
+   "useInstead": null,
    "saw": "taken over: situs",
    "title": "MIOTOTO | Direksi situs Bandar Togel 4D Berlisensi Resmi",
    "landsOn": "https://www.slabbarbecuerestaurantaustin.com/",
@@ -397,6 +434,7 @@
   {
    "name": "UZeat Restaurant",
    "website": "https://uzeat.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://uzeat.com/",
    "austin": false
@@ -404,6 +442,7 @@
   {
    "name": "Kalimotxo",
    "website": "https://kalimotxoatx.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://kalimotxoatx.com/",
    "austin": false
@@ -411,6 +450,7 @@
   {
    "name": "Lefty's Brick Bar",
    "website": "https://leftysbrickbar.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://leftysbrickbar.com/",
    "austin": false
@@ -418,6 +458,7 @@
   {
    "name": "VS Nails and Spa",
    "website": "https://vsnailspa.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://vsnailspa.com/",
    "austin": false
@@ -425,22 +466,16 @@
   {
    "name": "Dry Society Styling Lounge",
    "website": "https://www.drysocietystylinglounge.com/",
+   "useInstead": null,
    "saw": "taken over: situs",
    "title": "Prameks – Program Pembelajaran Fakultas Internasional",
    "landsOn": "https://www.prameks.com/",
    "austin": false
   },
   {
-   "name": "Zig Zag Salon",
-   "website": "http://www.zigzagsalon.com/",
-   "saw": "taken over: Slot Gacor",
-   "title": "Zeusslot88 : Link Alternatif Resmi Slot88 JP & Slot Gacor Online Hari Ini",
-   "landsOn": "https://www.erniebiggs.com/locations",
-   "austin": false
-  },
-  {
    "name": "Austin Leather Gallery",
    "website": "https://austinleathergallerytx.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://austinleathergallerytx.com/",
    "austin": false
@@ -448,6 +483,7 @@
   {
    "name": "T4 Nails & Spa",
    "website": "http://t4nails.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://t4nails.com/",
    "austin": false
@@ -455,6 +491,7 @@
   {
    "name": "El Jarocho Cuban and Mexican grill",
    "website": "https://eljarochoaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://eljarochoaustin.com/",
    "austin": false
@@ -462,6 +499,7 @@
   {
    "name": "Fresh Cup Frozen Yogurt",
    "website": "https://www.fcfroyousa.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.fcfroyousa.com/",
    "austin": false
@@ -469,6 +507,7 @@
   {
    "name": "Xin Foot Spa",
    "website": "https://xinfootspa.club/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://xinfootspa.club/",
    "austin": false
@@ -476,6 +515,7 @@
   {
    "name": "Bombay Express: Authentic Indian Café",
    "website": "https://bombayexpresstogo.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://bombayexpresstogo.com/",
    "austin": false
@@ -483,6 +523,7 @@
   {
    "name": "River City Twirl & Dance",
    "website": "https://movineasy.com/studios/river-city-twirl-and-dance/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://movineasy.com/studios/river-city-twirl-and-dance/",
    "austin": false
@@ -490,6 +531,7 @@
   {
    "name": "Envy Nails",
    "website": "https://envynailsaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://envynailsaustin.com/",
    "austin": false
@@ -497,6 +539,7 @@
   {
    "name": "Prime Taco Grille",
    "website": "https://primetacogrille.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://primetacogrille.com/",
    "austin": false
@@ -504,6 +547,7 @@
   {
    "name": "Wisp Lash Lounge",
    "website": "https://www.wisplashes.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.wisplashes.com/",
    "austin": false
@@ -511,6 +555,7 @@
   {
    "name": "Opera Café & Coffeehouse",
    "website": "http://www.operacafeaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.operacafeaustin.com/",
    "austin": false
@@ -518,6 +563,7 @@
   {
    "name": "Elegancia Kids",
    "website": "https://elegancia-kids.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://elegancia-kids.business.site/",
    "austin": false
@@ -525,6 +571,7 @@
   {
    "name": "Silkcut Hair Salon",
    "website": "https://chinatownaustin.com/portfolio/silk-cut-hair-salon/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/silk-cut-hair-salon/",
    "austin": false
@@ -532,6 +579,7 @@
   {
    "name": "First Chinese BBQ",
    "website": "https://www.firstchinesebbqaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.firstchinesebbqaustin.com/",
    "austin": false
@@ -539,6 +587,7 @@
   {
    "name": "MAX Line",
    "website": "https://chinatownaustin.com/portfolio/max-line-beauty-salon/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/max-line-beauty-salon/",
    "austin": false
@@ -546,6 +595,7 @@
   {
    "name": "Foot Relax",
    "website": "https://footrelaxaustintx.com/",
+   "useInstead": null,
    "saw": "taken over: domain for sale",
    "title": "footrelaxaustintx.com — 6y · 38 refs | ExpiredDomains.com",
    "landsOn": "https://expireddomains.com/domain/footrelaxaustintx.com?utm_source=redi",
@@ -554,6 +604,7 @@
   {
    "name": "Vu Travel & Music",
    "website": "https://chinatownaustin.com/portfolio/vu-travel-and-music-2/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/vu-travel-and-music-2/",
    "austin": false
@@ -561,6 +612,7 @@
   {
    "name": "Kelly's Hair Studio",
    "website": "https://chinatownaustin.com/portfolio/kellys-hair-studio/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/kellys-hair-studio/",
    "austin": false
@@ -568,6 +620,7 @@
   {
    "name": "Baguette House & Cafe",
    "website": "https://ordering.app/baguettehouse/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://ordering.app/baguettehouse/",
    "austin": false
@@ -575,6 +628,7 @@
   {
    "name": "Kim Son Jewelry",
    "website": "https://chinatownaustin.com/portfolio/kim-son-jewelry/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/kim-son-jewelry/",
    "austin": false
@@ -582,6 +636,7 @@
   {
    "name": "Pho Saigon Noodle House",
    "website": "https://phosaigonatx.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://phosaigonatx.business.site/",
    "austin": false
@@ -589,6 +644,7 @@
   {
    "name": "Ngoc Tran Jewelry",
    "website": "https://chinatownaustin.com/portfolio/ngoc-tran-jewelry/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/ngoc-tran-jewelry/",
    "austin": false
@@ -596,6 +652,7 @@
   {
    "name": "Hu Thieu My Tho",
    "website": "https://chinatownaustin.com/portfolio/duy-vietnamese-restaurant/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://chinatownaustin.com/portfolio/duy-vietnamese-restaurant/",
    "austin": false
@@ -603,6 +660,7 @@
   {
    "name": "Balkan Cafe & Grill",
    "website": "https://www.balkancafeandgrill.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.balkancafeandgrill.com/",
    "austin": false
@@ -610,6 +668,7 @@
   {
    "name": "Komal Latin Kitchen and Bar",
    "website": "https://komallkb.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://komallkb.com",
    "austin": false
@@ -617,6 +676,7 @@
   {
    "name": "Southwest & Western Jewelers",
    "website": "https://southwestjeweler.com",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://southwestjeweler.com",
    "austin": false
@@ -624,6 +684,7 @@
   {
    "name": "Gina's on Congress",
    "website": "https://www.ginasoncongress.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.ginasoncongress.com/",
    "austin": false
@@ -631,6 +692,7 @@
   {
    "name": "American June",
    "website": "https://americanjune.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://americanjune.com/",
    "austin": false
@@ -638,6 +700,7 @@
   {
    "name": "Madrasdhaba",
    "website": "https://madras-dhaba.business.site/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://madras-dhaba.business.site/",
    "austin": false
@@ -645,6 +708,7 @@
   {
    "name": "P & F Pet Provisions",
    "website": "https://www.pandfpet.shop/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://www.pandfpet.shop/",
    "austin": false
@@ -652,6 +716,7 @@
   {
    "name": "ChoSun Galbi",
    "website": "https://www.chosungalbiaustin.com/",
+   "useInstead": null,
    "saw": "taken over: Situs",
    "title": "SIPUTRI88 – Mengenal Platform Permainan Digital dengan Akses Fleksibel",
    "landsOn": "https://nurtureherwellness.com/",
@@ -660,6 +725,7 @@
   {
    "name": "Patrizi's",
    "website": "https://www.patrizis.com/cuernavaca-home",
+   "useInstead": "https://www.patrizis.com/",
    "saw": "gone",
    "landsOn": "https://www.patrizis.com/cuernavaca-home",
    "austin": false
@@ -667,6 +733,7 @@
   {
    "name": "The Rainey House",
    "website": "http://rainey-house.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://rainey-house.com/",
    "austin": false
@@ -674,6 +741,7 @@
   {
    "name": "Clive Bar",
    "website": "https://dunlapatx.com/clive-bar/",
+   "useInstead": "https://dunlapatx.com/",
    "saw": "gone",
    "landsOn": "https://dunlapatx.com/clive-bar/",
    "austin": false
@@ -681,6 +749,7 @@
   {
    "name": "Roppolo's Pizza",
    "website": "http://www.roppolospizzaaustin.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "http://www.roppolospizzaaustin.com/",
    "austin": false
@@ -688,6 +757,7 @@
   {
    "name": "Estelle's Social Lounge",
    "website": "https://www.estellesatx.com/",
+   "useInstead": null,
    "saw": "taken over: Slot Gacor",
    "title": "SLOT88 : SLOT88JP Link Slot Gacor Hari Ini Situs Judi Slot Online JP",
    "landsOn": "https://www.finsrestaurant.com/about",
@@ -696,6 +766,7 @@
   {
    "name": "Miss Behavin",
    "website": "https://missbehavin.store/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://missbehavin.store/",
    "austin": false
@@ -703,6 +774,7 @@
   {
    "name": "Valhalla",
    "website": "https://msha.ke/valhallatavern",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://msha.ke/valhallatavern",
    "austin": false
@@ -710,6 +782,7 @@
   {
    "name": "Scotty's BBQ",
    "website": "https://austinscottysbbq.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://austinscottysbbq.com/",
    "austin": false
@@ -717,6 +790,7 @@
   {
    "name": "Pure Peace Massage",
    "website": "https://purepeacemassage.wix.com/78756",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://purepeacemassage.wix.com/78756",
    "austin": false
@@ -724,6 +798,7 @@
   {
    "name": "P. Terry's",
    "website": "https://pterrys.com/locations/west-mlk",
+   "useInstead": "https://pterrys.com/",
    "saw": "gone",
    "landsOn": "https://pterrys.com/locations/west-mlk",
    "austin": false
@@ -731,6 +806,7 @@
   {
    "name": "Bloomers and Frocks",
    "website": "https://bloomersandfrocks.com/",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://bloomersandfrocks.com/",
    "austin": false
@@ -738,6 +814,7 @@
   {
    "name": "Austin Eastciders",
    "website": "https://austineastciders.com/pages/restaurant",
+   "useInstead": "https://austineastciders.com/",
    "saw": "gone",
    "landsOn": "https://austineastciders.com/pages/restaurant",
    "austin": false
@@ -745,6 +822,7 @@
   {
    "name": "Slab BBQ & Beer",
    "website": "https://dopebbq.com/locations-3",
+   "useInstead": null,
    "saw": "gone",
    "landsOn": "https://dopebbq.com/locations-3",
    "austin": false
@@ -752,6 +830,7 @@
   {
    "name": "Manna Korean Restaurant",
    "website": "http://www.manna-korean.com/",
+   "useInstead": null,
    "saw": "taken over: TOGEL",
    "title": "COLOKSGP (@coloksgp_official)",
    "landsOn": "https://links.coloksgp.ac/",
@@ -1238,33 +1317,6 @@
    "landsOn": "http://www.claypit.com/",
    "austin": false,
    "ok": true
-  },
-  {
-   "id": "way/312335030",
-   "name": "Clive Bar",
-   "address": "609 Davis Street",
-   "match": "Clive",
-   "matchAddress": "609 Davis St",
-   "score": 0.95,
-   "website": "https://dunlapatx.com/clive-bar/",
-   "saw": "gone",
-   "landsOn": "https://dunlapatx.com/clive-bar/",
-   "austin": false,
-   "ok": false
-  },
-  {
-   "id": "node/3852666895",
-   "name": "Clown Dog Bikes",
-   "address": "2821 San Jacinto Boulevard",
-   "match": "Clown Dog Bikes",
-   "matchAddress": "2821 San Jacinto Blvd",
-   "score": 1,
-   "website": "http://clowndogbikes.com/",
-   "saw": "taken over: <title>Bike repair and bikes for sale |",
-   "title": "Bike repair and bikes for sale | Clown Dog Bikes",
-   "landsOn": "https://clowndogbikes.com/",
-   "austin": true,
-   "ok": false
   },
   {
    "id": "node/8837114228",
@@ -1886,20 +1938,6 @@
    "ok": true
   },
   {
-   "id": "node/1481633321",
-   "name": "Iron Cactus",
-   "address": null,
-   "match": "Iron Cactus Mexican Restaurant and Margarita Bar",
-   "matchAddress": "606 Trinity St",
-   "score": 0.8,
-   "website": "https://ironcactus.com/",
-   "saw": "ok",
-   "title": "Iron Cactus Mexican Grill & Margarita Bar — Austin & San Antonio",
-   "landsOn": "https://ironcactus.com/",
-   "austin": true,
-   "ok": true
-  },
-  {
    "id": "node/14077899501",
    "name": "Juan More Taco",
    "address": null,
@@ -2181,7 +2219,7 @@
    "address": null,
    "match": "likely address",
    "website": "https://mianandbao.com",
-   "saw": "taken over: <title>mianandbao.com for sale |",
+   "saw": "taken over: <title>mianandbao.com for sale",
    "title": "mianandbao.com for sale | Spaceship.com",
    "landsOn": "https://mianandbao.com",
    "austin": false,
@@ -2788,20 +2826,6 @@
    "saw": "ok",
    "title": "Sorek | Premium Barbershop & Custom Menswear in Austin, TX",
    "landsOn": "https://www.sorek.com/",
-   "austin": true,
-   "ok": true
-  },
-  {
-   "id": "node/14114040601",
-   "name": "Soupleaf Hot Pot",
-   "address": "6929 Airport Boulevard",
-   "match": "Soupleaf Hot Pot",
-   "matchAddress": "6929 Airport Blvd",
-   "score": 1,
-   "website": "http://soupleafhotpot.com/",
-   "saw": "ok",
-   "title": "Soupleaf Hot Pot - Austin Hotpot",
-   "landsOn": "https://www.soupleafhotpot.com/",
    "austin": true,
    "ok": true
   },
@@ -3480,20 +3504,6 @@
    "landsOn": "https://www.yapaempanadas.com/",
    "austin": true,
    "ok": true
-  },
-  {
-   "id": "node/8285639162",
-   "name": "Zig Zag Salon",
-   "address": "8312 Burnet Road",
-   "match": "Zig Zag Salon",
-   "matchAddress": "8312 Burnet Rd",
-   "score": 1,
-   "website": "http://www.zigzagsalon.com/",
-   "saw": "taken over: Slot Gacor",
-   "title": "Zeusslot88 : Link Alternatif Resmi Slot88 JP & Slot Gacor Online Hari Ini",
-   "landsOn": "https://www.erniebiggs.com/locations",
-   "austin": false,
-   "ok": false
   },
   {
    "id": "way/381811236",
