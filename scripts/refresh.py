@@ -39,8 +39,8 @@ TYPES = {
     ("shop", "florist"): ("shop", "Florist", "💐"),
     ("shop", "garden_centre"): ("shop", "Plant shop", "🪴"),
     ("shop", "clothes"): ("shop", "Clothing shop", "👗"),
-    ("shop", "second_hand"): ("shop", "Second-hand shop", "🧥"),
-    ("shop", "antiques"): ("shop", "Antiques", "🕰️"),
+    ("shop", "second_hand"): ("thrift", "Second-hand shop", "🧥"),
+    ("shop", "antiques"): ("thrift", "Antiques", "🕰️"),
     ("shop", "art"): ("shop", "Art shop", "🎨"),
     ("shop", "craft"): ("shop", "Craft shop", "🧶"),
     ("shop", "jewelry"): ("shop", "Jeweler", "💍"),
@@ -58,7 +58,7 @@ TYPES = {
     ("shop", "shoe_repair"): ("service", "Shoe repair", "👞"),
     ("shop", "pet_grooming"): ("service", "Pet groomer", "🐩"),
     ("craft", "shoemaker"): ("service", "Shoemaker", "👞"),
-    ("shop", "charity"): ("shop", "Thrift store", "🧥"),
+    ("shop", "charity"): ("thrift", "Thrift store", "🧥"),
     ("shop", "comics"): ("shop", "Comic shop", "💥"),
     ("shop", "stationery"): ("shop", "Stationery shop", "✏️"),
     ("shop", "shoes"): ("shop", "Shoe shop", "👞"),
@@ -91,6 +91,18 @@ FITNESS = {
 }
 # Building gyms are usually named like this and aren't open to the public
 GENERIC_GYM = re.compile(r"(the )?(\w+ )?(fitness|exercise|workout|weight) ?(center|centre|room|area)|(the )?gym(nasium)?|yoga (room|studio)", re.I)
+
+
+# Shops mapped as clothing or furniture that sell second-hand
+MAYBE_THRIFT = ("clothes", "furniture", "shoes", "bag", "fashion_accessories", "interior_decoration")
+THRIFT_NAME = re.compile(r"\b(thrift|vintage|consign\w*|resale|second ?hand|flea market)\b", re.I)
+
+
+def thrift(t):
+    if (t.get("shop") in MAYBE_THRIFT and (t.get("second_hand") in ("yes", "only") or THRIFT_NAME.search(t["name"]))) \
+            or (t.get("amenity") == "marketplace" and THRIFT_NAME.search(t["name"])):
+        return "thrift", "Vintage and resale", "🧥"
+    return None
 
 
 def fitness(t):
@@ -141,6 +153,8 @@ def main(src, out):
     rules = json.loads((Path(__file__).parent / "overrides.json").read_text(encoding="utf-8"))
     hide = {norm(n) for n in rules["hide"]}
     keep = {norm(n) for n in rules["keep"]}
+    # Details checked on a shop's own site, for places OpenStreetMap has wrong or incomplete
+    fixes = json.loads((Path(__file__).parent / "fixes.json").read_text(encoding="utf-8"))
     places, stats, hidden = [], Counter(), Counter()
 
     for obj in osmium.FileProcessor(src).with_locations():
@@ -148,7 +162,7 @@ def main(src, out):
             continue
         t = dict(obj.tags)
         # A cafe that is also a shop is listed by its amenity
-        kind = next((TYPES[(k, t[k])] for k in ("amenity", "craft", "shop")
+        kind = thrift(t) or next((TYPES[(k, t[k])] for k in ("amenity", "craft", "shop")
                      if (k, t.get(k)) in TYPES), None) or fitness(t)
         pos = kind and position(obj)
         if not pos or miles(CENTER, pos) > MAX_MILES:
@@ -169,6 +183,7 @@ def main(src, out):
             "hours": t.get("opening_hours"),
             "website": web(t.get("website") or t.get("contact:website")),
         }
+        place.update(fixes.get(pid, {}))
         places.append({k: v for k, v in place.items() if v})
 
     # The same shop is sometimes mapped twice (a point and a building outline)

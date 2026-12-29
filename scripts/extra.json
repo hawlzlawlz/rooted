@@ -128,5 +128,17 @@
     "lon": -97.74906,
     "address": "501 West 3rd Street",
     "website": "https://balletaustin.org"
+  },
+  {
+    "id": "extra/room-service-vintage",
+    "name": "Room Service Vintage",
+    "category": "thrift",
+    "type": "Vintage and resale",
+    "emoji": "🧥",
+    "lat": 30.31738,
+    "lon": -97.7217,
+    "address": "117 East North Loop Boulevard",
+    "hours": "Mo-Su 10:00-20:00",
+    "website": "https://roomservicevintage.com/"
   }
 ]

@@ -52,7 +52,7 @@ def score(p, q):
 
 
 # Expired addresses are often for sale or taken over by gambling sites
-TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|<title>[^<]*(\bfor sale \||namebright|coming soon - namebright)|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
+TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|<title>[^<]*(\.(com|net|org) (is )?for sale|namebright)|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
                         r"\b(togel|slot gacor|judi online|situs|bandar|casino online)\b", re.I)
 
 
@@ -97,9 +97,13 @@ def main(src, places_file, out):
         seen = dict(zip(links, ex.map(lambda u: look(u, links[u]), links)))
         again = [u for u in links if seen[u]["saw"] == "gone"]
         seen.update(zip(again, ex.map(lambda u: look(u, links[u]), again)))
-    removed = [{"name": links[u], "website": u, **v} for u, v in seen.items() if v["saw"].startswith(("gone", "taken over"))]
-    bad = {m["website"] for m in removed}
-    print(f"{len(links)} links from OpenStreetMap checked, {len(bad)} gone or taken over")
+    # An old page on a working site: use the homepage instead
+    home = {u: re.match(r"https?://[^/]+/?", u)[0] for u in links if seen[u]["saw"] == "gone"}
+    home = {u: h for u, h in home.items() if h.rstrip("/") != u.rstrip("/")}
+    moved = {u: h for u, v, h in zip(home, map(lambda u: look(home[u], links[u]), home), home.values()) if v["saw"] == "ok"}
+    removed = [{"name": links[u], "website": u, "useInstead": moved.get(u), **v} for u, v in seen.items() if v["saw"].startswith(("gone", "taken over"))]
+    bad = {m["website"] for m in removed if not m["useInstead"]}
+    print(f"{len(links)} links from OpenStreetMap checked, {len(bad)} gone or taken over, {len(moved)} switched to the homepage")
 
     has = lambda p: p.get("website") and p["website"] not in bad
     named = {p["name"] for p in data["places"] if has(p)}
@@ -145,14 +149,16 @@ def apply(places_file, found_file):
     """Take out dead links and add the checked websites to places.json."""
     data = json.loads(Path(places_file).read_text(encoding="utf-8"))
     checked = json.loads(Path(found_file).read_text(encoding="utf-8"))
-    bad = {m["website"] for m in checked["removed"]}
+    bad = {m["website"]: m["useInstead"] for m in checked["removed"]}
     sites = {m["id"]: m["website"] for m in reversed(checked["found"]) if m["ok"]}
     overrides = json.loads((Path(__file__).parent / "site_overrides.json").read_text(encoding="utf-8"))
     sites.update({k: v["website"] for k, v in overrides.items()})
     added = 0
     for p in data["places"]:
         if p.get("website") in bad:
-            del p["website"]
+            p["website"] = bad[p["website"]]
+            if not p["website"]:
+                del p["website"]
         if not p.get("website") and sites.get(p["id"]):
             p["website"] = sites[p["id"]]
             added += 1

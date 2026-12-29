@@ -7,7 +7,7 @@ Find local spots in Austin with the big chains filtered out.
 **How it works**
 
 1. Every Monday, a GitHub Action downloads the Austin map file from [BBBike](https://download.bbbike.org/osm/bbbike/Austin/), built from OpenStreetMap.
-2. `scripts/refresh.py` picks out food, coffee, drinks, shops, services and fitness within 12 miles of downtown, and removes chains.
+2. `scripts/refresh.py` picks out food, coffee, drinks, shops, thrift stores, services and fitness within 12 miles of downtown, and removes chains.
 3. The results go in `places.json`, and the site reads that one file. If a refresh fails, the last good copy stays up.
 
 **Key decisions**
@@ -15,6 +15,7 @@ Find local spots in Austin with the big chains filtered out.
 - **Saved data, not live calls.** Shops change slowly. One download a week is fast for visitors and fair to a free, volunteer-run source.
 - **Big Texas chains don't count as local,** even ones that started in Austin. Small Austin-area groups do.
 - **Logos, with a fallback.** Brandfetch supplies logos by website address. Shops without one keep an emoji picture.
+- **Every link is checked.** Each week `scripts/websites.py` opens every shop website. Links that are gone, or that now lead to a gambling or for-sale page, are removed, and missing ones are looked up in Overture Maps. `websites.json` shows each result.
 - **No star ratings.** OpenStreetMap doesn't have them, and Rooted doesn't make them up.
 - **No hours, no listing.** Shops without hours are left out, so every result can say if it's open. Fitness is the exception, since studios run on class times.
 - **Your location stays with you.** Distance is worked out in the browser and never sent anywhere.
@@ -34,5 +35,7 @@ Find local spots in Austin with the big chains filtered out.
 `hidden.txt` lists every name the filter removed and how many locations it had.
 
 Then run **Actions > Refresh and publish > Run workflow**.
+
+Some website links come from [Overture Maps](https://overturemaps.org) places data (CDLA Permissive 2.0 and Apache 2.0, including Foursquare).
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.

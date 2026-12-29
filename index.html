@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rooted: local spots in Austin</title>
-<meta name="description" content="Find local food, coffee, shops, services and fitness in Austin, with the big chains filtered out.">
+<meta name="description" content="Find local food, coffee, shops, thrift stores, services and fitness in Austin, with the big chains filtered out.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Lora:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
 <section class="hero">
   <div class="eyebrow">Skip the big chains</div>
   <h1>Discover spots that are <em>actually</em> from here.</h1>
-  <p>Food, coffee, shops, services and fitness around Austin, with the big chains filtered out. Just around the corner from you.</p>
+  <p>Food, coffee, shops, thrift stores, services and fitness around Austin, with the big chains filtered out. Just around the corner from you.</p>
 </section>
 <section class="controls">
   <div class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Search by name or type" aria-label="Search by name or type"></div>
@@ -151,7 +151,7 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
 </dialog>
 <script src="opening_hours.js"></script>
 <script>
-const CATS = [['all','🌿 All'],['food','🍽 Food'],['coffee','☕ Coffee'],['drinks','🍺 Drinks'],['shop','🛍 Shops'],['service','💈 Services'],['fitness','💪 Fitness']];
+const CATS = [['all','🌿 All'],['food','🍽 Food'],['coffee','☕ Coffee'],['drinks','🍺 Drinks'],['shop','🛍 Shops'],['thrift','🧥 Thrifting'],['service','💈 Services'],['fitness','💪 Fitness']];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const AUSTIN = {lat:30.2672, lon:-97.7431, address:{country_code:'us', state:'Texas'}};
 // Rough neighborhood centers, used to name where you are without sending your location anywhere
@@ -243,6 +243,7 @@ const PALETTES = {
   drinks: ['#5d4037,#d4a017', '#6d2b4e,#c0748a', '#1b4332,#52b788'],
   shop: ['#5c7a6e,#a8c4b8', '#4a7c59,#a8d5a2', '#54607a,#a9b4cc', '#7a5c7a,#c9a8c4'],
   service: ['#2c3e50,#4a6274', '#5b4a6b,#a08bb0', '#3f5d5a,#86aaa4'],
+  thrift: ['#8a5a44,#d9b08c', '#6b4a6e,#c4a0c0', '#5f6b3f,#b9c48a'],
   fitness: ['#1f5f6b,#6fb3b8', '#a8503a,#e8a07a', '#3f4f7a,#8fa3d0']
 };
 // Restaurants all share one type, so the name hints at a better picture
