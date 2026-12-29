@@ -1,5 +1,6 @@
 24 Hour Fitness	2
 2nd STREET	1
+30 Minute Hit	1
 85°C	1
 Aaron's	1
 Aeropostale	1
@@ -8,6 +9,7 @@ Allen Edmonds	1
 alo	1
 Amazing Lash Studio	1
 American Eagle Outfitters	1
+AMLI South Shore fitness center	1
 Andy's Frozen Custard	1
 Ann Taylor	1
 Anthropologie	2
@@ -124,10 +126,10 @@ Famsa	1
 FastFrame & The Westlake Gallery	1
 Firehouse Subs	3
 First Watch	1
+Fitness Connection	1
 Five Guys	1
 Fleet Feet	2
 Fleming's Prime Steakhouse and Wine Bar	1
-Flow Yoga	3
 Flower Child	3
 Floyd's 99 Barbershop	1
 Fogo de Chão	1
@@ -143,6 +145,7 @@ Gatti's Pizza	2
 GattiTown Buffet & Gameroom	1
 Gloria's Latin Cuisine	1
 Gold's Gym	4
+Gold's Gym Burnet	1
 Golden Chick	3
 Golden Corral	2
 Gong Cha	2
@@ -203,6 +206,7 @@ KFC	6
 Kid To Kid	1
 Kiehl's	1
 KOHLER Signature Store by Facets of Austin	1
+Koko Fit Club	1
 Kolache Factory	1
 Krispy Kreme	2
 Krispy Krunchy Chicken	1
@@ -390,10 +394,12 @@ Starbucks	52
 Starting Strength	1
 Stretch Lab	1
 StretchLab	1
+Stride Fitness	1
 Subway	27
 Suitsupply	1
 Supercuts	8
 Swarovski	1
+Sweat440	1
 SWEAT440	1
 Sweet Paris	1
 Sweetgreen	5
