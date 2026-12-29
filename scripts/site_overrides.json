@@ -1,1 +1,78 @@
-{}
+{
+ "way/384563055": {
+  "name": "Austin Beerworks - Sprinkle Valley",
+  "website": "https://austinbeerworks.com"
+ },
+ "node/10584706729": {
+  "name": "Birds Barborshop",
+  "website": "https://birdsbarbershop.com/"
+ },
+ "node/7094681294": {
+  "name": "Dee Dee Thai",
+  "website": "https://www.deedeeatx.com/"
+ },
+ "node/10793572926": {
+  "name": "Seco2d Bar + Kitchen",
+  "website": "https://www.secondbarkitchen.com/"
+ },
+ "way/384256195": {
+  "name": "Saint Elmo Brewing Company",
+  "website": "http://www.stelmobrewing.com"
+ },
+ "node/8843074543": {
+  "name": "Texas Farmers' Market at Mueller",
+  "website": "https://texasfarmersmarket.org/"
+ },
+ "node/13463427501": {
+  "name": "ReStore Habitat for Humanity",
+  "website": "https://austinhabitat.org/restore/"
+ },
+ "way/381811214": {
+  "name": "Billy's on Burnet Road",
+  "website": "https://www.billysonburnet.com/"
+ },
+ "way/1020753276": {
+  "name": "DeSano Pizzeria Napoletana",
+  "website": "http://desanopizza.com/"
+ },
+ "way/379206897": {
+  "name": "DeSano Pizzeria Napoletana",
+  "website": "http://desanopizza.com/"
+ },
+ "node/3825152661": {
+  "name": "Double Trouble",
+  "website": "https://order.toasttab.com/online/doubletroubleatx"
+ },
+ "node/3314239454": {
+  "name": "ACL Live Shop",
+  "website": "https://www.acllive.com/"
+ },
+ "node/1483931115": {
+  "name": "Roaring Fork",
+  "website": "https://www.roaringfork.com/"
+ },
+ "way/236861776": {
+  "name": "Roaring Fork",
+  "website": "https://www.roaringfork.com/"
+ },
+ "node/530786892": {
+  "name": "Top Notch",
+  "website": "https://www.topnotchaustin.com/"
+ },
+ "node/4933514976": {
+  "name": "Annie's",
+  "website": null
+ },
+ "way/328631289": {
+  "name": "The Pub",
+  "website": null
+ },
+ "node/5331592811": {
+  "name": "Third Coast Fitness",
+  "website": null
+ },
+ "node/13873366720": {
+  "name": "Live Oak",
+  "website": null
+ }
+}

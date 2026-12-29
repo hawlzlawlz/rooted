@@ -1,8 +1,9 @@
 """Find websites for places OpenStreetMap has none for, using Overture Maps places.
 
-Usage: python scripts/websites.py overture.geojson places.json websites.json [--apply]
+Usage: python scripts/websites.py overture.geojson places.json websites.json   (find and check)
+       python scripts/websites.py apply places.json websites.json              (add to places.json)
 
-Writes every match to websites.json for review. With --apply, also adds them to places.json.
+websites.json keeps every match, good or bad, for review.
 A site is only used when it opens, stays on a sensible address and names the shop.
 Likely addresses to try for unmatched shops are in scripts/site_candidates.json, by shop name.
 Hand-checked answers live in scripts/site_overrides.json: a URL to use, or null for "no site".
@@ -16,7 +17,7 @@ from refresh import miles, web
 
 # Words that don't identify a shop by themselves
 GENERIC = set("""the a and of at in on n austin tx texas atx north south east west central downtown domain
-bar cafe coffee shop house restaurant grill kitchen food co company llc inc salon spa nails nail hair barber
+bar pub cafe coffee shop house restaurant grill kitchen food co company llc inc salon spa nails nail hair barber
 barbershop studio gym fitness yoga pilates crossfit massage bakery donuts donut pizza tacos taco bbq store""".split())
 NOT_OWN_SITE = re.compile(
     r"(^|\.)(facebook|instagram|yelp|twitter|x|tiktok|youtube|linktr|google|goo|bit|tripadvisor|doordash|ubereats|"
@@ -52,7 +53,7 @@ def score(p, q):
 
 # Expired addresses are often for sale or taken over by gambling sites
 TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
-                        r"togel|slot gacor|judi|casino online|toto", re.I)
+                        r"\b(togel|slot gacor|judi online|situs|bandar|casino online)\b", re.I)
 
 
 def host(url):
@@ -78,10 +79,13 @@ def look(url, name):
         saw = "ok"
     else:
         saw = "doesn't name the shop"
-    return {"saw": saw, "landsOn": final, "austin": bool(re.search(r"austin|\b787\d\d\b|\b512\b", text, re.I))}
+    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
+    if saw == "taken over":
+        saw += ": " + TAKEN_OVER.search(text)[0]
+    return {"saw": saw, "title": " ".join(html.unescape(title[1]).split())[:90] if title else "", "landsOn": final, "austin": bool(re.search(r"austin|\b787\d\d\b|\b512\b", text, re.I))}
 
 
-def main(src, places_file, out, apply):
+def main(src, places_file, out):
     data = json.loads(Path(places_file).read_text(encoding="utf-8"))
     overrides = json.loads((Path(__file__).parent / "site_overrides.json").read_text(encoding="utf-8"))
     named = {p["name"] for p in data["places"] if p.get("website")}
@@ -114,24 +118,29 @@ def main(src, places_file, out, apply):
             m.update(seen)
             # A site that blocks scripts can't be read, so its address has to name the shop instead
             mine = "".join(w for w in words(m["name"]) if w not in GENERIC)
-            named = bool(mine) and mine in "".join(words(host(m["website"])))
+            named = len(mine) > 4 and mine in "".join(words(host(m["website"])))
             m["ok"] = (m["saw"] == "ok" or m["saw"] == "blocked" and named) if "score" in m else m["saw"] == "ok" and m["austin"]
-    found += [m for m in tries if m["ok"] or m["saw"] == "blocked"]
+    found += [m for m in tries if m["saw"] != "gone"]
     found.sort(key=lambda m: (m["name"].lower(), m["id"], not m["ok"]))
     print(f"{len(todo)} without a website, {len(pool)} Overture places with one, {len(matched)} matched, "
           f"{len({m['id'] for m in found if m['ok']})} shops with a site that checks out")
     Path(out).write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    if apply:
-        sites = {m["id"]: m["website"] for m in reversed(found) if m["ok"]}
-        sites.update(overrides)
-        for p in data["places"]:
-            if p["id"] in sites:
-                p.pop("website", None)
-                if sites[p["id"]]:
-                    p["website"] = sites[p["id"]]
-        Path(places_file).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+def apply(places_file, found_file):
+    """Add the checked websites to places.json. OpenStreetMap's own websites are left alone."""
+    data = json.loads(Path(places_file).read_text(encoding="utf-8"))
+    sites = {m["id"]: m["website"] for m in reversed(json.loads(Path(found_file).read_text(encoding="utf-8"))) if m["ok"]}
+    overrides = json.loads((Path(__file__).parent / "site_overrides.json").read_text(encoding="utf-8"))
+    sites.update({k: v["website"] for k, v in overrides.items()})
+    added = 0
+    for p in data["places"]:
+        if not p.get("website") and sites.get(p["id"]):
+            p["website"] = sites[p["id"]]
+            added += 1
+    print(f"{added} websites added")
+    Path(places_file).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4], "--apply" in sys.argv)
+    apply(*sys.argv[2:4]) if sys.argv[1] == "apply" else main(*sys.argv[1:4])
