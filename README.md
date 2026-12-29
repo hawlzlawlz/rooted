@@ -22,6 +22,8 @@ Find local spots in Austin with the big chains filtered out.
 
 **Known limits:** a chain is hidden if it is tagged as a brand, appears more than 4 times in the area, or is on the hide list. Some still slip through. Not showing up as a chain doesn't prove a shop is independently owned.
 
+**Adding a photo:** put it in `photos/`, then add the place's id and file name to `photos.json`. Only use photos you took or have permission to use.
+
 **Adding a missing place:** add it to `scripts/extra.json`. These were looked up by hand, so check them now and then.
 
 **Fixing the list:** edit `scripts/overrides.json`.
