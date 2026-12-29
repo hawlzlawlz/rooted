@@ -3,9 +3,11 @@
 Usage: python scripts/websites.py overture.geojson places.json websites.json [--apply]
 
 Writes every match to websites.json for review. With --apply, also adds them to places.json.
+A site is only used when it opens, stays on a sensible address and names the shop.
+Likely addresses to try for unmatched shops are in scripts/site_candidates.json, by shop name.
 Hand-checked answers live in scripts/site_overrides.json: a URL to use, or null for "no site".
 """
-import json, re, sys, unicodedata, urllib.error, urllib.request
+import html, json, re, sys, unicodedata, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -18,7 +20,8 @@ bar cafe coffee shop house restaurant grill kitchen food co company llc inc salo
 barbershop studio gym fitness yoga pilates crossfit massage bakery donuts donut pizza tacos taco bbq store""".split())
 NOT_OWN_SITE = re.compile(
     r"(^|\.)(facebook|instagram|yelp|twitter|x|tiktok|youtube|linktr|google|goo|bit|tripadvisor|doordash|ubereats|"
-    r"grubhub|postmates|seamless|opentable|foursquare|mapquest|yellowpages|groupon|classpass|whatsapp)\.[a-z.]+$", re.I)
+    r"grubhub|postmates|seamless|opentable|foursquare|mapquest|yellowpages|whitepages|groupon|classpass|whatsapp|"
+    r"hub|jotform|cafesplanet|bestcafes|cafecityguide|dinehere|placeweb|posh|mryum|meandu|ticketliquidator|heb)\.[a-z.]+$", re.I)
 
 
 def words(name):
@@ -47,18 +50,35 @@ def score(p, q):
     return ratio if ratio >= 0.85 else 0
 
 
-def alive(url):
-    """False only when the site is clearly gone. Sites that block scripts count as alive."""
+# Expired addresses are often for sale or taken over by gambling sites
+TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
+                        r"togel|slot gacor|judi|casino online|toto", re.I)
+
+
+def host(url):
+    return re.sub(r"^https?://(www\.)?([^/:?#]+).*", r"\2", url.lower())
+
+
+def look(url, name):
+    """Open a site and say what we saw: ok, gone, blocked, taken over or doesn't name the shop."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Rooted link check; github.com/hawlzlawlz/rooted)"})
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Rooted link check; github.com/hawlzlawlz/rooted)"})
         with urllib.request.urlopen(req, timeout=20) as r:
-            return True, r.geturl()
+            final, page = r.geturl(), r.read(1_500_000).decode("utf-8", "ignore")
     except urllib.error.HTTPError as e:
-        return e.code not in (404, 410), url
-    except urllib.error.URLError as e:
-        return "Name or service" not in str(e) and "No address" not in str(e) and "refused" not in str(e), url
-    except Exception:
-        return True, url
+        return {"saw": "gone" if e.code in (404, 410) else "blocked", "landsOn": url, "austin": False}
+    except Exception as e:
+        return {"saw": "gone", "landsOn": url, "austin": False}
+    text = html.unescape(re.sub(r"(?s)<(script|style)\b(?![^>]*ld\+json).*?</\1>", " ", page))
+    squashed = "".join(words(re.sub(r"<[^>]+>", " ", text) + " " + " ".join(re.findall(r'(?:content|alt|title)="([^"]*)"', text))))
+    mine = [w for w in words(name) if w not in GENERIC] or words(name)
+    if TAKEN_OVER.search(text):
+        saw = "taken over"
+    elif "".join(mine) in squashed or "".join(words(name)) in squashed or "".join(mine) in "".join(words(host(final))):
+        saw = "ok"
+    else:
+        saw = "doesn't name the shop"
+    return {"saw": saw, "landsOn": final, "austin": bool(re.search(r"austin|\b787\d\d\b|\b512\b", text, re.I))}
 
 
 def main(src, places_file, out, apply):
@@ -85,15 +105,25 @@ def main(src, places_file, out, apply):
         if s >= 0.7:
             found.append({"id": p["id"], "name": p["name"], "address": p.get("address"), "match": q["name"],
                           "matchAddress": q["address"], "score": round(s, 2), "website": q["site"]})
+    matched = {m["id"] for m in found}
+    guesses = json.loads((Path(__file__).parent / "site_candidates.json").read_text(encoding="utf-8"))
+    tries = [{"id": p["id"], "name": p["name"], "address": p.get("address"), "match": "likely address", "website": u}
+             for p in todo for u in guesses.get(p["name"], [])]
     with ThreadPoolExecutor(8) as ex:
-        for m, (ok, final) in zip(found, ex.map(lambda m: alive(m["website"]), found)):
-            m["ok"], m["landsOn"] = ok, final
-    print(f"{len(todo)} without a website, {len(pool)} Overture places with one, {len(found)} matched, "
-          f"{sum(m['ok'] for m in found)} with a working site")
+        for m, seen in zip(found + tries, ex.map(lambda m: look(m["website"], m["name"]), found + tries)):
+            m.update(seen)
+            # A site that blocks scripts can't be read, so its address has to name the shop instead
+            mine = "".join(w for w in words(m["name"]) if w not in GENERIC)
+            named = bool(mine) and mine in "".join(words(host(m["website"])))
+            m["ok"] = (m["saw"] == "ok" or m["saw"] == "blocked" and named) if "score" in m else m["saw"] == "ok" and m["austin"]
+    found += [m for m in tries if m["ok"] or m["saw"] == "blocked"]
+    found.sort(key=lambda m: (m["name"].lower(), m["id"], not m["ok"]))
+    print(f"{len(todo)} without a website, {len(pool)} Overture places with one, {len(matched)} matched, "
+          f"{len({m['id'] for m in found if m['ok']})} shops with a site that checks out")
     Path(out).write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     if apply:
-        sites = {m["id"]: m["website"] for m in found if m["ok"]}
+        sites = {m["id"]: m["website"] for m in reversed(found) if m["ok"]}
         sites.update(overrides)
         for p in data["places"]:
             if p["id"] in sites:
