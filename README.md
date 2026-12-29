@@ -14,7 +14,8 @@ Find local spots in Austin with the big chains filtered out.
 
 - **Saved data, not live calls.** Shops change slowly. One download a week is fast for visitors and fair to a free, volunteer-run source.
 - **No star ratings.** OpenStreetMap doesn't have them, and Rooted doesn't make them up.
-- **Unknown hours say so.** They are never guessed.
+- **No hours, no listing.** Shops without hours are left out, so every result can say if it's open.
+- **Your location stays with you.** Distance is worked out in the browser and never sent anywhere.
 - **MVP scope:** names, types, hours and map links. Nothing else until those are solid.
 
 **Known limits:** a chain is hidden if it is tagged as a brand, appears more than 4 times in the area, or is on the hide list. Some still slip through. Not showing up as a chain doesn't prove a shop is independently owned.

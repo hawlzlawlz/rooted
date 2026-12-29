@@ -22,10 +22,15 @@ h1{font:600 clamp(2rem,6vw,3.2rem)/1.15 'Playfair Display',serif;max-width:14em;
 input{width:100%;max-width:520px;padding:.8rem 1rem;border:1.5px solid var(--tan);border-radius:14px;background:var(--card);color:inherit;font:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.where{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.where button,.where select{min-height:44px;padding:.4rem 1rem;border-radius:99px;font:inherit}
+.where button{border:0;background:var(--dark);color:var(--cream)}
+.where select{border:1.5px solid var(--tan);background:var(--card);color:var(--brown);max-width:100%}
+.note{color:var(--brown);font-size:.9rem;margin-top:.5rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.75rem}
 .chip{min-height:44px;padding:.4rem 1rem;border:1.5px solid var(--tan);border-radius:99px;background:none;color:var(--brown)}
 .chip[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:var(--cream)}
-.count{color:var(--brown);margin-bottom:1rem}
+.count{font:600 1.3rem 'Playfair Display',serif;margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1rem;align-items:start;list-style:none}
 .card{background:var(--card);border:1px solid var(--tan);border-radius:18px;padding:1.1rem 1.2rem;overflow-wrap:anywhere}
 .top{display:flex;gap:.9rem;align-items:flex-start}
@@ -54,6 +59,17 @@ footer p+p{margin-top:.5rem}footer a{color:var(--rust)}
     <p>Food, coffee, shops and services around Austin, with the big chains filtered out.</p>
   </section>
   <input id="search" type="search" placeholder="Search by name or type" aria-label="Search by name or type">
+  <div class="where">
+    <button type="button" id="locate">📍 Use my location</button>
+    <select id="area" aria-label="Neighborhood"></select>
+    <select id="radius" aria-label="Distance">
+      <option value="1">Within 1 mile</option>
+      <option value="3" selected>Within 3 miles</option>
+      <option value="5">Within 5 miles</option>
+      <option value="99">Any distance</option>
+    </select>
+  </div>
+  <p class="note" id="note" role="status">Your location stays on your device.</p>
   <div class="chips" id="chips"></div>
   <p class="count" id="count" role="status"></p>
   <ul class="grid" id="grid"></ul>
@@ -70,9 +86,21 @@ footer p+p{margin-top:.5rem}footer a{color:var(--rust)}
 const CATS = [['all','All'],['food','Food'],['coffee','Coffee'],['drinks','Drinks'],['shop','Shops'],['service','Services']];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const AUSTIN = {lat:30.2672, lon:-97.7431, address:{country_code:'us', state:'Texas'}};
-const PAGE = 60, RANK = {open:0, soon:0, unknown:1, closed:2};
+// Rough neighborhood centers, used to name where you are without sending your location anywhere
+const AREAS = {
+  'Downtown Austin':[30.2672,-97.7431], 'East Austin':[30.2640,-97.7160], 'Hyde Park':[30.3060,-97.7270],
+  'North Loop':[30.3185,-97.7220], 'Mueller':[30.2985,-97.7050], 'UT Campus':[30.2860,-97.7390],
+  'Clarksville':[30.2800,-97.7580], 'Tarrytown':[30.2950,-97.7750], 'Rosedale':[30.3130,-97.7470],
+  'Crestview':[30.3420,-97.7260], 'Allandale':[30.3390,-97.7450], 'North Lamar':[30.3650,-97.6950],
+  'The Domain':[30.4020,-97.7250], 'Arboretum':[30.3930,-97.7500], 'South Congress':[30.2480,-97.7500],
+  'Bouldin Creek':[30.2520,-97.7560], 'Zilker':[30.2580,-97.7700], 'South Lamar':[30.2430,-97.7820],
+  'Riverside':[30.2360,-97.7230], 'St. Elmo':[30.2170,-97.7610], 'Westgate':[30.2290,-97.8010],
+  'Sunset Valley':[30.2260,-97.8160], 'Oak Hill':[30.2340,-97.8700], 'South Austin':[30.1900,-97.7900],
+  'Westlake':[30.2900,-97.8080]
+};
+const PAGE = 60, OPEN = ['open', 'soon'];
 const $ = id => document.getElementById(id);
-let places = [], cat = 'all', openOnly = false, shown = PAGE;
+let here = AREAS['Downtown Austin'], hereName = 'Downtown Austin', places = [], cat = 'all', openOnly = false, shown = PAGE;
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -80,6 +108,13 @@ const el = (tag, cls, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
+
+function miles(aLat, aLon, bLat, bLon) {
+  const f = Math.PI / 180, x = Math.sin((bLat - aLat) * f / 2), y = Math.sin((bLon - aLon) * f / 2);
+  return 7917.5 * Math.asin(Math.sqrt(x * x + Math.cos(aLat * f) * Math.cos(bLat * f) * y * y));
+}
+const nearestArea = (lat, lon) => Object.entries(AREAS).map(([n, c]) => [miles(lat, lon, ...c), n]).sort((a, b) => a[0] - b[0])[0];
+const away = d => d < 0.1 ? 'Under 0.1 mi away' : d.toFixed(1) + ' mi away';
 
 // Shops keep Austin time, wherever the visitor is
 function austinNow() {
@@ -137,7 +172,7 @@ const allDay = (s, a, b) => +s[0] <= +a && +s[1] >= +b;
 function card(p, now) {
   const li = el('li', 'card'), top = el('div', 'top'), head = el('div');
   const emoji = el('span', 'emoji', p.emoji); emoji.setAttribute('aria-hidden', 'true');
-  head.append(el('h2', '', p.name), el('div', 'type', p.type));
+  head.append(el('h2', '', p.name), el('div', 'type', p.type + ' · ' + away(p.mi)));
   top.append(emoji, head);
   li.append(top, el('p', 'status ' + p.st[0], p.st[1]));
   if (p.oh) {
@@ -159,16 +194,16 @@ function card(p, now) {
 
 function render() {
   if (!places.length) return;
-  const now = austinNow(), q = $('search').value.trim().toLowerCase();
-  places.forEach(p => { if (p.at !== +now) { p.st = status(p, now); p.at = +now; } });
+  const now = austinNow(), max = +$('radius').value, q = $('search').value.trim().toLowerCase();
+  places.forEach(p => { if (p.at !== +now) { p.st = status(p, now); p.at = +now; } p.mi = miles(...here, p.lat, p.lon); });
   const list = places.filter(p => (cat === 'all' || p.category === cat) &&
       (!q || (p.name + ' ' + p.type).toLowerCase().includes(q)) &&
-      (!openOnly || RANK[p.st[0]] === 0))
-    .sort((a, b) => RANK[a.st[0]] - RANK[b.st[0]] || a.name.localeCompare(b.name));
+      p.mi <= max && (!openOnly || OPEN.includes(p.st[0])))
+    .sort((a, b) => a.mi - b.mi || a.name.localeCompare(b.name));
   $('grid').replaceChildren(...list.slice(0, shown).map(p => card(p, now)));
-  $('count').textContent = list.length.toLocaleString() + (list.length === 1 ? ' place' : ' places');
+  $('count').textContent = list.length.toLocaleString() + ' found near ' + hereName;
   $('msg').hidden = list.length > 0;
-  $('msg').textContent = 'No spots found. Try another search or filter.';
+  $('msg').textContent = 'No spots found. Try a wider distance, another search or another filter.';
   $('more').hidden = list.length <= shown;
 }
 
@@ -184,12 +219,31 @@ chip('Open now', false, b => { openOnly = !openOnly; shown = PAGE; b.setAttribut
 $('search').oninput = () => { shown = PAGE; render(); };
 $('more').onclick = () => { shown += PAGE; render(); };
 
+Object.keys(AREAS).sort().forEach(n => $('area').append(new Option(n, n, n === hereName, n === hereName)));
+function setPlace(lat, lon, name) { here = [lat, lon]; hereName = name; shown = PAGE; render(); }
+$('area').onchange = () => { const n = $('area').value; setPlace(...AREAS[n], n); $('note').textContent = 'Your location stays on your device.'; };
+$('radius').onchange = () => { shown = PAGE; render(); };
+function locate() {
+  if (!navigator.geolocation) { $('note').textContent = 'This browser can’t share a location. Pick a neighborhood instead.'; return; }
+  $('note').textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude: lat, longitude: lon} = pos.coords, [d, name] = nearestArea(lat, lon);
+    if (miles(...AREAS['Downtown Austin'], lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; return; }
+    if (d < 2) $('area').value = name;
+    setPlace(lat, lon, d < 2 ? name : 'you');
+    $('note').textContent = 'Sorted by distance from you. Your location stays on your device.';
+  }, () => { $('note').textContent = 'Couldn’t get your location. Pick a neighborhood instead.'; }, {maximumAge: 300000, timeout: 10000});
+}
+$('locate').onclick = locate;
+// Skip the button on later visits once permission is given
+if (navigator.permissions) navigator.permissions.query({name: 'geolocation'}).then(p => { if (p.state === 'granted') locate(); }).catch(() => {});
+
 // On GitHub Pages, send reports to this project's issues
 const gh = location.hostname.match(/^(.+)\.github\.io$/);
 if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) + '/issues/new?title=Listing+problem';
 
 fetch('places.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
-  places = data.places;
+  places = data.places.filter(schedule);  // only shops with hours we can read
   if (!places.length) { $('msg').textContent = 'The first list of shops is on its way. Check back soon.'; return; }
   $('updated').textContent = 'List refreshed ' + new Date(data.updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'America/Chicago'}) + '.';
   render();
