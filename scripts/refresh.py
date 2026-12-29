@@ -79,6 +79,37 @@ TYPES = {
     ("shop", "massage"): ("service", "Massage studio", "💆"),
 }
 
+FITNESS = {
+    "pilates": ("Pilates studio", "🤸"), "yoga": ("Yoga studio", "🧘"), "climbing": ("Climbing gym", "🧗"),
+    "bouldering": ("Climbing gym", "🧗"), "boxing": ("Boxing gym", "🥊"), "kickboxing": ("Boxing gym", "🥊"),
+    "martial_arts": ("Martial arts studio", "🥋"), "karate": ("Martial arts studio", "🥋"),
+    "judo": ("Martial arts studio", "🥋"), "taekwondo": ("Martial arts studio", "🥋"),
+    "jiu-jitsu": ("Martial arts studio", "🥋"), "brazilian_jiu-jitsu": ("Martial arts studio", "🥋"),
+    "aikido": ("Martial arts studio", "🥋"), "dance": ("Dance studio", "💃"), "cycling": ("Cycling studio", "🚴"),
+    "gymnastics": ("Gymnastics gym", "🤸"), "crossfit": ("Gym", "🏋️"), "fitness": ("Gym", "🏋️"),
+    "weightlifting": ("Gym", "🏋️"), "barre": ("Barre studio", "🩰"),
+}
+# Building gyms are usually named like this and aren't open to the public
+GENERIC_GYM = re.compile(r"(the )?(\w+ )?(fitness|exercise|workout|weight) ?(center|centre|room|area)|(the )?gym(nasium)?|yoga (room|studio)", re.I)
+
+
+def fitness(t):
+    leisure, amenity = t.get("leisure"), t.get("amenity")
+    if amenity == "dojo":
+        return "fitness", "Martial arts studio", "🥋"
+    if amenity == "dancing_school" or leisure == "dance":
+        return "fitness", "Dance studio", "💃"
+    if leisure not in ("fitness_centre", "sports_centre"):
+        return None
+    if t.get("access") in ("private", "no", "customers", "permit") or GENERIC_GYM.fullmatch(t["name"].strip()):
+        return None
+    sports = [x.strip() for x in t.get("sport", "").split(";")]
+    found = next((FITNESS[x] for x in sports if x in FITNESS), None)
+    if not found and leisure == "fitness_centre":
+        name = t["name"].lower()
+        found = next((FITNESS[x] for x in ("pilates", "yoga", "climbing", "boxing", "barre") if x in name), ("Gym", "🏋️"))
+    return ("fitness", *found) if found else None
+
 
 def norm(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
@@ -111,7 +142,7 @@ def main(src, out):
         t = dict(obj.tags)
         # A cafe that is also a shop is listed by its amenity
         kind = next((TYPES[(k, t[k])] for k in ("amenity", "craft", "shop")
-                     if (k, t.get(k)) in TYPES), None)
+                     if (k, t.get(k)) in TYPES), None) or fitness(t)
         pos = kind and position(obj)
         if not pos or miles(CENTER, pos) > MAX_MILES:
             continue

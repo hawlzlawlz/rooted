@@ -7,7 +7,7 @@ Find local spots in Austin with the big chains filtered out.
 **How it works**
 
 1. Every Monday, a GitHub Action downloads the Austin map file from [BBBike](https://download.bbbike.org/osm/bbbike/Austin/), built from OpenStreetMap.
-2. `scripts/refresh.py` picks out food, coffee, drinks, shops and services within 12 miles of downtown, and removes chains.
+2. `scripts/refresh.py` picks out food, coffee, drinks, shops, services and fitness within 12 miles of downtown, and removes chains.
 3. The results go in `places.json`, and the site reads that one file. If a refresh fails, the last good copy stays up.
 
 **Key decisions**
