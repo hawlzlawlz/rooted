@@ -1,3 +1,4 @@
+24 Hour Fitness	2
 2nd STREET	1
 85°C	1
 Aaron's	1
@@ -10,6 +11,7 @@ American Eagle Outfitters	1
 Andy's Frozen Custard	1
 Ann Taylor	1
 Anthropologie	2
+Anytime Fitness	1
 Applebee's	1
 Arby's	3
 Arhaus	1
@@ -20,6 +22,7 @@ Away	1
 Balenciaga	1
 Bambu	1
 Barnes & Noble	2
+Barre3	1
 Baskin-Robbins	3
 Bassett Home Furnishings	1
 Bath & Body Works	4
@@ -72,13 +75,16 @@ Chēba Hut Toasted Subs	1
 Cicis	1
 Claire's	1
 Clean Juice	1
+Club Pilates	1
 Coach	1
 Conn's HomePlus	1
+CorePower Yoga	2
 Corner Bakery	1
 Cost Cutters	1
 CoStar	1
 Coyote Ugly	1
 Crumbl Cookies	2
+Crunch Fitness	2
 Culinary Drop Out	1
 Culver's	1
 Cycle Gear	1
@@ -107,9 +113,11 @@ Einstein Bros. Bagels	5
 Einstin Bros. Bagels	1
 El Pollo Rico	2
 Electric Shuffle	1
+Equinox	1
 European Wax Center	4
 Everything But Water	1
 Express	1
+F45 Training	2
 Faherty	1
 Famous Footwear	1
 Famsa	1
@@ -119,6 +127,7 @@ First Watch	1
 Five Guys	1
 Fleet Feet	2
 Fleming's Prime Steakhouse and Wine Bar	1
+Flow Yoga	3
 Flower Child	3
 Floyd's 99 Barbershop	1
 Fogo de Chão	1
@@ -133,6 +142,7 @@ Gap	2
 Gatti's Pizza	2
 GattiTown Buffet & Gameroom	1
 Gloria's Latin Cuisine	1
+Gold's Gym	4
 Golden Chick	3
 Golden Corral	2
 Gong Cha	2
@@ -176,6 +186,7 @@ Jeni's Splendid Ice Creams	1
 Jerry's Artarama	1
 Jersey Mike's Subs	12
 Jet's Pizza	1
+Jetset Pilates	1
 Jim's Restaurant	1
 Jimmy John's	8
 JINYA Ramen Bar	1
@@ -197,6 +208,7 @@ Krispy Kreme	2
 Krispy Krunchy Chicken	1
 Kura Sushi	2
 La Colombe Coffee Roasters	1
+LA Fitness	4
 La Madelaine	1
 la Madeleine	1
 La Madeleine	2
@@ -207,7 +219,9 @@ Learning Express	1
 Learning Express Toys & Gifts	1
 Levi's	1
 Lids	1
+Life Time	2
 Life Uniform	1
+Lifetime Fitness	1
 Little Caesars	1
 Little Woodrow's	1
 Little Woodrows	1
@@ -269,6 +283,7 @@ Old Navy	2
 Olive Garden	1
 Once Upon a Child	1
 Orange Leaf Frozen Yogurt	1
+Orangetheory Fitness	7
 Orvis	1
 Out of the Closet	1
 P.F. Chang's	2
@@ -299,6 +314,7 @@ Pinkberry	1
 Pizza Hut	6
 Pizza Hut Delivery	1
 Plan Beach Tan	1
+Planet Fitness	6
 Plato's Closet	1
 Pluckers Wing Bar	5
 Pokéworks	1
@@ -314,6 +330,7 @@ Pressed Juicery	2
 Pronovias	1
 Psycho Bunny	1
 Punch Bowl Social	2
+Pure Barre	1
 Quiznos	2
 Rack Room Shoes	1
 Rainbow	1
@@ -361,17 +378,23 @@ Smoothie King	3
 Snarf's Sandwiches	1
 Snooze	3
 Sola Salon Studios	1
+Solidcore	1
 Soma	1
 Sonic	17
+SoulCycle	2
 Sport Clips	1
 Sprinkles	1
 Square Cow Movers	1
 Staples	1
 Starbucks	52
+Starting Strength	1
+Stretch Lab	1
+StretchLab	1
 Subway	27
 Suitsupply	1
 Supercuts	8
 Swarovski	1
+SWEAT440	1
 Sweet Paris	1
 Sweetgreen	5
 Taco Bell	16
