@@ -66,7 +66,7 @@ jobs:
 
       # Extra websites. If this fails, the list still publishes without them
       - name: Check websites and find missing ones
-        if: steps.refresh.outcome == 'success'
+        if: steps.need.outputs.refresh == 'yes'
         timeout-minutes: 15
         continue-on-error: true
         run: |
@@ -76,11 +76,11 @@ jobs:
 
       # Uses the last good results if the step above failed
       - name: Add the websites that check out
-        if: steps.refresh.outcome == 'success'
+        if: steps.need.outputs.refresh == 'yes'
         run: python scripts/websites.py apply places.json websites.json
 
       - name: Save the new list
-        if: steps.refresh.outcome == 'success'
+        if: steps.need.outputs.refresh == 'yes'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
