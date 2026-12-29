@@ -1,2 +1,29 @@
-# rooted
-find local spots near you
+# Rooted
+
+Find local spots in Austin with the big chains filtered out.
+
+**The problem:** search and map apps mix independent shops in with chains, so the local places are hard to spot.
+
+**How it works**
+
+1. Every Monday, a GitHub Action downloads the Austin map file from [BBBike](https://download.bbbike.org/osm/bbbike/Austin/), built from OpenStreetMap.
+2. `scripts/refresh.py` picks out food, coffee, drinks, shops and services within 12 miles of downtown, and removes chains.
+3. The results go in `places.json`, and the site reads that one file. If a refresh fails, the last good copy stays up.
+
+**Key decisions**
+
+- **Saved data, not live calls.** Shops change slowly. One download a week is fast for visitors and fair to a free, volunteer-run source.
+- **No star ratings.** OpenStreetMap doesn't have them, and Rooted doesn't make them up.
+- **Unknown hours say so.** They are never guessed.
+- **MVP scope:** names, types, hours and map links. Nothing else until those are solid.
+
+**Known limits:** a chain is hidden if it is tagged as a brand, appears more than 4 times in the area, or is on the hide list. Some still slip through. Not showing up as a chain doesn't prove a shop is independently owned.
+
+**Fixing the list:** edit `scripts/overrides.json`.
+
+- `hide`: names (or ids like `node/123`) to remove
+- `keep`: names wrongly treated as chains
+
+Then run **Actions > Refresh and publish > Run workflow**.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.

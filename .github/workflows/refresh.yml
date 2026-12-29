@@ -1,0 +1,66 @@
+name: Refresh and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays, after the weekly map file is posted
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Refresh the shop list
+        id: refresh
+        continue-on-error: true
+        run: |
+          pip install "osmium>=4,<5"
+          curl -fsSL --retry 5 --retry-delay 30 --retry-all-errors \
+            -A "Rooted weekly refresh (github.com/$GITHUB_REPOSITORY)" \
+            -o /tmp/austin.osm.pbf https://download.bbbike.org/osm/bbbike/Austin/Austin.osm.pbf
+          python scripts/refresh.py /tmp/austin.osm.pbf places.json
+
+      - name: Save the new list
+        if: steps.refresh.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add places.json
+          git diff --cached --quiet || git commit -m "Refresh places.json"
+          git push || (git pull --rebase && git push)
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html opening_hours.js opening_hours.LICENSE.txt places.json _site/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+      - name: Flag a failed refresh
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::The refresh failed. The site is up with the last good list."
+          exit 1
