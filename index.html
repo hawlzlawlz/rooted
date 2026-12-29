@@ -62,6 +62,7 @@ dialog .visual img{width:116px;height:116px}
 .msg{padding:2.5rem 0;text-align:center;font:italic 1rem 'Lora',serif;color:var(--brown)}
 footer{padding:1.5rem 3rem 2.5rem;border-top:1px solid var(--tan);color:var(--brown);font-size:.9rem}footer p+p{margin-top:.5rem}footer a,dialog a{color:var(--rust)}
 dialog{width:min(520px,calc(100vw - 2rem));max-height:88vh;margin:auto;border:0;border-radius:24px;background:var(--warm);color:var(--dark);overflow:auto}
+dialog a.visit{display:block;width:fit-content;margin:1rem 0 .25rem;padding:.7rem 1.5rem;border-radius:50px;background:var(--rust);color:#fff;text-decoration:none}dialog a.visit:hover{background:var(--dark)}dialog a.visit[hidden]{display:none}
 dialog::backdrop{background:rgba(61,43,26,.55);backdrop-filter:blur(4px)}
 dialog .visual{font-size:5.5rem}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff}
@@ -142,6 +143,7 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
   <button type="button" class="x" id="dClose" aria-label="Close">✕</button>
   <div class="detail">
     <div class="type" id="dType"></div><h2 id="dName"></h2><p class="status" id="dStatus"></p>
+    <a id="dSite" class="visit" target="_blank" rel="noopener">Visit Site ↗</a>
     <p class="label">Address</p><p><span id="dMiles"></span> · <a id="dMap" target="_blank" rel="noopener"></a></p>
     <p class="label">Hours</p><div id="dHours"></div>
   </div>
@@ -315,9 +317,10 @@ function openDetail(i) {
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
   $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
+  const site = /^https?:\/\//i.test(p.website || '') ? p.website : '';
+  $('dSite').hidden = !site; if (site) $('dSite').href = site; else $('dSite').removeAttribute('href');
   if (!p.oh) {
-    $('dHours').textContent = 'This place runs on class times, so check with them before you go. ';
-    if (p.website) { const a = el('a', '', 'Visit their website'); a.href = p.website; a.target = '_blank'; a.rel = 'noopener'; $('dHours').append(a); }
+    $('dHours').textContent = 'This place runs on class times, so check with them before you go.';
   } else try { $('dHours').replaceChildren(weekTable(p, now)); } catch (e) { $('dHours').textContent = p.hours; }
   $('dPrev').disabled = i === 0; $('dNext').disabled = i === list.length - 1;
   if (!$('dialog').open) $('dialog').showModal();
