@@ -8,7 +8,7 @@ A site is only used when it opens, stays on a sensible address and names the sho
 Likely addresses to try for unmatched shops are in scripts/site_candidates.json, by shop name.
 Hand-checked answers live in scripts/site_overrides.json: a URL to use, or null for "no site".
 """
-import html, json, re, sys, unicodedata, urllib.error, urllib.request
+import html, json, re, socket, sys, unicodedata, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -52,7 +52,7 @@ def score(p, q):
 
 
 # Expired addresses are often for sale or taken over by gambling sites
-TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
+TAKEN_OVER = re.compile(r"domain (name )?(is |may be )?for sale|<title>[^<]*(\bfor sale \||namebright|coming soon - namebright)|buy this domain|parked (free|domain)|hugedomains|sedoparking|"
                         r"\b(togel|slot gacor|judi online|situs|bandar|casino online)\b", re.I)
 
 
@@ -69,7 +69,9 @@ def look(url, name):
     except urllib.error.HTTPError as e:
         return {"saw": "gone" if e.code in (404, 410) else "blocked", "landsOn": url, "austin": False}
     except Exception as e:
-        return {"saw": "gone", "landsOn": url, "austin": False}
+        # Only a missing domain is surely gone. Anything else may be a slow day.
+        missing = isinstance(getattr(e, "reason", None), socket.gaierror)
+        return {"saw": "gone" if missing else "unreachable", "landsOn": url, "austin": False}
     text = html.unescape(re.sub(r"(?s)<(script|style)\b(?![^>]*ld\+json).*?</\1>", " ", page))
     squashed = "".join(words(re.sub(r"<[^>]+>", " ", text) + " " + " ".join(re.findall(r'(?:content|alt|title)="([^"]*)"', text))))
     mine = [w for w in words(name) if w not in GENERIC] or words(name)
@@ -88,8 +90,20 @@ def look(url, name):
 def main(src, places_file, out):
     data = json.loads(Path(places_file).read_text(encoding="utf-8"))
     overrides = json.loads((Path(__file__).parent / "site_overrides.json").read_text(encoding="utf-8"))
-    named = {p["name"] for p in data["places"] if p.get("website")}
-    todo = [p for p in data["places"] if not p.get("website") and p["name"] not in named
+
+    # OpenStreetMap's own links can be out of date too
+    links = {p["website"]: p["name"] for p in data["places"] if p.get("website")}
+    with ThreadPoolExecutor(16) as ex:
+        seen = dict(zip(links, ex.map(lambda u: look(u, links[u]), links)))
+        again = [u for u in links if seen[u]["saw"] == "gone"]
+        seen.update(zip(again, ex.map(lambda u: look(u, links[u]), again)))
+    removed = [{"name": links[u], "website": u, **v} for u, v in seen.items() if v["saw"].startswith(("gone", "taken over"))]
+    bad = {m["website"] for m in removed}
+    print(f"{len(links)} links from OpenStreetMap checked, {len(bad)} gone or taken over")
+
+    has = lambda p: p.get("website") and p["website"] not in bad
+    named = {p["name"] for p in data["places"] if has(p)}
+    todo = [p for p in data["places"] if not has(p) and p["name"] not in named
             and (p.get("hours") or p["category"] == "fitness") and p["id"] not in overrides]
 
     pool = []
@@ -120,21 +134,25 @@ def main(src, places_file, out):
             mine = "".join(w for w in words(m["name"]) if w not in GENERIC)
             named = len(mine) > 4 and mine in "".join(words(host(m["website"])))
             m["ok"] = (m["saw"] == "ok" or m["saw"] == "blocked" and named) if "score" in m else m["saw"] == "ok" and m["austin"]
-    found += [m for m in tries if m["saw"] != "gone"]
+    found += [m for m in tries if m["saw"] not in ("gone", "unreachable")]
     found.sort(key=lambda m: (m["name"].lower(), m["id"], not m["ok"]))
     print(f"{len(todo)} without a website, {len(pool)} Overture places with one, {len(matched)} matched, "
           f"{len({m['id'] for m in found if m['ok']})} shops with a site that checks out")
-    Path(out).write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(out).write_text(json.dumps({"removed": removed, "found": found}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def apply(places_file, found_file):
-    """Add the checked websites to places.json. OpenStreetMap's own websites are left alone."""
+    """Take out dead links and add the checked websites to places.json."""
     data = json.loads(Path(places_file).read_text(encoding="utf-8"))
-    sites = {m["id"]: m["website"] for m in reversed(json.loads(Path(found_file).read_text(encoding="utf-8"))) if m["ok"]}
+    checked = json.loads(Path(found_file).read_text(encoding="utf-8"))
+    bad = {m["website"] for m in checked["removed"]}
+    sites = {m["id"]: m["website"] for m in reversed(checked["found"]) if m["ok"]}
     overrides = json.loads((Path(__file__).parent / "site_overrides.json").read_text(encoding="utf-8"))
     sites.update({k: v["website"] for k, v in overrides.items()})
     added = 0
     for p in data["places"]:
+        if p.get("website") in bad:
+            del p["website"]
         if not p.get("website") and sites.get(p["id"]):
             p["website"] = sites[p["id"]]
             added += 1

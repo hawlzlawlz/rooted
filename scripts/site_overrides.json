@@ -74,5 +74,41 @@
  "node/13873366720": {
   "name": "Live Oak",
   "website": null
+ },
+ "node/599493144": {
+  "name": "Sunstone Yoga",
+  "website": null
+ },
+ "node/13241553501": {
+  "name": "Speedway Market",
+  "website": null
+ },
+ "node/4629753602": {
+  "name": "Sam's BBQ",
+  "website": null
+ },
+ "node/4484663002": {
+  "name": "Thai Kun",
+  "website": null
+ },
+ "way/1513184072": {
+  "name": "The Smokehouse at Banger's",
+  "website": "https://www.bangersaustin.com/"
+ },
+ "node/3849779888": {
+  "name": "Kruger's Jewlers",
+  "website": "https://www.krugersjewelers.com/"
+ },
+ "node/6896967695": {
+  "name": "Little Sister Salon / I Love You Pink",
+  "website": "https://littlesistersalon.com/"
+ },
+ "node/6456632994": {
+  "name": "Easy Tiger Linc",
+  "website": "https://www.easytigeraustin.com/"
+ },
+ "node/8881195710": {
+  "name": "The Phở Vietnamese Kitchen",
+  "website": "https://www.thephoasianfusion.com/"
  }
 }

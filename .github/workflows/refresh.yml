@@ -52,14 +52,19 @@ jobs:
           python scripts/refresh.py /tmp/austin.osm.pbf places.json
 
       # Extra websites. If this fails, the list still publishes without them
-      - name: Find missing websites
+      - name: Check websites and find missing ones
         if: steps.refresh.outcome == 'success'
-        timeout-minutes: 10
+        timeout-minutes: 15
         continue-on-error: true
         run: |
           pip install "overturemaps>=1,<3"
           overturemaps download --bbox=-97.95,30.09,-97.54,30.45 -f geojson --type=place -o /tmp/overture.geojson
           python scripts/websites.py /tmp/overture.geojson places.json websites.json
+
+      # Uses the last good results if the step above failed
+      - name: Add the websites that check out
+        if: steps.refresh.outcome == 'success'
+        run: python scripts/websites.py apply places.json websites.json
 
       - name: Save the new list
         if: steps.refresh.outcome == 'success'
