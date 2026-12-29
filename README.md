@@ -14,6 +14,7 @@ Find local spots in Austin with the big chains filtered out.
 
 - **Saved data, not live calls.** Shops change slowly. One download a week is fast for visitors and fair to a free, volunteer-run source.
 - **Big Texas chains don't count as local,** even ones that started in Austin. Small Austin-area groups do.
+- **Logos, with a fallback.** Brandfetch supplies logos by website address. Shops without one keep an emoji picture.
 - **No star ratings.** OpenStreetMap doesn't have them, and Rooted doesn't make them up.
 - **No hours, no listing.** Shops without hours are left out, so every result can say if it's open.
 - **Your location stays with you.** Distance is worked out in the browser and never sent anywhere.

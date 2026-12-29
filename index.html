@@ -35,8 +35,9 @@ h1{font:600 clamp(2.1rem,5vw,3.5rem)/1.15 'Playfair Display',serif;margin-bottom
 .sorts select{min-height:44px;max-width:100%;border:1px solid var(--tan);border-radius:8px;background:var(--card);padding:.3rem .6rem}
 .note{font-size:.88rem;color:var(--brown)}
 main{padding:0 3rem 3rem}
-.surprise{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--dark);color:var(--cream);border-radius:18px;padding:1.8rem 2.3rem;margin-bottom:2rem}
+.surprise{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--dark);color:var(--cream);border-radius:18px;padding:1.8rem 4rem 1.8rem 2.3rem;margin-bottom:2rem}
 .surprise h2{font:600 1.35rem 'Playfair Display',serif;margin-bottom:.3rem}.surprise p{font:italic .95rem 'Lora',serif;color:#D8C9B6}
+.surprise #hideSurprise{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:0;padding:0;background:none;color:#D8C9B6;font-size:1rem}.surprise #hideSurprise:hover{background:rgba(255,255,255,.12)}
 .surprise button{flex-shrink:0;min-height:48px;border:0;border-radius:99px;background:var(--gold);color:var(--dark);font-weight:500;padding:.7rem 1.7rem}.surprise button:hover{background:#d9a84a}
 .count{font:600 1.35rem 'Playfair Display',serif;margin-bottom:1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.25rem;list-style:none}
@@ -104,9 +105,10 @@ table{border-collapse:collapse}th{text-align:left;font-weight:400;color:var(--br
   <p class="note" id="note" role="status">Your location stays on your device.</p>
 </section>
 <main>
-  <div class="surprise">
+  <div class="surprise" id="surpriseBox">
     <div><h2>Feeling adventurous?</h2><p>Let Rooted pick a random open spot near you.</p></div>
     <button type="button" id="surprise">Surprise me</button>
+    <button type="button" id="hideSurprise" aria-label="Hide this banner">✕</button>
   </div>
   <p class="count" id="count" role="status"></p>
   <ul class="grid" id="grid"></ul>
@@ -116,7 +118,7 @@ table{border-collapse:collapse}th{text-align:left;font-weight:400;color:var(--br
 <footer>
   <p id="updated"></p>
   <p>Hours can be out of date, so check before a special trip. See a chain or a mistake? <a id="report" href="https://www.openstreetmap.org/fixthemap">Let us know</a>.</p>
-  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Logos belong to their businesses and don’t mean they endorse Rooted.</p>
 </footer>
 <dialog id="dialog" aria-labelledby="dName">
   <div class="visual" id="dVisual" aria-hidden="true"></div>
@@ -234,16 +236,15 @@ const colors = p => { const c = PALETTES[p.category]; let h = 0; for (const ch o
 
 // Logos come from Brandfetch, by website address. This client ID is meant to be public.
 const LOGO_ID = '1id2Fib_Cku11JRxbyA';
-const LOGOS_ON = new URLSearchParams(location.search).has('logos');
-// Pages hosted on these would show the platform's logo, not the shop's
+// Pages hosted on these would show the platform's or hotel's logo, not the shop's
 const PLATFORMS = /(^|\.)(facebook|instagram|yelp|linktr|square|squareup|toasttab|google|goo|wixsite|weebly|wordpress|blogspot|godaddysites|business|tripadvisor|opentable|resy|doordash|ubereats|grubhub|order|clover|vagaro|booksy|glossgenius|mindbodyonline|schedulicity|styleseat|fresha|myshopify|etsy|tiktok|twitter|x|youtube|austintexas|utexas|simon|hilton|marriott|hyatt|ihg)\.[a-z.]+$/i;
 function logoDomain(p) {
-  try { const h = new URL(p.website).hostname.replace(/^www\./, ''); return PLATFORMS.test(h) ? null : h; } catch (e) { return null; }
+  try { const h = new URL(p.website).hostname.replace(/^www\./, ''); return PLATFORMS.test(h) || /hotel/i.test(h) ? null : h; } catch (e) { return null; }
 }
 // The emoji shows until a logo has really loaded, and stays if there isn't one
 function paintVisual(v, p) {
   v.classList.remove('logo-ready'); v.style.background = colors(p); v.replaceChildren(el('span', '', picture(p)));
-  const d = LOGOS_ON && logoDomain(p);
+  const d = logoDomain(p);
   if (!d) return;
   const img = el('img'); img.alt = ''; img.loading = 'eager'; img.referrerPolicy = 'strict-origin-when-cross-origin';
   img.onload = () => { if (img.naturalWidth > 1) v.classList.add('logo-ready'); };
@@ -343,6 +344,8 @@ const catChips = CATS.map(([id, label]) => chip(label, id === 'all', b => {
 chip('Open now', false, b => { openOnly = !openOnly; shown = PAGE; b.setAttribute('aria-pressed', openOnly); render(); });
 chip('♥ Saved', false, b => { savedOnly = !savedOnly; shown = PAGE; b.setAttribute('aria-pressed', savedOnly); render(); });
 $('sort').onchange = () => { shown = PAGE; render(); };
+try { if (localStorage.getItem('rooted-no-surprise')) $('surpriseBox').hidden = true; } catch (e) {}
+$('hideSurprise').onclick = () => { $('surpriseBox').hidden = true; try { localStorage.setItem('rooted-no-surprise', '1'); } catch (e) {} };
 $('surprise').onclick = () => {
   const open = list.map((p, i) => i).filter(i => isOpen(list[i])), pool = open.length ? open : list.map((p, i) => i);
   if (pool.length) openDetail(pool[Math.floor(Math.random() * pool.length)]);
@@ -374,6 +377,10 @@ const gh = location.hostname.match(/^(.+)\.github\.io$/);
 if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) + '/issues/new?title=Listing+problem';
 
 fetch('places.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
+  // Locations with no website borrow the one from another location of the same shop
+  const sites = {};
+  data.places.forEach(p => { if (p.website && !sites[p.name]) sites[p.name] = p.website; });
+  data.places.forEach(p => { p.website = p.website || sites[p.name]; });
   places = data.places.filter(schedule);  // only shops with hours we can read
   if (!places.length) { $('msg').textContent = 'The first list of shops is on its way. Check back soon.'; return; }
   $('updated').textContent = 'List refreshed ' + new Date(data.updated).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'America/Chicago'}) + '.';
