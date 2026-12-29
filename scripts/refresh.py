@@ -103,7 +103,7 @@ def main(src, out):
     rules = json.loads((Path(__file__).parent / "overrides.json").read_text(encoding="utf-8"))
     hide = {norm(n) for n in rules["hide"]}
     keep = {norm(n) for n in rules["keep"]}
-    places, stats = [], Counter()
+    places, stats, hidden = [], Counter(), Counter()
 
     for obj in osmium.FileProcessor(src).with_locations():
         if not (obj.is_node() or obj.is_way()) or "name" not in obj.tags:
@@ -121,6 +121,7 @@ def main(src, out):
         branded = any(k in t for k in ("brand", "brand:wikidata", "brand:wikipedia"))
         if key in hide or pid in rules["hide"] or (branded and key not in keep):
             stats["chains"] += 1
+            hidden[t["name"]] += 1
             continue
         street = " ".join(filter(None, (t.get("addr:housenumber"), t.get("addr:street"))))
         place = {
@@ -143,6 +144,7 @@ def main(src, out):
     counts = Counter(norm(p["name"]) for p in unique)
     final = [p for p in unique if counts[norm(p["name"])] <= MAX_SAME_NAME or norm(p["name"]) in keep]
     stats["chains"] += len(unique) - len(final)
+    hidden.update(p["name"] for p in unique if counts[norm(p["name"])] > MAX_SAME_NAME and norm(p["name"]) not in keep)
     print(f"{stats['found']} found, {stats['chains']} chain locations hidden, "
           f"{stats['duplicates']} duplicates merged, {len(final)} kept, "
           f"{sum('hours' in p for p in final)} with hours")
@@ -153,6 +155,10 @@ def main(src, out):
         {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
          "chainsHidden": stats["chains"], "places": final},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # For review: wrongly hidden local shops can be added to "keep"
+    Path(out).with_name("hidden.txt").write_text(
+        "".join(f"{n}\t{c}\n" for n, c in sorted(hidden.items(), key=lambda x: x[0].lower())), encoding="utf-8")
 
 
 if __name__ == "__main__":

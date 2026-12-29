@@ -24,6 +24,8 @@ Find local spots in Austin with the big chains filtered out.
 - `hide`: names (or ids like `node/123`) to remove
 - `keep`: names wrongly treated as chains
 
+`hidden.txt` lists every name the filter removed and how many locations it had.
+
 Then run **Actions > Refresh and publish > Run workflow**.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.
