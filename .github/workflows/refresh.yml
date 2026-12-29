@@ -31,13 +31,23 @@ jobs:
       - name: Decide if the list needs a refresh
         id: need
         run: |
-          if [ "${{ github.event_name }}" != "push" ] || ! git diff --quiet HEAD~1 -- scripts; then
+          if [ "${{ github.event_name }}" != "push" ] || ! git diff --quiet HEAD~1 -- scripts .github; then
             echo "refresh=yes" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      # Download the map file once a week at most, to go easy on a free server
+      - name: Name this week's map file
+        id: week
+        run: echo "week=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        if: steps.need.outputs.refresh == 'yes'
+        with:
+          path: /tmp/austin.osm.pbf
+          key: austin-map-${{ steps.week.outputs.week }}
 
       - name: Refresh the shop list
         id: refresh
@@ -46,9 +56,12 @@ jobs:
         continue-on-error: true
         run: |
           pip install "osmium>=4,<5"
-          curl -fsSL --retry 3 --retry-delay 30 --retry-all-errors --connect-timeout 30 --speed-limit 20000 --speed-time 60 \
+          if [ ! -s /tmp/austin.osm.pbf ]; then
+            curl -fsSL --retry 3 --retry-delay 30 --retry-all-errors --connect-timeout 30 --speed-limit 20000 --speed-time 60 \
             -A "Rooted weekly refresh (github.com/$GITHUB_REPOSITORY)" \
-            -o /tmp/austin.osm.pbf https://download.bbbike.org/osm/bbbike/Austin/Austin.osm.pbf
+            -o /tmp/map.part https://download.bbbike.org/osm/bbbike/Austin/Austin.osm.pbf
+            mv /tmp/map.part /tmp/austin.osm.pbf
+          fi
           python scripts/refresh.py /tmp/austin.osm.pbf places.json
 
       # Extra websites. If this fails, the list still publishes without them
