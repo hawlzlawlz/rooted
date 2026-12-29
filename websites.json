@@ -1,29 +1,5 @@
 [
  {
-  "id": "node/3314239454",
-  "name": "ACL Live Shop",
-  "address": "310 West 2nd Street",
-  "match": "Jack & Jim Gallery at ACL live",
-  "matchAddress": "310 W 2nd St",
-  "score": 0.8,
-  "website": "http://acl-live.com/venue/gallery",
-  "saw": "ok",
-  "landsOn": "https://www.acllive.com/",
-  "austin": false,
-  "ok": true
- },
- {
-  "id": "node/3314239454",
-  "name": "ACL Live Shop",
-  "address": "310 West 2nd Street",
-  "match": "likely address",
-  "website": "https://acllive.com",
-  "saw": "ok",
-  "landsOn": "https://www.acllive.com/",
-  "austin": true,
-  "ok": true
- },
- {
   "id": "node/12184594003",
   "name": "Adolph's Barbershop",
   "address": null,
@@ -31,10 +7,11 @@
   "matchAddress": "1901 W Ben White Blvd",
   "score": 1,
   "website": "https://adolphsbarbershop.com/",
-  "saw": "taken over",
+  "saw": "ok",
+  "title": "adolphsbarbershop Official: Facebook | Linktree",
   "landsOn": "https://linktr.ee/adolphsbarbershop",
   "austin": true,
-  "ok": false
+  "ok": true
  },
  {
   "id": "node/4933515008",
@@ -45,20 +22,8 @@
   "score": 0.7,
   "website": "http://www.amysicecreams.com/",
   "saw": "ok",
+  "title": "Amy's Ice Creams | The Best Ice Cream Lives In Texas",
   "landsOn": "https://amysicecreams.com/",
-  "austin": true,
-  "ok": true
- },
- {
-  "id": "node/4933514976",
-  "name": "Annie's",
-  "address": null,
-  "match": "Annie's Cafe & Bar",
-  "matchAddress": "Barbara Jordan Terminal",
-  "score": 0.95,
-  "website": "http://anniescafebar.com",
-  "saw": "ok",
-  "landsOn": "https://paseobrands.com/",
   "austin": true,
   "ok": true
  },
@@ -70,7 +35,8 @@
   "matchAddress": "2521 Rutland Dr #500",
   "score": 1,
   "website": "http://www.aquatektropical.com",
-  "saw": "taken over",
+  "saw": "taken over: Slot Gacor",
+  "title": "5 Layanan Slot Toto Gacor Paling di Nanti Tahun 2025 - aquatektropical.com",
   "landsOn": "https://aquatektropical.com/",
   "austin": false,
   "ok": false
@@ -84,6 +50,7 @@
   "score": 1,
   "website": "https://arloscurbside.com",
   "saw": "ok",
+  "title": "ARLO'S",
   "landsOn": "https://www.arloscurbside.com/",
   "austin": true,
   "ok": true
@@ -97,6 +64,7 @@
   "score": 0.8,
   "website": "https://www.arturosundergroundcafe.com",
   "saw": "ok",
+  "title": "HOME | mysite",
   "landsOn": "https://www.arturosundergroundcafe.com",
   "austin": false,
   "ok": true
@@ -110,6 +78,7 @@
   "score": 1,
   "website": "http://www.atxpilates.com/",
   "saw": "ok",
+  "title": "ATX Pilates | Pilates in Austin, TX",
   "landsOn": "https://www.atxpilates.com/",
   "austin": true,
   "ok": true
@@ -123,20 +92,8 @@
   "score": 1,
   "website": "https://www.austintexas.gov/page/austin-bergstrom-international-airport-contact-information",
   "saw": "doesn't name the shop",
+  "title": "Austin-Bergstrom International Airport Contact Information | Airport",
   "landsOn": "https://www.flyaustin.com/austin-bergstrom-international-airport-contact-information",
-  "austin": true,
-  "ok": false
- },
- {
-  "id": "way/384563055",
-  "name": "Austin Beerworks - Sprinkle Valley",
-  "address": "10300 Springdale Road",
-  "match": "Austin Beerworks - Sprinkle Valley",
-  "matchAddress": "10300 Springdale Rd",
-  "score": 1,
-  "website": "https://austinbeerworks.com",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://austinbeerworks.com",
   "austin": true,
   "ok": false
  },
@@ -149,6 +106,7 @@
   "score": 0.95,
   "website": "https://boulderingproject.com/location/westgate/",
   "saw": "ok",
+  "title": "Westgate Austin Climbing Gym and Yoga | Bouldering Project South Austin",
   "landsOn": "https://boulderingproject.com/location/westgate/",
   "austin": true,
   "ok": true
@@ -161,7 +119,8 @@
   "matchAddress": "4815 W Braker Ln Ste 530",
   "score": 0.8,
   "website": "http://www.greathaircutsaustin.com/",
-  "saw": "taken over",
+  "saw": "taken over: situs",
+  "title": "AMAN788: Kenali Lebih Jauh Platform Gaming Online VIP dengan Akses Mudah Tanpa Batas",
   "landsOn": "https://www.greathaircutsaustin.com/",
   "austin": true,
   "ok": false
@@ -175,6 +134,7 @@
   "score": 0.7,
   "website": "http://www.yoganywhere.com",
   "saw": "doesn't name the shop",
+  "title": "YOGAnywhere",
   "landsOn": "http://www.yoganywhere.com",
   "austin": false,
   "ok": false
@@ -188,6 +148,7 @@
   "score": 0.8,
   "website": "https://www.austinpetsalive.org/shop/thrift",
   "saw": "ok",
+  "title": "Austin Pets Alive! | Thrift Stores",
   "landsOn": "https://www.austinpetsalive.org/shop/thrift",
   "austin": true,
   "ok": true
@@ -201,6 +162,7 @@
   "score": 1,
   "website": "https://www.austinpetsalive.org/shop/thrift",
   "saw": "ok",
+  "title": "Austin Pets Alive! | Thrift Stores",
   "landsOn": "https://www.austinpetsalive.org/shop/thrift",
   "austin": true,
   "ok": true
@@ -214,6 +176,7 @@
   "score": 1,
   "website": "http://Bpilatesaustin.com/",
   "saw": "ok",
+  "title": "Home | B Pilates | Austin Texas",
   "landsOn": "https://www.bpilatesaustin.com/",
   "austin": true,
   "ok": true
@@ -240,35 +203,10 @@
   "score": 1,
   "website": "http://berryaustin.com/",
   "saw": "ok",
+  "title": "BerryAUSTIN",
   "landsOn": "https://www.berryaustin.com/",
   "austin": true,
   "ok": true
- },
- {
-  "id": "way/381811214",
-  "name": "Billy's on Burnet Road",
-  "address": null,
-  "match": "Billy's On Burnet",
-  "matchAddress": "2105 Hancock Dr",
-  "score": 0.8,
-  "website": "http://www.billysonburnet.com/",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://www.billysonburnet.com/",
-  "austin": true,
-  "ok": false
- },
- {
-  "id": "node/10584706729",
-  "name": "Birds Barborshop",
-  "address": null,
-  "match": "Birds Barbershop",
-  "matchAddress": "5000 W Slaughter Ln",
-  "score": 0.7,
-  "website": "http://www.birdsbarbershop.com/",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://birdsbarbershop.com/",
-  "austin": true,
-  "ok": false
  },
  {
   "id": "node/6893273540",
@@ -279,6 +217,7 @@
   "score": 1,
   "website": "http://www.bluedoorsalon.com/",
   "saw": "ok",
+  "title": "Blue Door Salon",
   "landsOn": "https://www.bluedoorsalon.com/",
   "austin": true,
   "ok": true
@@ -292,6 +231,7 @@
   "score": 1,
   "website": "https://www.brassovaries.com/",
   "saw": "ok",
+  "title": "Brass Ovaries",
   "landsOn": "https://www.brassovaries.com/",
   "austin": true,
   "ok": true
@@ -303,6 +243,7 @@
   "match": "likely address",
   "website": "https://burrocheesekitchen.com",
   "saw": "ok",
+  "title": "Burro Cheese Kitchen",
   "landsOn": "https://www.burrocheesekitchen.com/",
   "austin": true,
   "ok": true
@@ -316,6 +257,7 @@
   "score": 1,
   "website": "https://www.bustysbarandjukebox.com/",
   "saw": "ok",
+  "title": "Busty's Bar & Jukebox",
   "landsOn": "https://www.bustysbarandjukebox.com/",
   "austin": true,
   "ok": true
@@ -327,6 +269,7 @@
   "match": "likely address",
   "website": "https://buzzmillcoffee.com",
   "saw": "ok",
+  "title": "Buzz Mill",
   "landsOn": "https://www.buzzmillcoffee.com/",
   "austin": true,
   "ok": true
@@ -340,6 +283,7 @@
   "score": 0.95,
   "website": "http://www.texascapitolgiftshop.com/",
   "saw": "ok",
+  "title": "Unique Texas Gifts and Home of the Texas Capitol Ornament",
   "landsOn": "https://www.texascapitolgiftshop.com/",
   "austin": true,
   "ok": true
@@ -353,6 +297,7 @@
   "score": 1,
   "website": "http://www.castlehillfitness.com/",
   "saw": "ok",
+  "title": "Castle Hill Fitness Gym & Spa - Austin, TX",
   "landsOn": "https://www.castlehillfitness.com/",
   "austin": true,
   "ok": true
@@ -365,7 +310,8 @@
   "matchAddress": "208 W 4th St  Ste C",
   "score": 1,
   "website": "https://www.cedarstreetaustin.com",
-  "saw": "taken over",
+  "saw": "taken over: situs",
+  "title": "Cedarstreetausti Memberikan Edukasi Dan Informasi Musik live di jalan austin , Texas, USA",
   "landsOn": "https://cedarstreetaustin.com/",
   "austin": true,
   "ok": false
@@ -379,6 +325,7 @@
   "score": 1,
   "website": "http://chalktraining.com/",
   "saw": "ok",
+  "title": "Chalk Training | Small Group & Personal Training in Westlake, Austin TX",
   "landsOn": "https://chalktraining.com/",
   "austin": true,
   "ok": true
@@ -392,6 +339,7 @@
   "score": 1,
   "website": "http://www.silveradohairsalon.com",
   "saw": "doesn't name the shop",
+  "title": "Hair Colors | Silverado Hair Salon | United States",
   "landsOn": "https://www.silveradohairsalon.com/",
   "austin": true,
   "ok": false
@@ -418,6 +366,7 @@
   "score": 1,
   "website": "http://www.colleensaustin.com/",
   "saw": "ok",
+  "title": "Colleen's Kitchen",
   "landsOn": "http://www.colleensaustin.com/",
   "austin": true,
   "ok": true
@@ -431,6 +380,7 @@
   "score": 0.7,
   "website": "http://www.crestviewbarbershop.com/",
   "saw": "doesn't name the shop",
+  "title": "Home - Crestview Barber Shop",
   "landsOn": "https://www.crestviewbarbershop.com/",
   "austin": true,
   "ok": false
@@ -444,6 +394,7 @@
   "score": 1,
   "website": "http://www.crossfitcitylimits.com/",
   "saw": "ok",
+  "title": "CrossFit City Limits",
   "landsOn": "https://crossfitcitylimits.com/",
   "austin": true,
   "ok": true
@@ -457,6 +408,7 @@
   "score": 0.8,
   "website": "https://www.lumosfitnesscollective.com/",
   "saw": "ok",
+  "title": "Your New Gym in Austin, TX - Lumos Fitness Collective",
   "landsOn": "https://lumosfitnesscollective.com/",
   "austin": true,
   "ok": true
@@ -470,6 +422,7 @@
   "score": 1,
   "website": "https://www.crossfit.com/gym/34067/crossfit-renew",
   "saw": "ok",
+  "title": "CrossFit Renew | CrossFit",
   "landsOn": "https://www.crossfit.com/gym/34067/crossfit-renew",
   "austin": true,
   "ok": true
@@ -483,6 +436,7 @@
   "score": 1,
   "website": "http://cupprimo.com/",
   "saw": "ok",
+  "title": "Speciality Cupcakes & Coffee House | Cupprimo | Austin, TX",
   "landsOn": "https://www.cupprimo.com/",
   "austin": true,
   "ok": true
@@ -507,6 +461,7 @@
   "match": "likely address",
   "website": "https://daintydillo.com",
   "saw": "ok",
+  "title": "Dainty Dillo",
   "landsOn": "https://www.daintydillo.com/",
   "austin": true,
   "ok": true
@@ -520,6 +475,7 @@
   "score": 1,
   "website": "http://www.dans-hamburgers.com/",
   "saw": "ok",
+  "title": "Dan’s Hamburgers | Fresh Angus Burgers in Austin & Buda, TX",
   "landsOn": "https://dans-hamburgers.com/",
   "austin": true,
   "ok": true
@@ -538,19 +494,6 @@
   "ok": false
  },
  {
-  "id": "node/7094681294",
-  "name": "Dee Dee Thai",
-  "address": null,
-  "match": "Dee Dee",
-  "matchAddress": "4204 Menchaca Rd",
-  "score": 0.7,
-  "website": "http://deedeeatx.com",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://www.deedeeatx.com/",
-  "austin": true,
-  "ok": false
- },
- {
   "id": "node/10793562025",
   "name": "Departure Lounge",
   "address": null,
@@ -558,19 +501,6 @@
   "website": "https://departurelounge.com",
   "saw": "blocked",
   "landsOn": "https://departurelounge.com",
-  "austin": false,
-  "ok": false
- },
- {
-  "id": "way/1020753276",
-  "name": "DeSano Pizzeria Napoletana",
-  "address": "301 Lavaca Street",
-  "match": "DeSano Pizzeria Napoletana",
-  "matchAddress": "301 Lavaca St",
-  "score": 1,
-  "website": "http://desanopizza.com/",
-  "saw": "blocked",
-  "landsOn": "http://desanopizza.com/",
   "austin": false,
   "ok": false
  },
@@ -596,6 +526,7 @@
   "score": 1,
   "website": "http://www.dharma-yoga.net/",
   "saw": "ok",
+  "title": "Dharma Yoga",
   "landsOn": "https://dharma-yoga.net/",
   "austin": true,
   "ok": true
@@ -609,6 +540,7 @@
   "score": 1,
   "website": "https://www.dirtybillsaustin.com/",
   "saw": "ok",
+  "title": "DIRTY BILLS – DIRTY BILLS",
   "landsOn": "https://www.dirtybillsaustin.com/",
   "austin": true,
   "ok": true
@@ -622,22 +554,10 @@
   "score": 1,
   "website": "http://www.donns-bbq.com/",
   "saw": "ok",
+  "title": "Must-Try BBQ in Austin, TX | Donn's Barbeque",
   "landsOn": "https://donns-bbq.com/",
   "austin": true,
   "ok": true
- },
- {
-  "id": "node/3825152661",
-  "name": "Double Trouble",
-  "address": "103 East North Loop Boulevard",
-  "match": "Double Trouble",
-  "matchAddress": "103 N Loop Blvd E",
-  "score": 1,
-  "website": "https://order.toasttab.com/online/doubletroubleatx",
-  "saw": "blocked",
-  "landsOn": "https://order.toasttab.com/online/doubletroubleatx",
-  "austin": false,
-  "ok": false
  },
  {
   "id": "way/382491305",
@@ -648,6 +568,7 @@
   "score": 0.95,
   "website": "https://www.dovetailpizza.com/",
   "saw": "ok",
+  "title": "Dovetail – Authentic Italian Restaurant in Austin, TX",
   "landsOn": "https://dovetailpizza.com/",
   "austin": true,
   "ok": true
@@ -661,7 +582,32 @@
   "score": 0.8,
   "website": "https://www.streetfrontcommercial.com/",
   "saw": "doesn't name the shop",
+  "title": "StreetFront Commercial | Austin Retail and Land Brokerage",
   "landsOn": "https://www.streetfrontcommercial.com/",
+  "austin": true,
+  "ok": false
+ },
+ {
+  "id": "node/6456632994",
+  "name": "Easy Tiger Linc",
+  "address": "6406 North Interstate 35",
+  "match": "likely address",
+  "website": "https://easytiger.com",
+  "saw": "doesn't name the shop",
+  "title": "",
+  "landsOn": "https://www.easytiger.com/",
+  "austin": false,
+  "ok": false
+ },
+ {
+  "id": "node/6456632994",
+  "name": "Easy Tiger Linc",
+  "address": "6406 North Interstate 35",
+  "match": "likely address",
+  "website": "https://easytigerusa.com",
+  "saw": "doesn't name the shop",
+  "title": "Easy Tiger: Austin Beer Garden and Bakery",
+  "landsOn": "https://www.easytigeraustin.com/",
   "austin": true,
   "ok": false
  },
@@ -672,6 +618,7 @@
   "match": "likely address",
   "website": "https://elalmacafe.com",
   "saw": "ok",
+  "title": "El Alma | Mexican Restaurant & Bar in Austin, Texas",
   "landsOn": "https://www.elalmacafe.com/",
   "austin": true,
   "ok": true
@@ -685,6 +632,7 @@
   "score": 1,
   "website": "http://www.elchilecafe.com",
   "saw": "doesn't name the shop",
+  "title": "El Chile",
   "landsOn": "https://www.elchilecafe.com/",
   "austin": true,
   "ok": false
@@ -698,6 +646,7 @@
   "score": 1,
   "website": "http://elchilito.com/",
   "saw": "ok",
+  "title": "El Chilito",
   "landsOn": "https://www.elchilito.com/",
   "austin": true,
   "ok": true
@@ -709,6 +658,7 @@
   "match": "likely address",
   "website": "https://elxolotacos.com",
   "saw": "ok",
+  "title": "El Xolo Tacos- Corporate Catering & Events - Austin",
   "landsOn": "https://www.elxolotacos.com/",
   "austin": true,
   "ok": true
@@ -735,6 +685,7 @@
   "score": 1,
   "website": "http://exxfiles.com",
   "saw": "ok",
+  "title": "Best Austin Sports Bar | Ex Files - South Lamar",
   "landsOn": "https://www.exxfiles.com/",
   "austin": true,
   "ok": true
@@ -748,6 +699,7 @@
   "score": 1,
   "website": "http://www.fitness360.net/",
   "saw": "ok",
+  "title": "Fitness 360",
   "landsOn": "https://fitness360.net/",
   "austin": true,
   "ok": true
@@ -759,6 +711,7 @@
   "match": "likely address",
   "website": "https://fitnesshq.com",
   "saw": "ok",
+  "title": "Fitness HQ - Fitness is for Everyone",
   "landsOn": "https://www.fitnesshq.com/",
   "austin": true,
   "ok": true
@@ -783,6 +736,7 @@
   "match": "likely address",
   "website": "https://fixedbyfitness.com",
   "saw": "ok",
+  "title": "Personal Training Gym | Fixed by Fitness | Austin",
   "landsOn": "https://www.fixedbyfitness.com/",
   "austin": true,
   "ok": true
@@ -794,9 +748,22 @@
   "match": "likely address",
   "website": "https://foodfoodaustin.com",
   "saw": "ok",
+  "title": "Food Food – Must-Try Deli in Tarrytown, Austin, TX",
   "landsOn": "https://foodfoodaustin.com",
   "austin": true,
   "ok": true
+ },
+ {
+  "id": "node/9967996222",
+  "name": "Furniture in the Raw",
+  "address": "7713 Burnet Road",
+  "match": "likely address",
+  "website": "https://furnitureintheraw.com",
+  "saw": "doesn't name the shop",
+  "title": "",
+  "landsOn": "https://furnitureintheraw.com",
+  "austin": false,
+  "ok": false
  },
  {
   "id": "node/1481848476",
@@ -806,10 +773,11 @@
   "matchAddress": "419 West 2nd Street",
   "score": 0.95,
   "website": "https://www.goldenaceatx.com/",
-  "saw": "taken over",
+  "saw": "ok",
+  "title": "Golden Ace - Japanese Craftmanship and Texas Hospitality",
   "landsOn": "https://goldenaceatx.com/",
   "austin": true,
-  "ok": false
+  "ok": true
  },
  {
   "id": "way/383379614",
@@ -820,6 +788,7 @@
   "score": 1,
   "website": "http://habanerocafe.com/",
   "saw": "ok",
+  "title": "Home",
   "landsOn": "http://www.habanerocafe.com/",
   "austin": true,
   "ok": true
@@ -833,6 +802,7 @@
   "score": 1,
   "website": "http://robertseidel.com",
   "saw": "doesn't name the shop",
+  "title": "Robert Seidel",
   "landsOn": "https://robertseidel.com/",
   "austin": false,
   "ok": false
@@ -846,6 +816,7 @@
   "score": 1,
   "website": "http://texaneyecare.com",
   "saw": "doesn't name the shop",
+  "title": "Ophthalmologists & Eye Doctor in Austin & Cedar Park, TX | Texan Eye",
   "landsOn": "https://texaneyecare.com/",
   "austin": true,
   "ok": false
@@ -859,6 +830,7 @@
   "score": 0.95,
   "website": "https://hatcreekburgers.com/",
   "saw": "ok",
+  "title": "Hat Creek Burger Company | Hat Creek Burger Company: A Family…",
   "landsOn": "https://hatcreekburgers.com/",
   "austin": false,
   "ok": true
@@ -872,6 +844,7 @@
   "score": 0.95,
   "website": "https://www.hausofbpilates.com/",
   "saw": "ok",
+  "title": "Pilates Studio Austin | Classes Near Me | Haus of B Pilates",
   "landsOn": "https://www.hausofbpilates.com/",
   "austin": true,
   "ok": true
@@ -885,6 +858,7 @@
   "score": 1,
   "website": "http://www.hohochinesebbq.com/",
   "saw": "ok",
+  "title": "NameBright - Coming Soon",
   "landsOn": "http://www.hohochinesebbq.com/",
   "austin": false,
   "ok": true
@@ -898,6 +872,7 @@
   "score": 0.95,
   "website": "https://howardsaustin.com",
   "saw": "ok",
+  "title": "Home - Howards Bar and Club",
   "landsOn": "https://howardsaustin.com",
   "austin": true,
   "ok": true
@@ -911,6 +886,7 @@
   "score": 1,
   "website": "http://www.hydeparkgym.com/",
   "saw": "ok",
+  "title": "Hyde Park Gym – A Friendly Neighborhood Gym in Austin, TX",
   "landsOn": "https://hydeparkgym.com/",
   "austin": true,
   "ok": true
@@ -924,6 +900,7 @@
   "score": 1,
   "website": "https://www.ilbruttoaustin.com/",
   "saw": "ok",
+  "title": "Il Brutto | Authentic Italian Restaurant in East Austin, TX",
   "landsOn": "https://www.ilbruttoaustin.com/",
   "austin": true,
   "ok": true
@@ -937,6 +914,7 @@
   "score": 1,
   "website": "http://www.austinimpact.com/",
   "saw": "ok",
+  "title": "Impact Martial Arts Austin | Kids, Family & Birthday Parties in Austin, TX",
   "landsOn": "https://austinimpact.com/",
   "austin": true,
   "ok": true
@@ -950,9 +928,22 @@
   "score": 0.95,
   "website": "https://www.integralpilatesatx.com/",
   "saw": "ok",
+  "title": "Integral Pilates ATX | Integral Movement for Every Body",
   "landsOn": "https://www.integralpilatesatx.com/",
   "austin": true,
   "ok": true
+ },
+ {
+  "id": "node/14077899501",
+  "name": "Juan More Taco",
+  "address": null,
+  "match": "likely address",
+  "website": "https://juanmoretaco.com",
+  "saw": "ok",
+  "title": "Taco Tours in Los Cabos & Vallarta | Juan More Taco Tours",
+  "landsOn": "https://juanmoretacotours.com/",
+  "austin": false,
+  "ok": false
  },
  {
   "id": "node/3875618467",
@@ -976,6 +967,7 @@
   "score": 1,
   "website": "http://www.kebabalicious.com",
   "saw": "ok",
+  "title": "Private: Kebabalicious Menu - kebabalicious",
   "landsOn": "https://www.kebabalicious.com/",
   "austin": true,
   "ok": true
@@ -989,6 +981,7 @@
   "score": 1,
   "website": "https://kerbeylanecafe.com",
   "saw": "ok",
+  "title": "Kerbey Lane Cafe | All Day Breakfast, Brunch, Lunch & Dinner Austin",
   "landsOn": "https://www.kerbeylanecafe.com/",
   "austin": true,
   "ok": true
@@ -1001,7 +994,8 @@
   "matchAddress": "3909 N Interstate 35",
   "score": 0.8,
   "website": "http://www.sebastiansbarbershop.com/",
-  "saw": "taken over",
+  "saw": "doesn't name the shop",
+  "title": "Sebastian's Barber Shop",
   "landsOn": "https://sebastiansbarbershop.com/",
   "austin": true,
   "ok": false
@@ -1014,7 +1008,8 @@
   "matchAddress": "7601 N Lamar Blvd",
   "score": 1,
   "website": "http://kimphungtexas.com/",
-  "saw": "taken over",
+  "saw": "taken over: Casino Online",
+  "title": "Golden Crown Casino Australia 2026 | $15,000 Bonus + 300 Free Spins",
   "landsOn": "https://arborhousetx.com/",
   "austin": false,
   "ok": false
@@ -1039,9 +1034,34 @@
   "score": 1,
   "website": "http://www.kingdombarbershop.net/",
   "saw": "ok",
+  "title": "Kingdom Barbershop",
   "landsOn": "https://www.kingdombarbershop.net/",
   "austin": true,
   "ok": true
+ },
+ {
+  "id": "node/3849779888",
+  "name": "Kruger's Jewlers",
+  "address": "722 Congress Avenue",
+  "match": "likely address",
+  "website": "https://krugersjewelers.com",
+  "saw": "doesn't name the shop",
+  "title": "Kruger's Diamond Jewelers – Serving Austin, TX since 1906",
+  "landsOn": "https://www.krugersjewelers.com/",
+  "austin": true,
+  "ok": false
+ },
+ {
+  "id": "node/10895319574",
+  "name": "La Traila #6",
+  "address": "6511 Brush Country Rd",
+  "match": "likely address",
+  "website": "https://latrailabbq.com",
+  "saw": "taken over: Situs",
+  "title": "KIT4D | Zona Toto Slot Online Populer dengan Kesempatan Menang Lebih Tinggi",
+  "landsOn": "https://latrailabbq.com",
+  "austin": false,
+  "ok": false
  },
  {
   "id": "node/7094681498",
@@ -1052,6 +1072,7 @@
   "score": 1,
   "website": "http://lasperlasaustin.com/",
   "saw": "ok",
+  "title": "HOME | Las Perlas | Mezcal Bars",
   "landsOn": "https://www.lasperlasaustin.com/",
   "austin": true,
   "ok": true
@@ -1064,21 +1085,9 @@
   "matchAddress": "3715 S 1st St Unit C",
   "score": 0.8,
   "website": "http://www.littlesistersalon.com/",
-  "saw": "taken over",
-  "landsOn": "https://littlesistersalon.com/",
-  "austin": true,
-  "ok": false
- },
- {
-  "id": "node/13873366720",
-  "name": "Live Oak",
-  "address": "98 San Jacinto Boulevard",
-  "match": "Live Oak",
-  "matchAddress": "98 San Jacinto Blvd",
-  "score": 1,
-  "website": "https://www.fourseasons.com",
   "saw": "doesn't name the shop",
-  "landsOn": "https://www.fourseasons.com",
+  "title": "Little Sister Salon | Austin, Texas",
+  "landsOn": "https://littlesistersalon.com/",
   "austin": true,
   "ok": false
  },
@@ -1104,6 +1113,7 @@
   "score": 1,
   "website": "http://loscampeonesaustin.com/",
   "saw": "ok",
+  "title": "Los Campeones Gym in Austin TX",
   "landsOn": "https://loscampeonesaustin.com/",
   "austin": true,
   "ok": true
@@ -1115,6 +1125,7 @@
   "match": "likely address",
   "website": "https://loscampeonesgym.com",
   "saw": "ok",
+  "title": "Los Campeones Gym | The Best Gym in Town!",
   "landsOn": "https://loscampeonesgym.com",
   "austin": true,
   "ok": true
@@ -1139,6 +1150,7 @@
   "score": 1,
   "website": "http://www.joscoffee.com",
   "saw": "doesn't name the shop",
+  "title": "Jo's Coffee",
   "landsOn": "https://www.joscoffee.com/",
   "austin": true,
   "ok": false
@@ -1157,6 +1169,18 @@
   "ok": false
  },
  {
+  "id": "node/2127940813",
+  "name": "Mian & Bao",
+  "address": null,
+  "match": "likely address",
+  "website": "https://mianandbao.com",
+  "saw": "taken over: Domain for sale",
+  "title": "mianandbao.com for sale | Spaceship.com",
+  "landsOn": "https://mianandbao.com",
+  "austin": false,
+  "ok": false
+ },
+ {
   "id": "node/1257587381",
   "name": "Mighty Fine",
   "address": null,
@@ -1165,6 +1189,7 @@
   "score": 0.8,
   "website": "https://www.mightyfineburgers.com/",
   "saw": "ok",
+  "title": "Mighty Fine Burgers, Fries & Shakes",
   "landsOn": "https://www.mightyfineburgers.com/",
   "austin": true,
   "ok": true
@@ -1178,6 +1203,7 @@
   "score": 1,
   "website": "http://www.monkiesvintage.com",
   "saw": "doesn't name the shop",
+  "title": "",
   "landsOn": "http://www.monkiesvintage.com",
   "austin": false,
   "ok": false
@@ -1191,6 +1217,7 @@
   "score": 1,
   "website": "https://belgianbaraustin.com/",
   "saw": "ok",
+  "title": "Mort Subite | Austin's Only Belgian Beer Bar",
   "landsOn": "https://belgianbaraustin.com/",
   "austin": true,
   "ok": true
@@ -1204,6 +1231,7 @@
   "score": 1,
   "website": "https://www.myvinyasapractice.com/",
   "saw": "ok",
+  "title": "Austin's Best Yoga Studio | Yoga & Yoga Therapy",
   "landsOn": "https://www.myvinyasapractice.com/",
   "austin": true,
   "ok": true
@@ -1230,9 +1258,22 @@
   "score": 1,
   "website": "http://Octoninja.com/",
   "saw": "ok",
+  "title": "Ninja Gym Austin TX | Classes, Camps & Parties | Octo Ninja",
   "landsOn": "https://octoninja.com/",
   "austin": true,
   "ok": true
+ },
+ {
+  "id": "node/14374728301",
+  "name": "not coffee",
+  "address": "2511 East 6th Street",
+  "match": "likely address",
+  "website": "https://notcoffee.co",
+  "saw": "ok",
+  "title": "",
+  "landsOn": "https://notcoffee.co",
+  "austin": false,
+  "ok": false
  },
  {
   "id": "node/11872745746",
@@ -1254,6 +1295,7 @@
   "score": 0.95,
   "website": "http://www.austinpronails.com",
   "saw": "doesn't name the shop",
+  "title": "Home - Homepage",
   "landsOn": "https://austinpronails.com/",
   "austin": true,
   "ok": false
@@ -1267,6 +1309,7 @@
   "score": 1,
   "website": "https://paradisenailsandbeauty.com/",
   "saw": "ok",
+  "title": "Paradise Nails and Beauty",
   "landsOn": "https://paradisenailsandbeauty.com/",
   "austin": false,
   "ok": true
@@ -1280,6 +1323,7 @@
   "score": 1,
   "website": "http://www.pawsonchicon.com/",
   "saw": "ok",
+  "title": "Pet Supply Store Austin, TX | Paws on Chicon",
   "landsOn": "https://www.pawsonchicon.com/",
   "austin": true,
   "ok": true
@@ -1293,6 +1337,7 @@
   "score": 1,
   "website": "https://www.hotelzaza.com/austin/dining/perfect-strangers",
   "saw": "ok",
+  "title": "Restaurants, Lounges & Bars in Hotel ZaZa Austin Downtown",
   "landsOn": "https://www.hotelzaza.com/austin/dining",
   "austin": true,
   "ok": true
@@ -1345,6 +1390,7 @@
   "score": 1,
   "website": "http://www.phothaison.com",
   "saw": "ok",
+  "title": "Authentic Vietnamese Restaurant in Austin | Pho Thaison",
   "landsOn": "https://phothaison.com/",
   "austin": true,
   "ok": true
@@ -1358,6 +1404,7 @@
   "score": 0.95,
   "website": "http://www.polvosaustin.com/",
   "saw": "ok",
+  "title": "Polvos South – Must-Visit Mexican Restaurant in Austin TX",
   "landsOn": "https://polvosaustin.com/",
   "austin": true,
   "ok": true
@@ -1371,6 +1418,7 @@
   "score": 1,
   "website": "https://purepilatesaustin.com",
   "saw": "ok",
+  "title": "Lagree Pilates in Austin, TX | Pure Pilates Austin",
   "landsOn": "https://purelagree.com/",
   "austin": true,
   "ok": true
@@ -1384,6 +1432,7 @@
   "score": 1,
   "website": "http://ramen-tatsuya.com/",
   "saw": "ok",
+  "title": "Ramen Tatsu-ya | Authentic Japanese Ramen | Austin & Houston",
   "landsOn": "https://www.ramen-tatsuya.com/",
   "austin": true,
   "ok": true
@@ -1397,22 +1446,10 @@
   "score": 1,
   "website": "http://www.recycledreads.org",
   "saw": "ok",
+  "title": "Recycled Reads Bookstore | Austin Public Library",
   "landsOn": "https://library.austintexas.gov/recycled-reads-bookstore",
   "austin": true,
   "ok": true
- },
- {
-  "id": "node/13463427501",
-  "name": "ReStore Habitat for Humanity",
-  "address": null,
-  "match": "Austin Habitat for Humanity ReStore",
-  "matchAddress": "500 W Ben White Blvd",
-  "score": 0.95,
-  "website": "https://www.austinhabitat.org/restore",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://austinhabitat.org/restore/",
-  "austin": true,
-  "ok": false
  },
  {
   "id": "node/14069359801",
@@ -1423,6 +1460,7 @@
   "score": 1,
   "website": "https://www.reveriebooks.com/",
   "saw": "ok",
+  "title": "Reverie Books – Indie Bookstore dedicated to community in South Austin’s ‘45 neighborhood",
   "landsOn": "https://reveriebooks.com/",
   "austin": true,
   "ok": true
@@ -1462,20 +1500,8 @@
   "score": 1,
   "website": "http://www.rofitness.com/",
   "saw": "ok",
+  "title": "Rō Fitness Indoor Rowing Studio - Interval-based rowing workouts for everyone",
   "landsOn": "https://www.rofitness.com/",
-  "austin": true,
-  "ok": true
- },
- {
-  "id": "node/1483931115",
-  "name": "Roaring Fork",
-  "address": "701 Crongress Avenue",
-  "match": "Roaring Fork",
-  "matchAddress": "701 Congress Ave",
-  "score": 1,
-  "website": "https://www.roaringfork.com/private-dining",
-  "saw": "ok",
-  "landsOn": "https://www.roaringfork.com/private-dining",
   "austin": true,
   "ok": true
  },
@@ -1488,6 +1514,7 @@
   "score": 1,
   "website": "https://rofflerschoolofhairdesign.com/",
   "saw": "doesn't name the shop",
+  "title": "Barber School in Austin, TX | IMPACT Barber Academy",
   "landsOn": "https://www.impactbarberacademy.com/",
   "austin": true,
   "ok": false
@@ -1499,21 +1526,21 @@
   "match": "likely address",
   "website": "https://rutamayacoffee.com",
   "saw": "ok",
+  "title": "Organic Coffee from Chiapas, Mexico",
   "landsOn": "https://rutamayacoffee.com",
   "austin": true,
   "ok": true
  },
  {
-  "id": "way/384256195",
-  "name": "Saint Elmo Brewing Company",
-  "address": "440 E. St. Elmo Rd",
-  "match": "St. Elmo Brewing Company",
-  "matchAddress": "440 E St Elmo Rd G-2",
-  "score": 0.93,
-  "website": "http://www.stelmobrewing.com",
-  "saw": "doesn't name the shop",
-  "landsOn": "http://www.stelmobrewing.com",
-  "austin": true,
+  "id": "node/4933515628",
+  "name": "Ruta Maya",
+  "address": null,
+  "match": "likely address",
+  "website": "https://rutamaya.net",
+  "saw": "ok",
+  "title": "",
+  "landsOn": "https://rutamaya.net",
+  "austin": false,
   "ok": false
  },
  {
@@ -1538,6 +1565,7 @@
   "score": 1,
   "website": "http://samsbarbque.com/",
   "saw": "ok",
+  "title": "Redirecting...",
   "landsOn": "http://samsbarbque.com/",
   "austin": false,
   "ok": true
@@ -1564,22 +1592,10 @@
   "score": 1,
   "website": "https://www.scruffsbarbershop.com/",
   "saw": "ok",
+  "title": "Scruff's Barbershop - Austin Texas",
   "landsOn": "https://scruffsbarbershop.com/",
   "austin": true,
   "ok": true
- },
- {
-  "id": "node/10793572926",
-  "name": "Seco2d Bar + Kitchen",
-  "address": null,
-  "match": "Second Bar + Kitchen",
-  "matchAddress": "3600 Presidential Blvd",
-  "score": 0.94,
-  "website": "https://www.secondbarkitchen.com/",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://www.secondbarkitchen.com/",
-  "austin": true,
-  "ok": false
  },
  {
   "id": "node/3159519435",
@@ -1601,6 +1617,7 @@
   "match": "likely address",
   "website": "https://simplicitylaser.com",
   "saw": "ok",
+  "title": "Simplicity Laser: Laser Hair Removal",
   "landsOn": "https://simplicitylaser.com",
   "austin": true,
   "ok": true
@@ -1614,6 +1631,7 @@
   "score": 0.7,
   "website": "http://www.sorek.com/",
   "saw": "ok",
+  "title": "Sorek | Premium Barbershop & Custom Menswear in Austin, TX",
   "landsOn": "https://www.sorek.com/",
   "austin": true,
   "ok": true
@@ -1627,6 +1645,7 @@
   "score": 1,
   "website": "http://www.southaustingym.com/",
   "saw": "ok",
+  "title": "South Austin Gym: Fitness, Training, Boxing & Kickboxing",
   "landsOn": "https://www.southaustingym.com/",
   "austin": true,
   "ok": true
@@ -1640,6 +1659,7 @@
   "score": 0.8,
   "website": "https://southernsteer.com/",
   "saw": "ok",
+  "title": "Southern Steer Butcher | Your Local Source of Fresh Quality Meats",
   "landsOn": "https://southernsteer.com/",
   "austin": false,
   "ok": true
@@ -1664,6 +1684,7 @@
   "match": "likely address",
   "website": "https://speedwaymarket.com",
   "saw": "ok",
+  "title": "Animal Feed Store | Speedway Market | United States",
   "landsOn": "https://www.speedwaymarket.com/",
   "austin": true,
   "ok": true
@@ -1677,6 +1698,7 @@
   "score": 1,
   "website": "http://www.speedway.com/",
   "saw": "doesn't name the shop",
+  "title": "Home",
   "landsOn": "https://www.speedway.com/",
   "austin": false,
   "ok": false
@@ -1689,7 +1711,8 @@
   "matchAddress": "104 E 31st St",
   "score": 0.95,
   "website": "https://squarepegatx.com",
-  "saw": "taken over",
+  "saw": "taken over: Togel",
+  "title": "Togel SGP Hari Ini - Pengeluaran SGP Pools, Keluaran SGP Lengkap, Data SGP, Result Togel S",
   "landsOn": "https://totoplug.com/",
   "austin": false,
   "ok": false
@@ -1703,6 +1726,7 @@
   "score": 0.8,
   "website": "http://Stelmobrewing.com/",
   "saw": "ok",
+  "title": "St Elmo Brewing Co.",
   "landsOn": "http://www.stelmobrewing.com/",
   "austin": true,
   "ok": true
@@ -1716,6 +1740,7 @@
   "score": 1,
   "website": "http://starbartexas.com/",
   "saw": "ok",
+  "title": "Star Bar",
   "landsOn": "https://starbartexas.com/",
   "austin": true,
   "ok": true
@@ -1729,6 +1754,7 @@
   "score": 1,
   "website": "http://www.steamiesdumplings.com/",
   "saw": "ok",
+  "title": "Steamies Dumplings",
   "landsOn": "https://steamiesdumplings.com/",
   "austin": true,
   "ok": true
@@ -1742,6 +1768,7 @@
   "score": 1,
   "website": "http://www.stilesswitchbbq.com/",
   "saw": "ok",
+  "title": "Stiles Switch BBQ - Landing Page",
   "landsOn": "https://stilesswitchbbq.com/",
   "austin": true,
   "ok": true
@@ -1766,6 +1793,7 @@
   "match": "likely address",
   "website": "https://summermooncoffee.com",
   "saw": "ok",
+  "title": "Summer Moon | Texas' Original Oak Roasted Coffee – Summer Moon Coffee",
   "landsOn": "https://summermooncoffee.com",
   "austin": true,
   "ok": true
@@ -1779,6 +1807,7 @@
   "score": 0.95,
   "website": "https://locations.summermooncoffee.com/locations/manchaca-rd-austin/",
   "saw": "ok",
+  "title": "Mobile Moon",
   "landsOn": "https://locations.summermooncoffee.com/locations/manchaca-rd-austin/",
   "austin": true,
   "ok": true
@@ -1790,6 +1819,7 @@
   "match": "likely address",
   "website": "https://summermooncoffee.com",
   "saw": "ok",
+  "title": "Summer Moon | Texas' Original Oak Roasted Coffee – Summer Moon Coffee",
   "landsOn": "https://summermooncoffee.com",
   "austin": true,
   "ok": true
@@ -1803,6 +1833,7 @@
   "score": 1,
   "website": "https://www.sunriseatshore.com",
   "saw": "ok",
+  "title": "Sunrise at Shore",
   "landsOn": "https://www.sunriseatshore.com",
   "austin": true,
   "ok": true
@@ -1814,6 +1845,7 @@
   "match": "likely address",
   "website": "https://sunstonefit.com",
   "saw": "ok",
+  "title": "Hot Yoga, Pilates & Barre in Plano, Southlake & Irving | ALIVE Studios",
   "landsOn": "https://www.alivestudios.fit/",
   "austin": true,
   "ok": true
@@ -1825,6 +1857,7 @@
   "match": "likely address",
   "website": "https://sunstoneyoga.com",
   "saw": "ok",
+  "title": "Hot Yoga, Pilates & Barre in Plano, Southlake & Irving | ALIVE Studios",
   "landsOn": "https://www.alivestudios.fit/",
   "austin": true,
   "ok": true
@@ -1838,6 +1871,7 @@
   "score": 1,
   "website": "http://tanukigamesatx.com/",
   "saw": "ok",
+  "title": "Tanuki Games",
   "landsOn": "https://www.tanukigamesatx.com/",
   "austin": true,
   "ok": true
@@ -1867,16 +1901,27 @@
   "ok": false
  },
  {
-  "id": "node/8843074543",
-  "name": "Texas Farmers' Market at Mueller",
+  "id": "way/1160459880",
+  "name": "Taqueria Torres",
   "address": null,
-  "match": "Texas Farmers' Market at Mueller",
-  "matchAddress": "2006 Philomena St",
-  "score": 1,
-  "website": "http://texasfarmersmarket.org/",
-  "saw": "doesn't name the shop",
-  "landsOn": "https://texasfarmersmarket.org/",
-  "austin": true,
+  "match": "likely address",
+  "website": "https://taqueriatorres.com",
+  "saw": "ok",
+  "title": "",
+  "landsOn": "https://taqueriatorres.com",
+  "austin": false,
+  "ok": false
+ },
+ {
+  "id": "node/1236792965",
+  "name": "Texas Bloom",
+  "address": null,
+  "match": "likely address",
+  "website": "https://texasbloom.com",
+  "saw": "ok",
+  "title": "",
+  "landsOn": "https://texasbloom.com",
+  "austin": false,
   "ok": false
  },
  {
@@ -1925,6 +1970,7 @@
   "score": 0.95,
   "website": "http://www.austinthaitaste.com/",
   "saw": "ok",
+  "title": "Authentic Restaurant in Oak Hill, Austin | Thai Taste",
   "landsOn": "https://austinthaitaste.com/",
   "austin": true,
   "ok": true
@@ -1938,6 +1984,7 @@
   "score": 1,
   "website": "http://www.thegooseaustin.com/",
   "saw": "ok",
+  "title": "THE GOLDEN GOOSE",
   "landsOn": "https://www.thegooseaustin.com/",
   "austin": true,
   "ok": true
@@ -1950,7 +1997,8 @@
   "matchAddress": "1700 E 6th St",
   "score": 0.8,
   "website": "http://eskaustin.com/grackle/",
-  "saw": "taken over",
+  "saw": "taken over: casino online",
+  "title": "Licensed Online Casinos in Singapore - What Players Should Know",
   "landsOn": "https://eskaustin.com/",
   "austin": true,
   "ok": false
@@ -1964,6 +2012,7 @@
   "score": 1,
   "website": "http://www.gonursery.com/",
   "saw": "ok",
+  "title": "Home - The Great Outdoors Nursery",
   "landsOn": "https://gonursery.com/",
   "austin": true,
   "ok": true
@@ -1977,6 +2026,7 @@
   "score": 1,
   "website": "https://www.hideouttheatre.com",
   "saw": "ok",
+  "title": "Austin Improv Comedy Shows, Classes – The Hideout Theatre – Austin's Longest-Running Impro",
   "landsOn": "https://hideouttheatre.com/",
   "austin": true,
   "ok": true
@@ -1990,6 +2040,7 @@
   "score": 0.95,
   "website": "http://www.homeconsignmentcenter.com/",
   "saw": "ok",
+  "title": "Upscale Consignment Furniture - Home Consignment Center",
   "landsOn": "https://thehomeconsignmentcenter.com/",
   "austin": true,
   "ok": true
@@ -2002,7 +2053,8 @@
   "matchAddress": "11601 Domain Dr  # 200",
   "score": 1,
   "website": "https://thepark.us",
-  "saw": "taken over",
+  "saw": "taken over: Slot Gacor",
+  "title": "GACOR123: Agen Slot Gacor Terpercaya Link Apk Slot Online Anti Rungkad #1",
   "landsOn": "https://thepark.us",
   "austin": false,
   "ok": false
@@ -2016,22 +2068,10 @@
   "score": 0.8,
   "website": "https://the-pho.square.site/",
   "saw": "doesn't name the shop",
+  "title": "Vietnamese Pho & Banh Mi in North Austin, TX | The Pho Asian Fusion",
   "landsOn": "https://www.thephoasianfusion.com/",
   "austin": true,
   "ok": false
- },
- {
-  "id": "way/328631289",
-  "name": "The Pub",
-  "address": "214 West 4th Street",
-  "match": "Fadó Irish Pub & Restaurant",
-  "matchAddress": "214 W 4th St",
-  "score": 0.8,
-  "website": "http://www.fadoirishpub.com/austin",
-  "saw": "blocked",
-  "landsOn": "http://www.fadoirishpub.com/austin",
-  "austin": false,
-  "ok": true
  },
  {
   "id": "way/328634458",
@@ -2042,6 +2082,7 @@
   "score": 1,
   "website": "http://www.therooseveltroomatx.com/",
   "saw": "ok",
+  "title": "The Roosevelt Room",
   "landsOn": "https://www.therooseveltroomatx.com/",
   "austin": true,
   "ok": true
@@ -2053,6 +2094,7 @@
   "match": "likely address",
   "website": "https://saltlickbbq.com",
   "saw": "ok",
+  "title": "Salt Lick BBQ- Legendary Texas Hill Country Barbecue Shipped Nationwide",
   "landsOn": "https://www.saltlickbbq.com/",
   "austin": true,
   "ok": true
@@ -2071,6 +2113,18 @@
   "ok": false
  },
  {
+  "id": "way/1513184072",
+  "name": "The Smokehouse at Banger's",
+  "address": "81 Rainey Street",
+  "match": "likely address",
+  "website": "https://bangersaustin.com",
+  "saw": "doesn't name the shop",
+  "title": "Banger's Sausage House & Beer Garden",
+  "landsOn": "https://www.bangersaustin.com/",
+  "austin": true,
+  "ok": false
+ },
+ {
   "id": "way/1288159284",
   "name": "The Stay Put",
   "address": "73 Rainey Street",
@@ -2079,21 +2133,9 @@
   "score": 1,
   "website": "https://www.stayputbrewery.com/",
   "saw": "ok",
+  "title": "The Stay Put | Brewery | 73 Rainey Street, Austin, TX, USA",
   "landsOn": "https://www.stayputatx.com/",
   "austin": true,
-  "ok": true
- },
- {
-  "id": "node/5331592811",
-  "name": "Third Coast Fitness",
-  "address": null,
-  "match": "Third Coast Martial Arts",
-  "matchAddress": "8127 Mesa Dr",
-  "score": 0.8,
-  "website": "http://www.thirdcoastmartialarts.com/",
-  "saw": "ok",
-  "landsOn": "http://www.thirdcoastmartialarts.com/",
-  "austin": false,
   "ok": true
  },
  {
@@ -2105,6 +2147,7 @@
   "score": 1,
   "website": "http://www.thistlecafe.com",
   "saw": "ok",
+  "title": "Home",
   "landsOn": "https://www.thistlecafe.com/",
   "austin": true,
   "ok": true
@@ -2118,6 +2161,7 @@
   "score": 0.95,
   "website": "http://thriftatthewarehouse.com/",
   "saw": "ok",
+  "title": "THRIFT AT THE WAREHOUSE — VINTAGE THRIFT STORES IN TEXAS",
   "landsOn": "https://thriftatthewarehouse.com/",
   "austin": true,
   "ok": true
@@ -2129,31 +2173,8 @@
   "match": "likely address",
   "website": "https://tintaraa.com",
   "saw": "ok",
+  "title": "Tintaraa | Indian Cuisine",
   "landsOn": "https://tintaraa.com",
-  "austin": true,
-  "ok": true
- },
- {
-  "id": "node/530786892",
-  "name": "Top Notch",
-  "address": null,
-  "match": "Top Notch Hamburgers",
-  "matchAddress": "7525 Burnet Rd",
-  "score": 0.8,
-  "website": "https://top-notch-retail-merch.square.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAR1i75leHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacIvKyJt4GouNJ7nrSLojDk_eABG6Hl7PudKd2T1NsOysVKWSXK4TVD0O62lQ_aem_VZ5fNASTrHqCymTNzXFD4w&utm_id=97760_v0_s00_e0_tv3",
-  "saw": "ok",
-  "landsOn": "https://top-notch-retail-merch.square.site/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAR1i75leHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacIvKyJt4GouNJ7nrSLojDk_eABG6Hl7PudKd2T1NsOysVKWSXK4TVD0O62lQ_aem_VZ5fNASTrHqCymTNzXFD4w&utm_id=97760_v0_s00_e0_tv3",
-  "austin": false,
-  "ok": true
- },
- {
-  "id": "node/530786892",
-  "name": "Top Notch",
-  "address": null,
-  "match": "likely address",
-  "website": "https://topnotchaustin.com",
-  "saw": "ok",
-  "landsOn": "https://www.topnotchaustin.com/",
   "austin": true,
   "ok": true
  },
@@ -2164,6 +2185,7 @@
   "match": "likely address",
   "website": "https://totalfitnesskickboxing.com",
   "saw": "ok",
+  "title": "Total Fitness Kickboxing | Beginner Friendly Group Fitness",
   "landsOn": "https://www.totalfitnesskickboxing.com/",
   "austin": true,
   "ok": true
@@ -2212,6 +2234,7 @@
   "score": 1,
   "website": "https://locations.via313.com/locations/6705-e-hwy-290/",
   "saw": "ok",
+  "title": "Detroit Style Pizza in Austin 78735 | Via 313 Pizza",
   "landsOn": "https://locations.via313.com/locations/6705-e-hwy-290/",
   "austin": true,
   "ok": true
@@ -2238,6 +2261,7 @@
   "score": 0.8,
   "website": "https://www.vivadayspa.com",
   "saw": "ok",
+  "title": "Viva Day Spa + Med Spa | Massage, Facials, Spa Packages & More",
   "landsOn": "https://www.vivadayspa.com",
   "austin": true,
   "ok": true
@@ -2251,6 +2275,7 @@
   "score": 1,
   "website": "https://www.vivadayspa.com/",
   "saw": "ok",
+  "title": "Viva Day Spa + Med Spa | Massage, Facials, Spa Packages & More",
   "landsOn": "https://www.vivadayspa.com/",
   "austin": true,
   "ok": true
@@ -2264,6 +2289,7 @@
   "score": 1,
   "website": "http://www.vowbjj.com/",
   "saw": "ok",
+  "title": "VOW Jiu-Jitsu in North Loop Austin, TX 78751 | Village of Wolves",
   "landsOn": "https://vowbjj.com/",
   "austin": true,
   "ok": true
@@ -2290,6 +2316,7 @@
   "score": 0.95,
   "website": "https://www.wonkyblends.com",
   "saw": "ok",
+  "title": "Wonky Blends - South Austin, East Austin, Austin, TX",
   "landsOn": "https://wonkyblends.com/",
   "austin": true,
   "ok": true
@@ -2301,6 +2328,7 @@
   "match": "likely address",
   "website": "https://yapaempanadas.com",
   "saw": "ok",
+  "title": "Handmade Baked Empanadas in Austin, TX | Yapa Empanadas",
   "landsOn": "https://www.yapaempanadas.com/",
   "austin": true,
   "ok": true
@@ -2314,6 +2342,7 @@
   "score": 1,
   "website": "http://epicerieaustin.com/",
   "saw": "ok",
+  "title": "Bistro In Austin | Epicerie | Austin",
   "landsOn": "https://www.epicerieaustin.com/",
   "austin": true,
   "ok": true
