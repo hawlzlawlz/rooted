@@ -44,6 +44,9 @@ main{padding:0 3rem 3rem}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(61,43,26,.12)}
 .visual{height:170px;display:grid;place-items:center;font-size:4.3rem}
 .visual span{filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
+.visual img{display:none;width:96px;height:96px;object-fit:contain;background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.visual.logo-ready img{display:block}.visual.logo-ready span{display:none}
+dialog .visual img{width:116px;height:116px}
 .badge,.heart{position:absolute;top:12px;background:rgba(253,248,242,.95)}
 .badge{left:12px;border-radius:99px;padding:.25rem .7rem;font-size:.75rem;font-weight:500;color:var(--brown)}
 .heart{right:8px;top:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;font-size:1.25rem;color:var(--brown)}.heart[aria-pressed=true]{color:var(--rust)}
@@ -229,6 +232,31 @@ const PICTURES = [[/taco|taquer|mexic|burrito|cantina/i, '🌮'], [/pizz/i, '�
 const picture = p => p.type === 'Restaurant' || p.type === 'Counter-service food' ? (PICTURES.find(x => x[0].test(p.name)) || [0, '🍽️'])[1] : p.emoji;
 const colors = p => { const c = PALETTES[p.category]; let h = 0; for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 'linear-gradient(135deg,' + c[h % c.length] + ')'; };
 
+// Logos come from Brandfetch, by website address. This client ID is meant to be public.
+const LOGO_ID = '1id2Fib_Cku11JRxbyA';
+const LOGOS_ON = new URLSearchParams(location.search).has('logos');
+// Pages hosted on these would show the platform's logo, not the shop's
+const PLATFORMS = /(^|\.)(facebook|instagram|yelp|linktr|square|squareup|toasttab|google|goo|wixsite|weebly|wordpress|blogspot|godaddysites|business|tripadvisor|opentable|resy|doordash|ubereats|grubhub|order|clover|vagaro|booksy|glossgenius|mindbodyonline|schedulicity|styleseat|fresha|myshopify|etsy|tiktok|twitter|x|youtube|austintexas|utexas|simon|hilton|marriott|hyatt|ihg)\.[a-z.]+$/i;
+function logoDomain(p) {
+  try { const h = new URL(p.website).hostname.replace(/^www\./, ''); return PLATFORMS.test(h) ? null : h; } catch (e) { return null; }
+}
+// The emoji shows until a logo has really loaded, and stays if there isn't one
+function paintVisual(v, p) {
+  v.classList.remove('logo-ready'); v.style.background = colors(p); v.replaceChildren(el('span', '', picture(p)));
+  const d = LOGOS_ON && logoDomain(p);
+  if (!d) return;
+  const img = el('img'); img.alt = ''; img.loading = 'eager'; img.referrerPolicy = 'strict-origin-when-cross-origin';
+  img.onload = () => { if (img.naturalWidth > 1) v.classList.add('logo-ready'); };
+  img.onerror = () => img.remove();
+  const load = () => { img.src = 'https://cdn.brandfetch.io/domain/' + encodeURIComponent(d) + '/w/256/h/256/fallback/404/icon?c=' + LOGO_ID; };
+  v.append(img);
+  if (!watcher || v.id) load(); else { v.load = load; watcher.observe(v); }
+}
+// Only ask for logos on cards that are about to be seen
+const watcher = window.IntersectionObserver && new IntersectionObserver(items => items.forEach(x => {
+  if (x.isIntersecting) { watcher.unobserve(x.target); x.target.load(); }
+}), {rootMargin: '400px'});
+
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('rooted-saved') || '[]')); } catch (e) {}
 let list = [], at = 0, savedOnly = false;
@@ -240,7 +268,7 @@ function mapLink(a, p) {
 
 function card(p, i) {
   const li = el('li', 'card'), v = el('div', 'visual'), body = el('div', 'body');
-  v.style.background = colors(p); v.setAttribute('aria-hidden', 'true'); v.append(el('span', '', picture(p)));
+  v.setAttribute('aria-hidden', 'true'); paintVisual(v, p);
   const heart = el('button', 'heart'); heart.type = 'button'; heart.setAttribute('aria-label', 'Save ' + p.name);
   const paint = () => { heart.textContent = saved.has(p.id) ? '♥' : '♡'; heart.setAttribute('aria-pressed', saved.has(p.id)); };
   heart.onclick = () => {
@@ -258,7 +286,7 @@ function card(p, i) {
 
 function openDetail(i) {
   const p = list[at = i], now = austinNow();
-  $('dVisual').style.background = colors(p); $('dVisual').replaceChildren(el('span', '', picture(p)));
+  paintVisual($('dVisual'), p);
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
   $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
