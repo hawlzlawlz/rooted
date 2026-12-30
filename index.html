@@ -79,7 +79,7 @@ table{border-collapse:collapse}th{text-align:left;font-weight:400;color:var(--br
 .card .visual.logo-ready{border:1px solid var(--tan)}
 .card .visual img{width:100%;height:100%;border-radius:20px;padding:7px;box-shadow:none}
 .card .body{grid-column:2;padding:0 2.2rem 0 0}
-.card .badge{position:static;grid-column:2;justify-self:start;padding:.15rem 0;background:none}
+.card .badge{position:static;grid-column:2;justify-self:start;padding:.15rem 0;margin-right:2.6rem;background:none}
 dialog .visual.logo-ready img{width:auto;height:136px;max-width:80%;padding:0;box-shadow:none}
 /* Our own photos fill the picture. The pop-up also shows the logo in the corner */
 .visual.has-photo{position:relative;overflow:hidden}
@@ -156,21 +156,39 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
 const CATS = [['all','🌿 All'],['food','🍽 Food'],['coffee','☕ Coffee'],['drinks','🍺 Drinks'],['shop','🛍 Shops'],['thrift','🧥 Thrifting'],['service','💈 Services'],['fitness','💪 Fitness']];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const AUSTIN = {lat:30.2672, lon:-97.7431, address:{country_code:'us', state:'Texas'}};
-// Rough neighborhood centers, used to name where you are without sending your location anywhere
+// One real address in each neighborhood. Distances are measured from it when someone picks that neighborhood,
+// and it is also used to name where you are without sending your location anywhere
 const AREAS = {
-  'Downtown Austin':[30.2672,-97.7431], 'East Austin':[30.2640,-97.7160], 'Hyde Park':[30.3060,-97.7270],
-  'North Loop':[30.3185,-97.7220], 'Mueller':[30.2985,-97.7050], 'UT Campus':[30.2860,-97.7390],
-  'Clarksville':[30.2800,-97.7580], 'Tarrytown':[30.2950,-97.7750], 'Rosedale':[30.3130,-97.7470],
-  'Crestview':[30.3420,-97.7260], 'Allandale':[30.3390,-97.7450], 'North Lamar':[30.3650,-97.6950],
-  'The Domain':[30.4020,-97.7250], 'Arboretum':[30.3930,-97.7500], 'South Congress':[30.2480,-97.7500],
-  'Bouldin Creek':[30.2520,-97.7560], 'Zilker':[30.2580,-97.7700], 'South Lamar':[30.2430,-97.7820],
-  'Riverside':[30.2360,-97.7230], 'St. Elmo':[30.2170,-97.7610], 'Westgate':[30.2290,-97.8010],
-  'Sunset Valley':[30.2260,-97.8160], 'Oak Hill':[30.2340,-97.8700], 'South Austin':[30.1900,-97.7900],
-  'Westlake':[30.2900,-97.8080]
+  'Downtown Austin': [30.26697, -97.74343, '422 Congress Ave'],
+  'East Austin': [30.26257, -97.71539, '2316 Webberville Rd'],
+  'Hyde Park': [30.30451, -97.72644, '4230 Duval St'],
+  'North Loop': [30.31785, -97.72196, '100 E North Loop Blvd'],
+  'Mueller': [30.29844, -97.70518, '1900 Aldrich St'],
+  'UT Campus': [30.28613, -97.74133, '2247 Guadalupe St'],
+  'Clarksville': [30.28044, -97.75917, '1204 W Lynn St'],
+  'Tarrytown': [30.29667, -97.76778, '3110 Windsor Rd'],
+  'Rosedale': [30.31107, -97.74286, '4112 Medical Pkwy'],
+  'Crestview': [30.34262, -97.7255, '7101 Woodrow Ave'],
+  'Allandale': [30.34024, -97.73864, '6507 Burnet Rd'],
+  'North Lamar': [30.3668, -97.69578, '9616 N Lamar Blvd'],
+  'The Domain': [30.40117, -97.72295, '11500 Rock Rose Ave'],
+  'Arboretum': [30.39101, -97.74851, '10000 Research Blvd'],
+  'South Congress': [30.24759, -97.75022, '1603 S Congress Ave'],
+  'Bouldin Creek': [30.25141, -97.75458, '1302 S 1st St'],
+  'Zilker': [30.25615, -97.76315, '1120 S Lamar Blvd'],
+  'South Lamar': [30.24307, -97.78239, '2901 S Lamar Blvd'],
+  'Riverside': [30.23512, -97.72027, '1717 S Pleasant Valley Rd'],
+  'St. Elmo': [30.21746, -97.76117, '440 E St. Elmo Rd'],
+  'Westgate': [30.23069, -97.79989, '4477 S Lamar Blvd'],
+  'Sunset Valley': [30.22634, -97.81951, '5601 Brodie Ln'],
+  'Oak Hill': [30.23333, -97.86593, '6705 W US Hwy 290'],
+  'South Austin': [30.18534, -97.79204, '7800 S 1st St'],
+  'Westlake': [30.28072, -97.80699, '3736 Bee Cave Rd']
 };
 const PAGE = 60, OPEN = ['open', 'soon'];
 const $ = id => document.getElementById(id);
-let here = AREAS['Downtown Austin'], hereName = 'Downtown Austin', places = [], cat = 'all', openOnly = false, shown = PAGE;
+const point = n => AREAS[n].slice(0, 2);
+let here = point('Downtown Austin'), hereName = 'Downtown Austin', places = [], cat = 'all', openOnly = false, shown = PAGE;
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -183,12 +201,13 @@ function miles(aLat, aLon, bLat, bLon) {
   const f = Math.PI / 180, x = Math.sin((bLat - aLat) * f / 2), y = Math.sin((bLon - aLon) * f / 2);
   return 7917.5 * Math.asin(Math.sqrt(x * x + Math.cos(aLat * f) * Math.cos(bLat * f) * y * y));
 }
-const nearestArea = (lat, lon) => Object.entries(AREAS).map(([n, c]) => [miles(lat, lon, ...c), n]).sort((a, b) => a[0] - b[0])[0];
-// Say what a distance is measured from: the visitor, or the middle of the neighborhood they picked
+const nearestArea = (lat, lon) => Object.entries(AREAS).map(([n, c]) => [miles(lat, lon, c[0], c[1]), n]).sort((a, b) => a[0] - b[0])[0];
+// Say what a distance is measured from: the visitor, or the address used for the neighborhood they picked
 let located = false;
-const away = (d, long) => (d < 0.1 ? 'Under 0.1 mi' : d.toFixed(1) + ' mi') + (located ? ' from you' : long ? ' from the middle of ' + hereName : ' from center');
+const startAt = () => AREAS[hereName][2];
+const away = d => (d < 0.1 ? '< 0.1 mi' : d.toFixed(1) + ' mi') + ' from ' + (located ? 'you' : startAt());
 const explain = () => { $('note').textContent = located ? 'Distances are from you. Your location stays on your device.'
-  : 'Distances are from the middle of ' + hereName + '. Tap “Use my location” to see how far places are from you.'; };
+  : 'Distances are from ' + startAt() + ' in ' + hereName + '. Tap “Use my location” to see how far places are from you.'; };
 const showPlace = () => { $('area').value = located ? 'me' : hereName; };
 
 // Shops keep Austin time, wherever the visitor is
@@ -340,7 +359,7 @@ function openDetail(i) {
   paintVisual($('dVisual'), p);
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
-  $('dMiles').textContent = away(p.mi, true); mapLink($('dMap'), p);
+  $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
   const site = /^https?:\/\//i.test(p.website || '') ? p.website : '';
   $('dSite').hidden = !site; if (site) $('dSite').href = site; else $('dSite').removeAttribute('href');
   if (!p.oh) {
@@ -410,14 +429,14 @@ $('more').onclick = () => { shown += PAGE; render(); };
 Object.keys(AREAS).sort().forEach(n => $('area').append(new Option(n, n, n === hereName, n === hereName)));
 $('area').prepend(new Option('📍 My location', 'me'));
 function setPlace(lat, lon, name) { here = [lat, lon]; hereName = name; shown = PAGE; render(); }
-$('area').onchange = () => { const n = $('area').value; if (n === 'me') return locate(); located = false; setPlace(...AREAS[n], n); explain(); };
+$('area').onchange = () => { const n = $('area').value; if (n === 'me') return locate(); located = false; setPlace(...point(n), n); explain(); };
 $('radius').onchange = () => { shown = PAGE; render(); };
 function locate() {
   if (!navigator.geolocation) { $('note').textContent = 'This browser can’t share a location. Pick a neighborhood instead.'; showPlace(); return; }
   $('note').textContent = 'Finding you…';
   navigator.geolocation.getCurrentPosition(pos => {
     const {latitude: lat, longitude: lon} = pos.coords, [d, name] = nearestArea(lat, lon);
-    if (miles(...AREAS['Downtown Austin'], lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; showPlace(); return; }
+    if (miles(...point('Downtown Austin'), lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; showPlace(); return; }
     located = true; showPlace();
     setPlace(lat, lon, d < 2 ? name : 'you');
     explain();
@@ -432,7 +451,7 @@ const gh = location.hostname.match(/^(.+)\.github\.io$/);
 if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) + '/issues/new?title=Listing+problem';
 
 // Links can open on a neighborhood or category: ?near=North Loop&show=fitness
-if (AREAS[PARAMS.get('near')]) { hereName = $('area').value = PARAMS.get('near'); here = AREAS[hereName]; }
+if (AREAS[PARAMS.get('near')]) { hereName = $('area').value = PARAMS.get('near'); here = point(hereName); }
 explain();
 CATS.forEach(([id], i) => { if (id === PARAMS.get('show')) catChips[i].click(); });
 
