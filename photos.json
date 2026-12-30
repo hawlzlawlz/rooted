@@ -1,3 +1,20 @@
 {
-  "extra/shed-pilates": "shed-pilates.jpg"
+ "extra/shed-pilates": "shed-pilates.jpg",
+ "logos": {
+  "Sam's BBQ": "logos/sams-bbq.png",
+  "SLAB BBQ & Beer": "logos/slab.png",
+  "Slab BBQ & Beer": "logos/slab.png",
+  "Texas Chili Parlor": "logos/texas-chili-parlor.png",
+  "Tamale House East": "logos/tamale-house.png",
+  "Thai Kun": "logos/thai-kun.png",
+  "Picnik": "logos/picnik.png",
+  "Double Trouble": "logos/double-trouble.png",
+  "Cactus Cafe": "logos/cactus-cafe.png",
+  "Cedar Street Courtyard": "logos/cedar-street.png",
+  "Barfly's": "logos/barflys.png",
+  "Top Drawer Thrift Store": "logos/top-drawer.png",
+  "Monkies Vintage & Thrift": "logos/monkies.png",
+  "Method Pilates": "logos/method-pilates.png",
+  "Texas Barbell Club": "logos/texas-barbell-club.png"
+ }
 }

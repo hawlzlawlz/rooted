@@ -312,12 +312,13 @@ function paintVisual(v, p) {
     const ph = el('img', 'photo'); ph.alt = ''; ph.src = 'photos/' + photos[p.id];
     ph.onerror = () => { ph.remove(); v.classList.remove('has-photo'); }; v.append(ph);
   }
-  const d = logoDomain(p);
+  // A logo we were given comes before Brandfetch's
+  const own = (photos.logos || {})[p.name], d = own || logoDomain(p);
   if (!d) return noLogo(v, p);
   const img = el('img'); img.alt = ''; img.loading = 'eager'; img.referrerPolicy = 'strict-origin-when-cross-origin';
   img.onload = () => { if (img.naturalWidth > 1) v.classList.add('logo-ready'); };
   img.onerror = () => { if (img.parentNode !== v) return; img.remove(); noLogo(v, p); };
-  const load = () => { img.src = 'https://cdn.brandfetch.io/domain/' + encodeURIComponent(d) + '/w/256/h/256/fallback/404/icon?c=' + LOGO_ID; };
+  const load = () => { img.src = own ? 'photos/' + own : 'https://cdn.brandfetch.io/domain/' + encodeURIComponent(d) + '/w/256/h/256/fallback/404/icon?c=' + LOGO_ID; };
   v.append(img);
   if (!watcher || v.id) load(); else { v.load = load; watcher.observe(v); }
 }
