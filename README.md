@@ -42,4 +42,4 @@ Some website links come from [Overture Maps](https://overturemaps.org) places da
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.
 
-Stock photos are from [Unsplash](https://unsplash.com/license). Photographers of the ones kept here: Dave Pullis, Irene Kredenets, Samantha Sheppard, Nataliia Hordiiuk, freestocks, Jakub Klucky, J Williams.
+Stock photos are from [Unsplash](https://unsplash.com/license). Photographers of the ones kept here: Dave Pullis, Irene Kredenets, Samantha Sheppard, Nataliia Hordiiuk, freestocks, Jakub Klucky, J Williams, Adam Jaime.
