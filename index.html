@@ -291,11 +291,11 @@ const PARAMS = new URLSearchParams(location.search);
 // The emoji shows until a logo has really loaded, and stays if there isn't one
 // Free Unsplash photos for places with no logo: close-ups of things, never a storefront, a room or a face that could pass for theirs
 const STOCK = {coffee: 'photos/stock-pour.jpg', cutlery: '1712213225218-addaff232b07', fries: 'photos/stock-fries.jpg', bar: 'photos/stock-oldfashioned.jpg',
-  barber: 'photos/stock-barber.jpg', polish: '1636019411401-82485711b6ba', clothes: 'photos/stock-clothes.jpg', weights: '1589579234072-d9b970f903be', bakery: 'photos/stock-bakery.jpg', books: 'photos/stock-books.jpg', salon: 'photos/stock-salon.jpg', flowers: 'photos/stock-flowers.jpg',
+  barber: 'photos/stock-barber.jpg', polish: '1636019411401-82485711b6ba', clothes: 'photos/stock-clothes.jpg', gym: 'photos/stock-gym.jpg', bakery: 'photos/stock-bakery.jpg', books: 'photos/stock-books.jpg', salon: 'photos/stock-salon.jpg', flowers: 'photos/stock-flowers.jpg',
   tattoo: 'photos/stock-tattoo.jpg', icecream: 'photos/stock-icecream.jpg', yoga: 'photos/stock-yoga.jpg', jewelry: 'photos/stock-jewelry.jpg', gifts: 'photos/stock-gifts.jpg', massage: 'photos/stock-massage.jpg', sewing: 'photos/stock-sewing.jpg'};  // Unsplash photo ids, or files of ours
 const STOCK_FOR = {'Tattoo studio': 'tattoo', 'Ice cream': 'icecream', 'Yoga studio': 'yoga', 'Jeweler': 'jewelry', 'Gift shop': 'gifts', 'Massage studio': 'massage', 'Tailor': 'sewing',
   'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'coffee', 'Coffee shop': 'coffee', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Quick bites': 'fries', 'Bar': 'bar', 'Pub': 'bar',
-  'Nightclub': 'bar', 'Hair salon or barber': 'salon', 'Florist': 'flowers', 'Bookstore': 'books', 'Beauty salon': 'polish', 'Clothing shop': 'clothes', 'Vintage and resale': 'clothes', 'Second-hand shop': 'clothes', 'Thrift store': 'clothes', 'Gym': 'weights'};
+  'Nightclub': 'bar', 'Hair salon or barber': 'salon', 'Florist': 'flowers', 'Bookstore': 'books', 'Beauty salon': 'polish', 'Clothing shop': 'clothes', 'Vintage and resale': 'clothes', 'Second-hand shop': 'clothes', 'Thrift store': 'clothes', 'Gym': 'gym'};
 function noLogo(v, p) {
   if (photos[p.id]) return;
   v.append(el('b', 'nologo', 'No logo yet'));
