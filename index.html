@@ -275,7 +275,7 @@ function noLogo(v, p) {
   v.append(el('b', 'nologo', 'No logo yet'));
   const id = STOCK[STOCK_FOR[p.type]];
   if (!id) return;
-  const ph = el('img', 'photo'); ph.alt = ''; ph.loading = 'lazy';
+  const ph = el('img', 'photo'); ph.alt = '';
   ph.onload = () => v.classList.add('has-photo', 'stock');
   ph.onerror = () => ph.remove();
   const size = v.id ? 'w=1040&h=440' : 'w=240&h=240';
