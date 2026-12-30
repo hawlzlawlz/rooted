@@ -138,7 +138,7 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
 <footer>
   <p id="updated"></p>
   <p>Hours can be out of date, so check before a special trip. See a chain or a mistake? <a id="report" href="https://www.openstreetmap.org/fixthemap">Let us know</a>.</p>
-  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Some website links from <a href="https://overturemaps.org">Overture Maps</a>. Logos belong to their businesses and don’t mean they endorse Rooted. Pictures marked “No logo yet” are stock photos from <a href="https://unsplash.com">Unsplash</a>, not the shop.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Some website links from <a href="https://overturemaps.org">Overture Maps</a>. Logos belong to their businesses and don’t mean they endorse Rooted. Pictures marked “No logo yet” are stock photos, most from <a href="https://unsplash.com">Unsplash</a>, not the shop.</p>
 </footer>
 <dialog id="dialog" aria-labelledby="dName">
   <div class="visual" id="dVisual" aria-hidden="true"></div>
@@ -289,10 +289,10 @@ function logoDomain(p) {
 }
 const PARAMS = new URLSearchParams(location.search);
 // The emoji shows until a logo has really loaded, and stays if there isn't one
-// Free Unsplash photos for places with no logo: close-ups of things, never a shop, person or dish that could pass for theirs
+// Free Unsplash photos for places with no logo: close-ups of things, never a storefront, room or person that could pass for theirs
 const STOCK = {beans: '1447933601403-0c6688de566e', cutlery: '1712213225218-addaff232b07', lime: '1623445399252-7ab5243a6fd6', glasses: '1761038717088-6be8cf1369d9',
-  scissors: '1589876518759-5b460cabcc4c', polish: '1636019411401-82485711b6ba', hangers: '1517502166878-35c93a0072f0', weights: '1589579234072-d9b970f903be'};
-const STOCK_FOR = {'Cafe': 'beans', 'Coffee shop': 'beans', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Counter-service food': 'lime', 'Bar': 'glasses', 'Pub': 'glasses',
+  scissors: '1589876518759-5b460cabcc4c', polish: '1636019411401-82485711b6ba', hangers: '1517502166878-35c93a0072f0', weights: '1589579234072-d9b970f903be', bakery: 'photos/stock-bakery.jpg'};  // Unsplash photo ids, or files of ours
+const STOCK_FOR = {'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'beans', 'Coffee shop': 'beans', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Counter-service food': 'lime', 'Bar': 'glasses', 'Pub': 'glasses',
   'Nightclub': 'glasses', 'Hair salon or barber': 'scissors', 'Beauty salon': 'polish', 'Clothing shop': 'hangers', 'Vintage and resale': 'hangers', 'Second-hand shop': 'hangers', 'Thrift store': 'hangers', 'Gym': 'weights'};
 function noLogo(v, p) {
   if (photos[p.id]) return;
@@ -303,7 +303,7 @@ function noLogo(v, p) {
   ph.onload = () => v.classList.add('has-photo', 'stock');
   ph.onerror = () => ph.remove();
   const size = v.id ? 'w=1040&h=440' : 'w=240&h=240';
-  ph.src = 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=70&' + size; v.prepend(ph);
+  ph.src = id.includes('/') ? id : 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=70&' + size; v.prepend(ph);
 }
 function paintVisual(v, p) {
   v.classList.remove('logo-ready', 'stock'); v.style.background = colors(p); v.replaceChildren(el('span', '', picture(p)));
