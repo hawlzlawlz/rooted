@@ -41,3 +41,5 @@ Then run **Actions > Refresh and publish > Run workflow**.
 Some website links come from [Overture Maps](https://overturemaps.org) places data (CDLA Permissive 2.0 and Apache 2.0, including Foursquare).
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL.
+
+Stock photos are from [Unsplash](https://unsplash.com/license). Photographers of the ones kept here: Dave Pullis, Irene Kredenets, Samantha Sheppard, Nataliia Hordiiuk, freestocks, Jakub Klucky, J Williams.
