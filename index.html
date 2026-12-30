@@ -126,7 +126,7 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
 </section>
 <main>
   <div class="surprise" id="surpriseBox">
-    <div><h2>Feeling adventurous?</h2><p>Let Rooted pick a random open spot near you.</p></div>
+    <div><h2>Feeling adventurous?</h2><p>Let Rooted pick a random open spot nearby.</p></div>
     <button type="button" id="surprise">Surprise me</button>
     <button type="button" id="hideSurprise" aria-label="Hide this banner">✕</button>
   </div>
@@ -184,7 +184,12 @@ function miles(aLat, aLon, bLat, bLon) {
   return 7917.5 * Math.asin(Math.sqrt(x * x + Math.cos(aLat * f) * Math.cos(bLat * f) * y * y));
 }
 const nearestArea = (lat, lon) => Object.entries(AREAS).map(([n, c]) => [miles(lat, lon, ...c), n]).sort((a, b) => a[0] - b[0])[0];
-const away = d => d < 0.1 ? 'Under 0.1 mi away' : d.toFixed(1) + ' mi away';
+// Say what a distance is measured from: the visitor, or the middle of the neighborhood they picked
+let located = false;
+const away = (d, long) => (d < 0.1 ? 'Under 0.1 mi' : d.toFixed(1) + ' mi') + (located ? ' from you' : long ? ' from the middle of ' + hereName : ' from center');
+const explain = () => { $('note').textContent = located ? 'Distances are from you. Your location stays on your device.'
+  : 'Distances are from the middle of ' + hereName + '. Tap “Use my location” to see how far places are from you.'; };
+const showPlace = () => { $('area').value = located ? 'me' : hereName; };
 
 // Shops keep Austin time, wherever the visitor is
 function austinNow() {
@@ -335,7 +340,7 @@ function openDetail(i) {
   paintVisual($('dVisual'), p);
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
-  $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
+  $('dMiles').textContent = away(p.mi, true); mapLink($('dMap'), p);
   const site = /^https?:\/\//i.test(p.website || '') ? p.website : '';
   $('dSite').hidden = !site; if (site) $('dSite').href = site; else $('dSite').removeAttribute('href');
   if (!p.oh) {
@@ -403,19 +408,20 @@ $('search').oninput = () => { shown = PAGE; render(); };
 $('more').onclick = () => { shown += PAGE; render(); };
 
 Object.keys(AREAS).sort().forEach(n => $('area').append(new Option(n, n, n === hereName, n === hereName)));
+$('area').prepend(new Option('📍 My location', 'me'));
 function setPlace(lat, lon, name) { here = [lat, lon]; hereName = name; shown = PAGE; render(); }
-$('area').onchange = () => { const n = $('area').value; setPlace(...AREAS[n], n); $('note').textContent = 'Your location stays on your device.'; };
+$('area').onchange = () => { const n = $('area').value; if (n === 'me') return locate(); located = false; setPlace(...AREAS[n], n); explain(); };
 $('radius').onchange = () => { shown = PAGE; render(); };
 function locate() {
-  if (!navigator.geolocation) { $('note').textContent = 'This browser can’t share a location. Pick a neighborhood instead.'; return; }
+  if (!navigator.geolocation) { $('note').textContent = 'This browser can’t share a location. Pick a neighborhood instead.'; showPlace(); return; }
   $('note').textContent = 'Finding you…';
   navigator.geolocation.getCurrentPosition(pos => {
     const {latitude: lat, longitude: lon} = pos.coords, [d, name] = nearestArea(lat, lon);
-    if (miles(...AREAS['Downtown Austin'], lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; return; }
-    if (d < 2) $('area').value = name;
+    if (miles(...AREAS['Downtown Austin'], lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; showPlace(); return; }
+    located = true; showPlace();
     setPlace(lat, lon, d < 2 ? name : 'you');
-    $('note').textContent = 'Sorted by distance from you. Your location stays on your device.';
-  }, () => { $('note').textContent = 'Couldn’t get your location. Pick a neighborhood instead.'; }, {maximumAge: 300000, timeout: 10000});
+    explain();
+  }, () => { $('note').textContent = 'Couldn’t get your location. Pick a neighborhood instead.'; showPlace(); }, {maximumAge: 300000, timeout: 10000});
 }
 $('locate').onclick = locate;
 // Skip the button on later visits once permission is given
@@ -427,6 +433,7 @@ if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathn
 
 // Links can open on a neighborhood or category: ?near=North Loop&show=fitness
 if (AREAS[PARAMS.get('near')]) { hereName = $('area').value = PARAMS.get('near'); here = AREAS[hereName]; }
+explain();
 CATS.forEach(([id], i) => { if (id === PARAMS.get('show')) catChips[i].click(); });
 
 const getJson = f => fetch(f, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); });
