@@ -17,7 +17,7 @@ MIN_PLACES = 100    # fewer than this means the source data is broken
 # OSM tag -> (Rooted category, label, emoji)
 TYPES = {
     ("amenity", "restaurant"): ("food", "Restaurant", "🍽️"),
-    ("amenity", "fast_food"): ("food", "Counter-service food", "🌮"),
+    ("amenity", "fast_food"): ("food", "Quick bites", "🌮"),
     ("amenity", "ice_cream"): ("food", "Ice cream", "🍦"),
     ("shop", "bakery"): ("food", "Bakery", "🥐"),
     ("shop", "deli"): ("food", "Deli", "🥪"),
