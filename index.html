@@ -277,7 +277,7 @@ const PICTURES = [[/taco|taquer|mexic|burrito|cantina/i, '🌮'], [/pizz/i, '�
   [/bbq|b-q|barbe[cq]/i, '🍖'], [/burger|p\. terry/i, '🍔'], [/donut|doughnut/i, '🍩'], [/chicken|wings/i, '🍗'], [/thai|curry|indian|biryani/i, '🍛'],
   [/seafood|oyster|fish|crab|craw/i, '🦐'], [/sandwich|deli\b|subs/i, '🥪'], [/diner|brunch|breakfast|egg/i, '🍳'], [/steak/i, '🥩'],
   [/halal|gyro|kebab|mediterr|falafel/i, '🥙'], [/bagel/i, '🥯'], [/dumpling|dim sum/i, '🥟'], [/salad|vegan/i, '🥗']];
-const picture = p => p.type === 'Restaurant' || p.type === 'Counter-service food' ? (PICTURES.find(x => x[0].test(p.name)) || [0, '🍽️'])[1] : p.emoji;
+const picture = p => p.type === 'Restaurant' || p.type === 'Quick bites' ? (PICTURES.find(x => x[0].test(p.name)) || [0, '🍽️'])[1] : p.emoji;
 const colors = p => { const c = PALETTES[p.category]; let h = 0; for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 'linear-gradient(135deg,' + c[h % c.length] + ')'; };
 
 // Logos come from Brandfetch, by website address. This client ID is meant to be public.
@@ -294,7 +294,7 @@ const STOCK = {coffee: 'photos/stock-pour.jpg', cutlery: '1712213225218-addaff23
   barber: 'photos/stock-barber.jpg', polish: '1636019411401-82485711b6ba', clothes: 'photos/stock-clothes.jpg', weights: '1589579234072-d9b970f903be', bakery: 'photos/stock-bakery.jpg', books: 'photos/stock-books.jpg', salon: 'photos/stock-salon.jpg', flowers: 'photos/stock-flowers.jpg',
   tattoo: 'photos/stock-tattoo.jpg', icecream: 'photos/stock-icecream.jpg', yoga: 'photos/stock-yoga.jpg', jewelry: 'photos/stock-jewelry.jpg', gifts: 'photos/stock-gifts.jpg', massage: 'photos/stock-massage.jpg', sewing: 'photos/stock-sewing.jpg'};  // Unsplash photo ids, or files of ours
 const STOCK_FOR = {'Tattoo studio': 'tattoo', 'Ice cream': 'icecream', 'Yoga studio': 'yoga', 'Jeweler': 'jewelry', 'Gift shop': 'gifts', 'Massage studio': 'massage', 'Tailor': 'sewing',
-  'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'coffee', 'Coffee shop': 'coffee', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Counter-service food': 'lime', 'Bar': 'bar', 'Pub': 'bar',
+  'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'coffee', 'Coffee shop': 'coffee', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Quick bites': 'lime', 'Bar': 'bar', 'Pub': 'bar',
   'Nightclub': 'bar', 'Hair salon or barber': 'salon', 'Florist': 'flowers', 'Bookstore': 'books', 'Beauty salon': 'polish', 'Clothing shop': 'clothes', 'Vintage and resale': 'clothes', 'Second-hand shop': 'clothes', 'Thrift store': 'clothes', 'Gym': 'weights'};
 function noLogo(v, p) {
   if (photos[p.id]) return;
