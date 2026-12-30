@@ -290,11 +290,11 @@ function logoDomain(p) {
 const PARAMS = new URLSearchParams(location.search);
 // The emoji shows until a logo has really loaded, and stays if there isn't one
 // Free Unsplash photos for places with no logo: close-ups of things, never a storefront, a room or a face that could pass for theirs
-const STOCK = {beans: '1447933601403-0c6688de566e', cutlery: '1712213225218-addaff232b07', lime: '1623445399252-7ab5243a6fd6', glasses: '1761038717088-6be8cf1369d9',
+const STOCK = {coffee: 'photos/stock-coffee.jpg', cutlery: '1712213225218-addaff232b07', lime: '1623445399252-7ab5243a6fd6', glasses: '1761038717088-6be8cf1369d9',
   scissors: '1589876518759-5b460cabcc4c', polish: '1636019411401-82485711b6ba', hangers: '1517502166878-35c93a0072f0', weights: '1589579234072-d9b970f903be', bakery: 'photos/stock-bakery.jpg',
   tattoo: 'photos/stock-tattoo.jpg', icecream: 'photos/stock-icecream.jpg', yoga: 'photos/stock-yoga.jpg', jewelry: 'photos/stock-jewelry.jpg', gifts: 'photos/stock-gifts.jpg', massage: 'photos/stock-massage.jpg', sewing: 'photos/stock-sewing.jpg'};  // Unsplash photo ids, or files of ours
 const STOCK_FOR = {'Tattoo studio': 'tattoo', 'Ice cream': 'icecream', 'Yoga studio': 'yoga', 'Jeweler': 'jewelry', 'Gift shop': 'gifts', 'Massage studio': 'massage', 'Tailor': 'sewing',
-  'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'beans', 'Coffee shop': 'beans', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Counter-service food': 'lime', 'Bar': 'glasses', 'Pub': 'glasses',
+  'Bakery': 'bakery', 'Pastry shop': 'bakery', 'Cafe': 'coffee', 'Coffee shop': 'coffee', 'Restaurant': 'cutlery', 'Deli': 'cutlery', 'Counter-service food': 'lime', 'Bar': 'glasses', 'Pub': 'glasses',
   'Nightclub': 'glasses', 'Hair salon or barber': 'scissors', 'Beauty salon': 'polish', 'Clothing shop': 'hangers', 'Vintage and resale': 'hangers', 'Second-hand shop': 'hangers', 'Thrift store': 'hangers', 'Gym': 'weights'};
 function noLogo(v, p) {
   if (photos[p.id]) return;
