@@ -431,7 +431,9 @@ function chip(label, pressed, onClick) {
   $('chips').append(b); return b;
 }
 const catChips = CATS.map(([id, label]) => chip(label, id === 'all', b => {
-  cat = id; shown = PAGE; catChips.forEach(c => c.setAttribute('aria-pressed', c === b)); render();
+  // Tapping the picked category again clears it, back to All
+  cat = cat === id ? 'all' : id; shown = PAGE;
+  catChips.forEach((c, i) => c.setAttribute('aria-pressed', CATS[i][0] === cat)); render();
 }));
 chip('Open now', false, b => { openOnly = !openOnly; shown = PAGE; b.setAttribute('aria-pressed', openOnly); render(); });
 chip('♥ Saved', false, b => { savedOnly = !savedOnly; shown = PAGE; b.setAttribute('aria-pressed', savedOnly); render(); });
