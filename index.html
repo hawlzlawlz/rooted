@@ -114,8 +114,8 @@ dialog .visual.has-photo.logo-ready img:not(.photo){position:absolute;right:12px
       <option value="late">Open latest tonight</option>
       <option value="name">Name, A to Z</option>
     </select></label>
-    <label>Near <select id="area"></select></label>
-    <label>Distance <select id="radius">
+    <label>Where <select id="area"></select></label>
+    <label id="radiusBox" hidden>Distance <select id="radius">
       <option value="1">Within 1 mile</option>
       <option value="3" selected>Within 3 miles</option>
       <option value="5">Within 5 miles</option>
@@ -188,7 +188,8 @@ const AREAS = {
 const PAGE = 60, OPEN = ['open', 'soon'];
 const $ = id => document.getElementById(id);
 const point = n => AREAS[n].slice(0, 2);
-let here = point('Downtown Austin'), hereName = 'Downtown Austin', places = [], cat = 'all', openOnly = false, shown = PAGE;
+// No place is picked until the visitor picks one, so the page opens on everything
+let here = null, hereName = null, places = [], cat = 'all', openOnly = false, shown = PAGE;
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -205,10 +206,22 @@ const nearestArea = (lat, lon) => Object.entries(AREAS).map(([n, c]) => [miles(l
 // Say what a distance is measured from: the visitor, or the address used for the neighborhood they picked
 let located = false;
 const startAt = () => AREAS[hereName][2];
-const away = d => (d < 0.1 ? '< 0.1 mi' : d.toFixed(1) + ' mi') + ' from ' + (located ? 'you' : startAt());
-const explain = () => { $('note').textContent = located ? 'Distances are from you. Your location stays on your device.'
+const zone = p => { const [d, n] = nearestArea(p.lat, p.lon); return d < 2 ? 'Near ' + n : 'Austin area'; };
+const away = p => !here ? (p.zone = p.zone || zone(p)) : milesText(p.mi);
+const milesText = d => (d < 0.1 ? '< 0.1 mi' : d.toFixed(1) + ' mi') + ' from ' + (located ? 'you' : startAt());
+const explain = () => { $('note').textContent = !here ? 'Showing all of Austin. Tap “Use my location” or pick a neighborhood to see what’s closest.'
+  : located ? 'Distances are from you. Your location stays on your device.'
   : 'Distances are from ' + startAt() + ' in ' + hereName + '. Tap “Use my location” to see how far places are from you.'; };
-const showPlace = () => { $('area').value = located ? 'me' : hereName; };
+// Distance and "nearest" only make sense once there is somewhere to measure from
+const showPlace = () => {
+  $('area').value = !here ? 'all' : located ? 'me' : hereName;
+  $('radiusBox').hidden = !here;
+  const s = $('sort'), had = s.querySelector('[value=near]');
+  if (here && !had) { s.prepend(new Option('Nearest first', 'near')); if (!sortPicked) s.value = 'near'; }
+  if (!here && had) { had.remove(); if (!sortPicked || !s.value) s.value = 'open'; }
+  s.querySelector('[value=open]').textContent = here ? 'Open & nearest first' : 'Open first';
+};
+let sortPicked = false;
 
 // Shops keep Austin time, wherever the visitor is
 function austinNow() {
@@ -356,7 +369,7 @@ function card(p, i) {
   const name = el('button', 'name', p.name); name.type = 'button'; name.onclick = () => openDetail(i);
   const h = el('h3'); h.append(name);
   body.append(el('div', 'type', p.type), h, el('p', 'addr', p.address || 'Austin area'), el('span', 'status ' + p.st[0], p.st[1]));
-  li.append(v, el('div', 'badge', away(p.mi)), heart, body);
+  li.append(v, el('div', 'badge', away(p)), heart, body);
   return li;
 }
 
@@ -365,7 +378,7 @@ function openDetail(i) {
   paintVisual($('dVisual'), p);
   $('dType').textContent = p.type; $('dName').textContent = p.name;
   $('dStatus').className = 'status ' + p.st[0]; $('dStatus').textContent = p.st[1];
-  $('dMiles').textContent = away(p.mi); mapLink($('dMap'), p);
+  $('dMiles').textContent = away(p); mapLink($('dMap'), p);
   const site = /^https?:\/\//i.test(p.website || '') ? p.website : '';
   $('dSite').hidden = !site; if (site) $('dSite').href = site; else $('dSite').removeAttribute('href');
   if (!p.oh) {
@@ -389,26 +402,26 @@ function closes(p, now) {
   if (!OPEN.includes(p.st[0])) return -1;
   try { const n = p.oh.getNextChange(now); return n ? +n : Infinity; } catch (e) { return 0; }
 }
-const near = (a, b) => a.mi - b.mi || a.name.localeCompare(b.name);
+const near = (a, b) => (here ? a.mi - b.mi : 0) || a.name.localeCompare(b.name);
 const isOpen = p => OPEN.includes(p.st[0]);
 const SORTS = {
-  near, name: (a, b) => a.name.localeCompare(b.name) || a.mi - b.mi,
+  near, name: (a, b) => a.name.localeCompare(b.name) || near(a, b),
   open: (a, b) => isOpen(b) - isOpen(a) || near(a, b),
   late: (a, b) => (a.till === b.till ? 0 : b.till - a.till) || near(a, b)
 };
 
 function render() {
   if (!places.length) return;
-  const now = austinNow(), max = +$('radius').value, q = $('search').value.trim().toLowerCase(), sort = $('sort').value;
-  places.forEach(p => { if (p.at !== +now) { p.st = status(p, now); p.at = +now; } p.mi = miles(...here, p.lat, p.lon); });
+  const now = austinNow(), max = here ? +$('radius').value : Infinity, q = $('search').value.trim().toLowerCase(), sort = $('sort').value;
+  places.forEach(p => { if (p.at !== +now) { p.st = status(p, now); p.at = +now; } p.mi = here ? miles(...here, p.lat, p.lon) : 0; });
   list = places.filter(p => (cat === 'all' || p.category === cat) && (!savedOnly || saved.has(p.id)) &&
     (!q || (p.name + ' ' + p.type).toLowerCase().includes(q)) && p.mi <= max && (!openOnly || isOpen(p)));
   if (sort === 'late') list.forEach(p => { p.till = closes(p, now); });
   list.sort(SORTS[sort]);
   $('grid').replaceChildren(...list.slice(0, shown).map(card));
-  $('count').textContent = list.length.toLocaleString() + (savedOnly ? ' saved near ' : ' found near ') + hereName;
+  $('count').textContent = list.length.toLocaleString() + (savedOnly ? ' saved ' : ' found ') + (here ? 'near ' + hereName : 'around Austin');
   $('msg').hidden = list.length > 0;
-  $('msg').textContent = savedOnly && !saved.size ? 'Tap a heart to save a spot.' : 'No spots found. Try a wider distance, another search or another filter.';
+  $('msg').textContent = savedOnly && !saved.size ? 'Tap a heart to save a spot.' : 'No spots found. Try ' + (here ? 'a wider distance, ' : '') + 'another search or another filter.';
   $('more').hidden = list.length <= shown;
 }
 
@@ -422,7 +435,7 @@ const catChips = CATS.map(([id, label]) => chip(label, id === 'all', b => {
 }));
 chip('Open now', false, b => { openOnly = !openOnly; shown = PAGE; b.setAttribute('aria-pressed', openOnly); render(); });
 chip('♥ Saved', false, b => { savedOnly = !savedOnly; shown = PAGE; b.setAttribute('aria-pressed', savedOnly); render(); });
-$('sort').onchange = () => { shown = PAGE; render(); };
+$('sort').onchange = () => { sortPicked = true; shown = PAGE; render(); };
 try { if (localStorage.getItem('rooted-no-surprise')) $('surpriseBox').hidden = true; } catch (e) {}
 $('hideSurprise').onclick = () => { $('surpriseBox').hidden = true; try { localStorage.setItem('rooted-no-surprise', '1'); } catch (e) {} };
 $('surprise').onclick = () => {
@@ -432,10 +445,12 @@ $('surprise').onclick = () => {
 $('search').oninput = () => { shown = PAGE; render(); };
 $('more').onclick = () => { shown += PAGE; render(); };
 
-Object.keys(AREAS).sort().forEach(n => $('area').append(new Option(n, n, n === hereName, n === hereName)));
-$('area').prepend(new Option('📍 My location', 'me'));
-function setPlace(lat, lon, name) { here = [lat, lon]; hereName = name; shown = PAGE; render(); }
-$('area').onchange = () => { const n = $('area').value; if (n === 'me') return locate(); located = false; setPlace(...point(n), n); explain(); };
+Object.keys(AREAS).sort().forEach(n => $('area').append(new Option(n, n)));
+$('area').prepend(new Option('All of Austin', 'all', true, true), new Option('📍 My location', 'me'));
+function setPlace(lat, lon, name) { here = [lat, lon]; hereName = name; shown = PAGE; showPlace(); explain(); render(); }
+$('area').onchange = () => { const n = $('area').value; if (n === 'me') return locate(); located = false;
+  if (n !== 'all') return setPlace(...point(n), n);
+  here = hereName = null; shown = PAGE; showPlace(); explain(); render(); };
 $('radius').onchange = () => { shown = PAGE; render(); };
 function locate() {
   if (!navigator.geolocation) { $('note').textContent = 'This browser can’t share a location. Pick a neighborhood instead.'; showPlace(); return; }
@@ -443,22 +458,19 @@ function locate() {
   navigator.geolocation.getCurrentPosition(pos => {
     const {latitude: lat, longitude: lon} = pos.coords, [d, name] = nearestArea(lat, lon);
     if (miles(...point('Downtown Austin'), lat, lon) > 20) { $('note').textContent = 'You look far from Austin, so pick a neighborhood instead.'; showPlace(); return; }
-    located = true; showPlace();
+    located = true;
     setPlace(lat, lon, d < 2 ? name : 'you');
-    explain();
   }, () => { $('note').textContent = 'Couldn’t get your location. Pick a neighborhood instead.'; showPlace(); }, {maximumAge: 300000, timeout: 10000});
 }
 $('locate').onclick = locate;
-// Skip the button on later visits once permission is given
-if (navigator.permissions) navigator.permissions.query({name: 'geolocation'}).then(p => { if (p.state === 'granted') locate(); }).catch(() => {});
 
 // On GitHub Pages, send reports to this project's issues
 const gh = location.hostname.match(/^(.+)\.github\.io$/);
 if (gh) $('report').href = 'https://github.com/' + gh[1] + '/' + (location.pathname.split('/')[1] || location.hostname) + '/issues/new?title=Listing+problem';
 
 // Links can open on a neighborhood or category: ?near=North Loop&show=fitness
-if (AREAS[PARAMS.get('near')]) { hereName = $('area').value = PARAMS.get('near'); here = point(hereName); }
-explain();
+if (AREAS[PARAMS.get('near')]) { hereName = PARAMS.get('near'); here = point(hereName); }
+showPlace(); explain();
 CATS.forEach(([id], i) => { if (id === PARAMS.get('show')) catChips[i].click(); });
 
 const getJson = f => fetch(f, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); });
