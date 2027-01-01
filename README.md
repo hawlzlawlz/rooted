@@ -18,6 +18,7 @@ Find local spots in Austin with the big chains filtered out.
 - **Every link is checked.** Each week `scripts/websites.py` opens every shop website. Links that are gone, or that now lead to a gambling or for-sale page, are removed, and missing ones are looked up in Overture Maps. `websites.json` shows each result.
 - **No star ratings.** OpenStreetMap doesn't have them, and Rooted doesn't make them up.
 - **No hours, no listing.** Shops without hours are left out, so every result can say if it's open. Fitness is the exception, since studios run on class times.
+- **Everything shows first.** The page opens on all of Austin. Distances appear once someone shares a location or picks a neighborhood.
 - **Your location stays with you.** Distance is worked out in the browser and never sent anywhere.
 - **MVP scope:** names, types, hours and map links. Nothing else until those are solid.
 
